@@ -27,7 +27,6 @@ class UserProfile(models.Model):
     def __str__(self):
         return self.user.username
 
-
 # I made the name plurar for this model so that the reference will be easier instead of having Categorys.
 class Categories(models.Model):
     name = models.CharField(max_length=50)
@@ -53,9 +52,6 @@ class Business(models.Model):
 
     def __str__(self):
         return self.name
-    
-
-
 
 # Each Review should be linked to a business, created by a user
 class Review(models.Model):
