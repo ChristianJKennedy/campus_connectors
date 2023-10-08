@@ -1,3 +1,80 @@
 from django.db import models
+from django.contrib.auth.models import User
 
-# Create your models here.
+# Since this is the main app, I put all the models needed in here
+# To call any of these models in another app, use the 'from main.models import <model name>'
+
+# This model extends from the defaut Django user model since Django already have user features
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    image = models.ImageField(upload_to='user_images/')
+    street_1 = models.CharField(max_length=255)
+    street_2 = models.CharField(max_length=255, blank=True, null=True)
+    city = models.CharField(max_length=255)
+    state = models.CharField(max_length=255)
+    zip_code = models.IntegerField()
+    agreement = models.BooleanField()
+    admin = models.BooleanField()
+    business_owner = models.BooleanField()
+    #Bio
+    field_of_study = models.CharField(max_length=255)
+    tags = models.CharField(max_length=255)
+    pronouns = models.CharField(max_length=255)
+    linkedin_link = models.CharField(max_length=255)
+    google_scholar_link = models.CharField(max_length=255)
+    university_webpage = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.user.username
+
+
+# I made the name plurar for this model so that the reference will be easier instead of having Categorys.
+class Categories(models.Model):
+    name = models.CharField(max_length=50)
+    
+    def __str__(self):
+        return self.name
+    
+# Each business is enrolled under a category, created by a user
+class Business(models.Model):
+    name = models.CharField(max_length=50)
+    hours = models.CharField(max_length=255)
+    image = models.ImageField(upload_to='business_images/')
+    upvote = models.IntegerField()
+    downvote = models.IntegerField()
+    street_1 = models.CharField(max_length=255)
+    Street_2 = models.CharField(max_length=255, blank=True, null=True)
+    city = models.CharField(max_length=255)
+    state = models.CharField(max_length=255)
+    zip_code = models.IntegerField()
+    verified = models.BooleanField()
+    category = models.ForeignKey(Categories, on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, related_name='businesses', on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.name
+    
+
+
+
+# Each Review should be linked to a business, created by a user
+class Review(models.Model):
+    content = models.TextField()
+    upvote = models.IntegerField()
+    downvote = models.IntegerField()
+    date_created = models.DateTimeField(auto_now_add = True)
+    is_flagged = models.BooleanField()
+    user = models.ForeignKey(User, related_name='reviews', on_delete=models.CASCADE)
+    
+    def __str__(self):
+        return self.content
+    
+# Each Review Reply should be linked to a review, created by a user
+class ReviewReply(models.Model):
+    review = models.ForeignKey(Review, on_delete=models.CASCADE)
+    content = models.TimeField()
+    date_created = models.DateTimeField(auto_now_add=True)
+    user = models.ForeignKey(User, related_name='review_replies', on_delete=models.CASCADE)
+    
+    def __str__(self):
+        return self.content    
