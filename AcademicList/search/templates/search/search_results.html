@@ -1,0 +1,29 @@
+{% extends "search/base.html" %}
+
+{% block content %}
+
+
+    {% if searched %}
+        <div class="container">
+            <h1>You searched for "{{ searched }}"</h1>
+        </div>
+        
+        <br>
+
+        {% for business in businesses %}
+        <div class="container">
+            <div class="card" style="width: 18rem;">
+                <img src="{{ business.image.url }}" class="card-img-top" alt="{{ business.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ business.name }}</h5>
+                    <p class="card-text">{{ business.city }}, {{ business.state }}</p>
+                    <p class="card-text">{{ business.zip_code }} </p>
+                    <a href="#" class="btn btn-primary">Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+
+{% endblock %}
