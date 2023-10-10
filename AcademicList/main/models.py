@@ -68,7 +68,7 @@ class Review(models.Model):
 # Each Review Reply should be linked to a review, created by a user
 class ReviewReply(models.Model):
     review = models.ForeignKey(Review, on_delete=models.CASCADE)
-    content = models.TimeField()
+    content = models.TextField()
     date_created = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, related_name='review_replies', on_delete=models.CASCADE)
     
