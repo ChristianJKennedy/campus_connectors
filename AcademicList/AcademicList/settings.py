@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_seed',
     'main',
+    'search',
 ]
 
 MIDDLEWARE = [
