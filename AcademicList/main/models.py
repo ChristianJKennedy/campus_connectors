@@ -55,7 +55,8 @@ class Business(models.Model):
 
 # Each Review should be linked to a business, created by a user
 class Review(models.Model):
-    content = models.TextField()
+    title = models.CharField(max_length=255, default="")
+    content = models.TextField(default="")
     upvote = models.IntegerField(default = 0)
     downvote = models.IntegerField(default = 0)
     date_created = models.DateTimeField(auto_now_add = True)

@@ -21,6 +21,7 @@
 <h2>Reviews:</h2>
 {% for review in business.reviews.all %}
 <div class="review">
+    <h3>{{ review.title }}</h3>
     <p>{{ review.content }}</p>
     <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }}</p>
     <form action="{% url 'upvote_review' business.id review.id %}" method="post">
