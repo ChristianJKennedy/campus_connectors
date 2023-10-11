@@ -55,11 +55,13 @@ class Business(models.Model):
 
 # Each Review should be linked to a business, created by a user
 class Review(models.Model):
-    content = models.TextField()
-    upvote = models.IntegerField()
-    downvote = models.IntegerField()
+    title = models.CharField(max_length=255, default="")
+    content = models.TextField(default="")
+    upvote = models.IntegerField(default = 0)
+    downvote = models.IntegerField(default = 0)
     date_created = models.DateTimeField(auto_now_add = True)
-    is_flagged = models.BooleanField()
+    is_flagged = models.BooleanField(default = False)
+    business = models.ForeignKey(Business, related_name='reviews', on_delete=models.CASCADE,  blank=True, null=True)
     user = models.ForeignKey(User, related_name='reviews', on_delete=models.CASCADE)
     
     def __str__(self):

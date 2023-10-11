@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django_seed',
     'main',
     'search',
+    'business',
 ]
 
 MIDDLEWARE = [
