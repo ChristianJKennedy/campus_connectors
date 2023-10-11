@@ -7,3 +7,18 @@
     <p>Category: {{ business.category }}</p>
     <p>Owned by: {{ business.owner }}</p>
 {% endblock %}
+
+<h2>Reviews:</h2>
+{% for review in reviews %}
+<div class="review">
+    <p>{{ review.content }}</p>
+    <!-- Add upvote/downvote buttons and display here if needed -->
+</div>
+{% endfor %}
+
+<h2>Submit a Review:</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
