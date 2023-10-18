@@ -67,7 +67,7 @@ class Review(models.Model):
     def __str__(self):
         return self.content
     
-# Each Review Reply should be linked to a review, created by a user
+# Each Review Reply should be linked to a review, created by a business owner
 class ReviewReply(models.Model):
     review = models.ForeignKey(Review, on_delete=models.CASCADE)
     content = models.TextField()

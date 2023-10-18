@@ -5,6 +5,7 @@
     <p>Verified: {{ business.verified }}</p>
     <p>Category: {{ business.category }}</p>
     <p>Owned by: {{ business.owner }}</p>
+
 {% endblock %}
 
 <p>Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
@@ -32,8 +33,26 @@
         {% csrf_token %}
         <button type="submit">Downvote</button>
     </form>
+
+
+
+    <!-- Display replies for the current review -->
+    {% for reply in review.review_replies.all %}
+    <div class="reply">
+        <p>{{ reply.content }}</p>
+    </div>
+    {% endfor %}
+
+    <!-- Form to create a new reply for the current review -->
+    <form method="post" action="{% url 'create_review_reply' business.id review.id %}">
+        {% csrf_token %}
+        {{ reply_form.as_p }}
+        <button type="submit">Reply</button>
+    </form>
+    
 </div>
 {% endfor %}
+
 
 <h2>Submit a Review:</h2>
 <form method="post">

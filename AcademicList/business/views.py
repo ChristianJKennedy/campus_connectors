@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review
-from .forms import ReviewForm
+from main.models import Business, Review, ReviewReply
+from .forms import ReviewForm, ReviewReplyForm
 
 # business page function includes the review form
 def business_page(request, business_id):
@@ -10,6 +10,10 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
+
+    #calling the ReviewReplyForm from form.py (Ali)
+    reply_form = ReviewReplyForm()
+
     #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST)
@@ -53,3 +57,20 @@ def downvote_review(request, business_id, review_id):
     review.save()
     
     return redirect('business_page', business_id=business_id)
+
+
+# reply feature for reviews
+def create_review_reply(request, business_id, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    if request.method == 'POST':
+        reply_form = ReviewReplyForm(request.POST)
+        if reply_form.is_valid():
+            reply = reply_form.save(commit=False)
+            reply.user = request.user
+            reply.review = review
+            reply.save()
+            return redirect('business_page', business_id=business_id)
+    else:
+        reply_form = ReviewReplyForm()
+    return render(request, 'business/business_page.html', {'form': reply_form, 'review': review})
+
