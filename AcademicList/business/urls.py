@@ -13,5 +13,4 @@ urlpatterns = [
 
     # business review reply route (Ali)
     path('business/<int:business_id>/review/<int:review_id>/reply/', views.create_review_reply, name='create_review_reply'),
-
 ]

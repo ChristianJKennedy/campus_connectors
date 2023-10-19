@@ -10,7 +10,7 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
-
+ 
     #calling the ReviewReplyForm from form.py (Ali)
     reply_form = ReviewReplyForm()
 
@@ -61,6 +61,7 @@ def downvote_review(request, business_id, review_id):
 
 # reply feature for reviews
 def create_review_reply(request, business_id, review_id):
+    business = get_object_or_404(Business, id=business_id)
     review = get_object_or_404(Review, id=review_id)
     if request.method == 'POST':
         reply_form = ReviewReplyForm(request.POST)
@@ -69,8 +70,9 @@ def create_review_reply(request, business_id, review_id):
             reply.user = request.user
             reply.review = review
             reply.save()
-            return redirect('business_page', business_id=business_id)
+            return redirect('business_page', business_id=business.id)
     else:
         reply_form = ReviewReplyForm()
-    return render(request, 'business/business_page.html', {'form': reply_form, 'review': review})
+        
+    return render(request, 'business/business_page.html', {'form': reply_form, 'review': review, 'business': business})
 
