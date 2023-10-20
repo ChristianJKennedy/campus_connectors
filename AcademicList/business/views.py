@@ -59,20 +59,27 @@ def downvote_review(request, business_id, review_id):
     return redirect('business_page', business_id=business_id)
 
 
-# reply feature for reviews
+# reply feature for reviews (Ali)
 def create_review_reply(request, business_id, review_id):
+    # initializing business, review, and reviewreply objects
     business = get_object_or_404(Business, id=business_id)
-    review = get_object_or_404(Review, id=review_id)
+    review = get_object_or_404(Review, id=review_id, business_id=business_id)
+    reviewreply = review.review_replies
+
+    # calling the ReviewReplyForm from form.py
+    # initializing the review reply object
+    reply_form = ReviewReplyForm()
     if request.method == 'POST':
         reply_form = ReviewReplyForm(request.POST)
         if reply_form.is_valid():
-            reply = reply_form.save(commit=False)
-            reply.user = request.user
-            reply.review = review
-            reply.save()
+            review_reply = reply_form.save(commit=False)
+            review_reply.user = request.user
+            review_reply.review = review
+            review_reply.save()
             return redirect('business_page', business_id=business.id)
     else:
         reply_form = ReviewReplyForm()
         
-    return render(request, 'business/business_page.html', {'form': reply_form, 'review': review, 'business': business})
+    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review,  'business': business})
+
 
