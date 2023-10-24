@@ -58,6 +58,17 @@ def downvote_review(request, business_id, review_id):
     
     return redirect('business_page', business_id=business_id)
 
+# flag feature for reviews (Ali)
+def flag_review(request, business_id, review_id):
+    review = get_object_or_404(Review, id=review_id, business_id=business_id)
+    if request.method == 'POST' and 'flag' in request.POST:
+        review.is_flagged = True
+        review.save()
+    elif request.method == 'POST' and 'unflag' in request.POST:
+        review.is_flagged = False
+        review.save()
+    return redirect('business_page', business_id=business_id)
+
 
 # reply feature for reviews (Ali)
 def create_review_reply(request, business_id, review_id):
@@ -80,6 +91,6 @@ def create_review_reply(request, business_id, review_id):
     else:
         reply_form = ReviewReplyForm()
         
-    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review,  'business': business})
+    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review, 'business': business})
 
 

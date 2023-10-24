@@ -22,9 +22,23 @@
 <h2>Reviews:</h2>
 {% for review in business.reviews.all %}
 <div class="review">
+    <p>{{ review.user }}</p>
     <h3>{{ review.title }}</h3>
     <p>{{ review.content }}</p>
-    <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }}</p>
+    <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }} | 
+        {% if review.is_flagged %}
+            <form action="{% url 'unflag_review' business.id review.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" name="unflag">Un-flag</button>
+            </form>
+        {% else %}
+            <form action="{% url 'flag_review' business.id review.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" name="flag">Flag</button>
+            </form>
+        {% endif %}
+    </p>
+
     <form action="{% url 'upvote_review' business.id review.id %}" method="post">
         {% csrf_token %}
         <button type="submit">Upvote</button>
@@ -33,6 +47,7 @@
         {% csrf_token %}
         <button type="submit">Downvote</button>
     </form>
+
 
 
     
