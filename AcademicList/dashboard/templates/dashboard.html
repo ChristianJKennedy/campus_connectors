@@ -2,32 +2,49 @@
 <html>
 <head>
     <title>Dashboard</title>
+    <!-- Add Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Add Bootstrap JS and Popper.js (if required) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </head>
 <body>
-    <h1>Dashboard</h1>
-    
-    <h2>Add Category</h2>
-    <form method="post">
-        {% csrf_token %}
-        <label for="name">Category Name:</label>
-        <input type="text" name="name" required>
-        <button type="submit" name="add_category">Add Category</button>
-    </form>
 
-    <h2>Categories</h2>
-    <ul>
-        {% for category in categories %}
-            <li>
-                {{ category.name }}
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="category_id" value="{{ category.id }}">
-                    <button type="submit" name="remove_category">Remove</button>
-                </form>
-            </li>
-        {% empty %}
-            <p>No categories available.</p>
-        {% endfor %}
-    </ul>
+<div class="container mt-5">
+    <h1 class="text-center">Dashboard</h1>
+    
+    <div class="mt-4">
+        <h2>Add Category</h2>
+        <form method="post" class="mb-3">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Category Name:</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+            <button type="submit" name="add_category" class="btn btn-primary">Add Category</button>
+        </form>
+    </div>
+
+    <div class="mt-4">
+        <h2>Categories</h2>
+        <ul class="list-group">
+            {% for category in categories %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ category.name }}
+                    <form method="post" class="mb-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="category_id" value="{{ category.id }}">
+                        <button type="submit" name="remove_category" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </li>
+            {% empty %}
+                <p>No categories available.</p>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
 </body>
 </html>
