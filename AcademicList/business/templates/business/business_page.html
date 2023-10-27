@@ -1,62 +1,91 @@
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Review</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+<div class="container mt-5">
     <h1>{{ business.name }}</h1>
-    <p>Hours: {{ business.hours }}</p>
-    <p>Address: {{ business.street_1 }} {% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</p>
-    <p>Verified: {{ business.verified }}</p>
-    <p>Category: {{ business.category }}</p>
-    <p>Owned by: {{ business.owner }}</p>
+    <p class="font-weight-bold">Hours:</p>
+    <p>{{ business.hours }}</p>
 
-{% endblock %}
+    <p class="font-weight-bold">Address:</p>
+    <p>{{ business.street_1 }} {% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</p>
 
-<p>Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
-<form action="{% url 'upvote_business' business.id %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Upvote Business</button>
-</form>
-<form action="{% url 'downvote_business' business.id %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Downvote Business</button>
-</form>
+    <p class="font-weight-bold">Verified:</p>
+    <p>{{ business.verified }}</p>
 
+    <p class="font-weight-bold">Category:</p>
+    <p>{{ business.category }}</p>
 
-<h2>Reviews:</h2>
-{% for review in business.reviews.all %}
-<div class="review">
-    <h3>{{ review.title }}</h3>
-    <p>{{ review.content }}</p>
-    <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }}</p>
-    <form action="{% url 'upvote_review' business.id review.id %}" method="post">
-        {% csrf_token %}
-        <button type="submit">Upvote</button>
-    </form>
-    <form action="{% url 'downvote_review' business.id review.id %}" method="post">
-        {% csrf_token %}
-        <button type="submit">Downvote</button>
-    </form>
+    <p class="font-weight-bold">Owned by:</p>
+    <p>{{ business.owner }}</p>
 
+    <div class="d-flex align-items-center">
+        <p class="mr-3">Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
+        <form action="{% url 'upvote_business' business.id %}" method="post" class="mr-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-sm">Upvote Business</button>
+        </form>
+        <form action="{% url 'downvote_business' business.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Downvote Business</button>
+        </form>
+    </div>
 
-    
-    <!-- Display replies for the current review (Ali)-->
-    {% for reply in review.review_replies.all %}
-    <div class="reply">
-        <p>{{ reply.content }}</p>
+    <h2 class="mt-4">Reviews:</h2>
+    {% for review in business.reviews.all %}
+    <div class="review border p-3 my-3">
+        <h3>{{ review.title }}</h3>
+        <p>{{ review.content }}</p>
+        <div class="d-flex align-items-center">
+            <p class="mr-3">Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }}</p>
+            <form action="{% url 'upvote_review' business.id review.id %}" method="post" class="mr-2">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm">Upvote</button>
+            </form>
+            <form action="{% url 'downvote_review' business.id review.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Downvote</button>
+            </form>
+        </div>
+
+        <!-- Display replies for the current review -->
+        {% for reply in review.review_replies.all %}
+        <div class="reply ml-5 mt-3 border p-3">
+            <p>{{ reply.content }}</p>
+        </div>
+        {% endfor %}
+
+        <!-- Form to create a new reply for the current review -->
+        <form method="post" action="{% url 'create_review_reply' business.id review.id %}" class="mt-3">
+            {% csrf_token %}
+            {{ reply_form.as_p }}
+            <button type="submit" class="btn btn-primary btn-sm">Reply</button>
+        </form>
+
     </div>
     {% endfor %}
 
-    <!-- Form to create a new reply for the current review -->
-    <form method="post" action="{% url 'create_review_reply' business.id review.id %}">
+    <h2 class="mt-4">Submit a Review:</h2>
+    <form method="post" class="mb-4">
         {% csrf_token %}
-        {{ reply_form.as_p }}
-        <button type="submit">Reply</button>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit</button>
     </form>
-    
 </div>
-{% endfor %}
 
+<!-- Bootstrap JS, Popper.js, and jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
-<h2>Submit a Review:</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit</button>
-</form>
+</body>
+
+</html>

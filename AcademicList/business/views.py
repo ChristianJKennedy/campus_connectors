@@ -10,10 +10,6 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
- 
-    #calling the ReviewReplyForm from form.py (Ali)
-    reply_form = ReviewReplyForm()
-
     #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST)
