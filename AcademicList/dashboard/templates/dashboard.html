@@ -10,8 +10,9 @@
 
 <div class="container mt-5">
     <h1 class="text-center">Dashboard</h1>
-    
+
     <div class="mt-4">
+        {% if user.is_authenticated and user.is_staff %}
         <h2>Add Category</h2>
         <form method="post" class="mb-3">
             {% csrf_token %}
@@ -21,6 +22,7 @@
             </div>
             <button type="submit" name="add_category" class="btn btn-primary">Add Category</button>
         </form>
+        
     </div>
 
     <div class="mt-4">
@@ -39,7 +41,80 @@
                 <p>No categories available.</p>
             {% endfor %}
         </ul>
+        {% endif %}
     </div>
+
+    <div class="mt-4">
+        {% if user.is_authenticated and user.is_staff %}
+        <h2>Add Business</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="business_name">Business Name:</label>
+                <input type="text" name="business_name" id="business_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hours">Business Hours:</label>
+                <input type="text" name="hours" id="hours" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="street_1">Street Address 1:</label>
+                <input type="text" name="street_1" id="street_1" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Street_2">Street Address 2:</label>
+                <input type="text" name="Street_2" id="Street_2" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="city">City:</label>
+                <input type="text" name="city" id="city" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="state">State:</label>
+                <input type="text" name="state" id="state" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="zip_code">Zip Code:</label>
+                <input type="number" name="zip_code" id="zip_code" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select name="category" id="category" class="form-control">
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" name="add_business" class="btn btn-primary">Add Business</button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="mt-4">
+        <h2>All Businesses</h2>
+        <ul class="list-group">
+            {% for business in business %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ business.name }}
+                <form method="post" class="mb-0">
+                    {% csrf_token %}
+                    <input type="hidden" name="business_id" value="{{ business.id }}">
+                    <button type="submit" name="remove_business" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+            </li>
+            {% empty %}
+            <p>No businesses available.</p>
+            {% endfor %}
+        </ul>
+    </div>
+
 </div>
 
 </body>
