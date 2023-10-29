@@ -11,10 +11,21 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 from decouple import config
 from pathlib import Path
+import os
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# (Ali)
+# These are the URL paths where image files for user and business will be served
+MEDIA_USER_URL = '/user_images/'
+MEDIA_BUSINESS_URL = '/business_images/'
+
+# (Ali)
+# Here we set the absolute filesystem path where image files for user and business will be stored
+MEDIA_USER_ROOT = os.path.join(BASE_DIR, 'user_images')
+MEDIA_BUSINESS_ROOT = os.path.join(BASE_DIR, 'business_images')
 
 
 # Quick-start development settings - unsuitable for production

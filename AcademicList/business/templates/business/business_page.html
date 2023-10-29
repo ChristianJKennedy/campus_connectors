@@ -1,77 +1,89 @@
+{% extends "search/base.html" %}
+
+
 {% block content %}
+
     <h1>{{ business.name }}</h1>
+    <img src="{{ business.image.url }}" alt="{{ business.name }}" width="200">
     <p>Hours: {{ business.hours }}</p>
     <p>Address: {{ business.street_1 }} {% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</p>
     <p>Verified: {{ business.verified }}</p>
     <p>Category: {{ business.category }}</p>
     <p>Owned by: {{ business.owner }}</p>
 
-{% endblock %}
-
-<p>Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
-<form action="{% url 'upvote_business' business.id %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Upvote Business</button>
-</form>
-<form action="{% url 'downvote_business' business.id %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Downvote Business</button>
-</form>
 
 
-<h2>Reviews:</h2>
-{% for review in business.reviews.all %}
-<div class="review">
-    <p>{{ review.user }}</p>
-    <h3>{{ review.title }}</h3>
-    <p>{{ review.content }}</p>
-    <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }} | 
-        {% if review.is_flagged %}
-            <form action="{% url 'unflag_review' business.id review.id %}" method="post">
-                {% csrf_token %}
-                <button type="submit" name="unflag">Un-flag</button>
-            </form>
-        {% else %}
-            <form action="{% url 'flag_review' business.id review.id %}" method="post">
-                {% csrf_token %}
-                <button type="submit" name="flag">Flag</button>
-            </form>
-        {% endif %}
-    </p>
-
-    <form action="{% url 'upvote_review' business.id review.id %}" method="post">
+    <p>Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
+    <form action="{% url 'upvote_business' business.id %}" method="post">
         {% csrf_token %}
-        <button type="submit">Upvote</button>
+        <button type="submit">Upvote Business</button>
     </form>
-    <form action="{% url 'downvote_review' business.id review.id %}" method="post">
+    <form action="{% url 'downvote_business' business.id %}" method="post">
         {% csrf_token %}
-        <button type="submit">Downvote</button>
+        <button type="submit">Downvote Business</button>
     </form>
 
 
+    <h2>Reviews:</h2>
+    {% for review in business.reviews.all %}
+        <div class="review">
+            <img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" width="40">
+            <p>{{ review.user }}</p>
+            <h3>{{ review.title }}</h3>
+            <p>{{ review.content }}</p>
+            <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }} | 
+                {% if review.is_flagged %}
+                    <form action="{% url 'unflag_review' business.id review.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="unflag">Un-flag</button>
+                    </form>
+                {% else %}
+                    <form action="{% url 'flag_review' business.id review.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="flag">Flag</button>
+                    </form>
+                {% endif %}
+            </p>
 
-    
-    <!-- Display replies for the current review (Ali)-->
-    {% for reply in review.review_replies.all %}
-    <div class="reply">
-        <p>{{ reply.content }}</p>
-    </div>
+            <form action="{% url 'upvote_review' business.id review.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Upvote</button>
+            </form>
+            <form action="{% url 'downvote_review' business.id review.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Downvote</button>
+            </form>
+
+
+
+
+            <!-- Display replies for the current review (Ali)-->
+            {% for reply in review.review_replies.all %}
+            <div class="reply">
+                <img src="{{ reply.review.business.image.url }}" alt="{{ reply.business.name }}" width="40">
+                <p>{{ business.name }}</p>
+                <p>{{ reply.content }}</p>
+            </div>
+            {% endfor %}
+
+            <!-- Form to create a new reply for the current review -->
+            <form method="post" action="{% url 'create_review_reply' business.id review.id %}">
+                {% csrf_token %}
+                {{ reply_form.as_p }}
+                <button type="submit">Reply</button>
+            </form>
+
+        </div>
+        
     {% endfor %}
 
-    <!-- Form to create a new reply for the current review -->
-    <form method="post" action="{% url 'create_review_reply' business.id review.id %}">
+
+    <h2>Submit a Review:</h2>
+    <form method="post">
         {% csrf_token %}
-        {{ reply_form.as_p }}
-        <button type="submit">Reply</button>
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
     </form>
-    
-</div>
-{% endfor %}
 
 
-<h2>Submit a Review:</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit</button>
-</form>
+{% endblock %}
