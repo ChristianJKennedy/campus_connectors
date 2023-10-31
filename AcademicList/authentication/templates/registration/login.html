@@ -1,0 +1,12 @@
+{% extends "search/base.html" %}
+{% block content %}
+<h2>Log In</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.username.label_tag }} {{ form.username }}
+    <br>
+    {{ form.password.label_tag }} {{ form.password }}
+    <button type="submit">Log In</button>
+</form>
+<p>Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
+{% endblock %}

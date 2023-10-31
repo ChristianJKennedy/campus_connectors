@@ -18,6 +18,12 @@
                 <input class="form-control me-2" name="searched" type="search" placeholder="Search" aria-label="Search">
                 <button class="btn btn-outline-success" type="submit">Search</button>
             </form>
+            {% if user.is_authenticated %}
+            <p>Welcome, {{ user.username }}! <a href="{% url 'logout' %}">Logout</a></p>
+            {% else %}
+            <p><a href="{% url 'login' %}">Log in</a></p>
+            <p><a href="{% url 'signup' %}">Sign Up</a></p>
+            {% endif %}
         </div>
     </nav>
 
