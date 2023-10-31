@@ -12,7 +12,7 @@ urlpatterns = [
     # business review upvote downvote routes
     path('business/<int:business_id>/review/<int:review_id>/upvote/', views.upvote_review, name='upvote_review'),
     path('business/<int:business_id>/review/<int:review_id>/downvote/', views.downvote_review, name='downvote_review'),
-    
+
     # business review reply route (Ali)
     path('business/<int:business_id>/review/<int:review_id>/reply/', views.create_review_reply, name='create_review_reply'),
 
