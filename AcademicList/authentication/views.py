@@ -15,7 +15,9 @@
 #     return render(request, 'registration/signup.html', {'form': form})
 
 
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
+
+from main.models import UserProfile
 from .forms import UserRegisterForm, UserProfileForm
 
 def signup(request):
@@ -27,8 +29,16 @@ def signup(request):
             profile = profile_form.save(commit=False)
             profile.user = user
             profile.save()
-            return redirect('/')
+            return redirect('agreement', user_id=user.id)
     else:
         user_form = UserRegisterForm()
         profile_form = UserProfileForm()
     return render(request, 'registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
+
+def agreement(request, user_id):
+    user_profile = get_object_or_404(UserProfile, user_id=user_id)
+    if request.method == 'POST':
+        user_profile.agreement = True
+        user_profile.save()
+        return redirect('/')
+    return render(request, 'registration/agreement.html', {'user_profile': user_profile})
