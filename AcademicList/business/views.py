@@ -1,11 +1,13 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review, ReviewReply
+from main.models import Business, Review, ReviewReply, UserProfile
 from .forms import ReviewForm, ReviewReplyForm
 
 # business page function includes the review form
 def business_page(request, business_id):
-    # defining business
+    # defining business (Ali)
     business = get_object_or_404(Business, id=business_id)
+    # defining userprofile
+    userprofile = get_object_or_404(UserProfile, user=request.user)
     # calling all the business reviews
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
@@ -20,7 +22,7 @@ def business_page(request, business_id):
             review.save()
             return redirect('business_page', business_id=business.id)
         
-    return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
+    return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form}) 
     
 # upvote feature for business
 def upvote_business(request, business_id):
@@ -54,6 +56,17 @@ def downvote_review(request, business_id, review_id):
     
     return redirect('business_page', business_id=business_id)
 
+# flag feature for reviews (Ali)
+def flag_review(request, business_id, review_id):
+    review = get_object_or_404(Review, id=review_id, business_id=business_id)
+    if request.method == 'POST' and 'flag' in request.POST:
+        review.is_flagged = True
+        review.save()
+    elif request.method == 'POST' and 'unflag' in request.POST:
+        review.is_flagged = False
+        review.save()
+    return redirect('business_page', business_id=business_id)
+
 
 # reply feature for reviews (Ali)
 def create_review_reply(request, business_id, review_id):
@@ -76,6 +89,6 @@ def create_review_reply(request, business_id, review_id):
     else:
         reply_form = ReviewReplyForm()
         
-    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review,  'business': business})
+    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review, 'business': business})
 
 
