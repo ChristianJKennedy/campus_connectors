@@ -45,8 +45,7 @@
   width: 60%;
   flex-direction: column;
   justify-content: center;
-  padding-top: 7.5px;
-  padding-bottom: 7.5px;
+  padding-top: 15px;
   display: flex;
 }
 
@@ -67,12 +66,10 @@ button.navsearchicon {
   height: 60px;              
   background-image: url('../icons/searchIcon.svg');
   background-position: center;  
-  background-repeat: no-repeat; 
   position: absolute;           
-  right: 15px;                  
+  right: 10px;                  
   top: 50%;                     
-  transform: translateY(-50%);  
-  pointer-events: none;         
+  transform: translateY(-50%);           
   border: none;                 
   background-color: transparent;
   box-shadow: none;    

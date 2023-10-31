@@ -22,8 +22,9 @@
         <div class="navsearchbar">
             <form class="navsearchbar-field" role="search" method="post" action="{% url 'search_results' %}">
                 {% csrf_token %}
-                <input class="navtextfield" name="searched" type="search" placeholder="Search">
                 <button class="navsearchicon" type="submit"></button>
+                <input class="navtextfield" name="searched" type="search" placeholder="Search">
+                
             </form>
         </div>
         <!-- Account -->
