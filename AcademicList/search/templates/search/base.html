@@ -25,29 +25,33 @@
             </form>
         </div>
         <!-- Account -->
-        <div class="navaccount">
-          <div class="navaccount-backdrop">
             {% if user.is_authenticated %}
-                <div class="myaccount">
-                <div class="navaccount-img">
-                    <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
+              <div class="navaccount">
+                <div class="navaccount-backdrop">
+                  <div class="myaccount">
+                  <div class="navaccount-img">
+                      <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
+                  </div>
+                  <div class="navaccount-text">
+                      <h1 class="my-account">My Account</h1>
+                  </div>
+                  </div>
                 </div>
-                <div class="navaccount-text">
-                    <h1 class="my-account">My Account</h1>
-                </div>
-                </div>
+              </div>
             {% else %}
-                <div class="myaccount">
-                <div class="navaccount-img">
-                    <div class="navimg"><img src="static/icons/icons_411076.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+              <div class="navaccount">
+                <div class="navaccount-backdrop">
+                  <div class="myaccount">
+                  <div class="navaccount-img">
+                      <div class="navimg"><img src="static/icons/icons_411076.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+                  </div>
+                  <div class="navaccount-text">
+                      <h1 class="my-account login">Log in</h1>
+                  </div>
+                  </div>
                 </div>
-                <div class="navaccount-text">
-                    <h1 class="my-account login">Log in</h1>
-                </div>
-                </div>
+              </div>
             {% endif %}
-          </div>
-        </div>
       </div>
     </div>
 
