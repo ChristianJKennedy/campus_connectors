@@ -92,6 +92,7 @@ input.navtextfield {
   justify-content: center;
   align-items: center;
   display: flex;
+  text-decoration: none;
 }
 
 .navlogo-bacdrop {
@@ -101,7 +102,6 @@ input.navtextfield {
   border-radius: 15px;
   justify-content: center;
   align-items: center;
-  
   display: flex;
 }
 
@@ -110,6 +110,7 @@ input.navtextfield {
   margin-top: 0;
   margin-bottom: 0;
   font-size: 20px;
+  
 }
 
 .navaccount-backdrop {

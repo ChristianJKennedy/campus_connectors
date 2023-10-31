@@ -7,24 +7,21 @@
 <!-- Background -->
 <body class="body">
   <div class="page">
-
-
     <!-- Navbar -->
     <div class="navbar">
       <div class="navbar-elements">
         <!-- Logo -->
-        <div class="navlogo">
-          <div class="navlogo-bacdrop">
-            <h1 class="logo">&quot;Academics List&quot;</h1>
-          </div>
-        </div>
+        <a href="/" class="navlogo">
+                <div class="navlogo-bacdrop">
+                    <h1 class="logo">"Academics List"</h1>
+                </div>
+        </a>
         <!-- Search bar -->
         <div class="navsearchbar">
             <form class="navsearchbar-field" role="search" method="post" action="{% url 'search_results' %}">
                 {% csrf_token %}
                 <button class="navsearchicon" type="submit"></button>
                 <input class="navtextfield" name="searched" type="search" placeholder="Search">
-                
             </form>
         </div>
         <!-- Account -->
