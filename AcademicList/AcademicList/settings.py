@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'business',
     'dashboard',
     'authentication',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [

@@ -1,22 +1,5 @@
-# from django.contrib.auth import login, authenticate
-# from django.contrib.auth.forms import UserCreationForm
-# from django.shortcuts import render, redirect
-
-# def signup(request):
-#     if request.method == 'POST':
-#         form = UserCreationForm(request.POST)
-#         if form.is_valid():
-#             user = form.save()
-#             # Log the user in after registration
-#             login(request, user)
-#             return redirect('/')  
-#     else:
-#         form = UserCreationForm()
-#     return render(request, 'registration/signup.html', {'form': form})
-
 
 from django.shortcuts import get_object_or_404, render, redirect
-
 from main.models import UserProfile
 from .forms import UserRegisterForm, UserProfileForm
 
