@@ -2,35 +2,40 @@
 {% load static %}
 
 {% block content %}
-
-
     {% if searched %}
-        <div class="container">
-            <h1>You searched for "{{ searched }}"</h1>
-        </div>
-
-        <br>
-
-        <!--The below code block displays the businesses after searching (Ali)-->
-        {% for business in businesses %}
-        <div class="container py-1">
-            <div class="d-flex justify-content-around alert alert-secondary">
-                <div class="d-flex align-items-center"><img src="{{ business.image.url }}" alt="{{ business.name }}" width="100"> </div>
-                <div class="d-flex align-items-center"><h6>{{ business.name }}</h6> </div>
-                <div class="d-flex align-items-center">Upvote: {{ business.upvote }}, Downvote:{{ business.downvote }}</div>
-                <div class="d-flex align-items-center"> 
-                    {{ business.street_1 }}<br>
-                    {% if business.street_2 %}{{ business.street_2 }}<br>{% endif %}
-                    {{ business.city }}<br>
-                    {{ business.state }}
-                    {{ business.zip_code }}
+            <div class="slice">
+                <div class="slice-container">
+                <div class="searchresult">
+                    <div class="grid">
+                    {% for business in businesses %}
+                        <a href="{% url 'business_page' business.id %}">
+                            <div id="search-results-grid" class="businesscard">
+                                <div class="business-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" alt="" class="image"></div>
+                                <div class="business-details">
+                                <h1 class="business-name">{{ business.name }}</h1>
+                                <div class="business-address">
+                                    <h1 class="adress-field">{{ business.street_1 }}</h1>
+                                    <h1 class="adress-field">{% if business.street_2 %}{{ business.street_2 }}<br>{% endif %}</h1>
+                                    <h1 class="adress-field">{{ business.city }}, {{ business.state }}, {{ business.zip_code }}</h1>
+                                </div>
+                                <div class="votes">
+                                    <div class="up-votes">
+                                    <div class="upvote-icon"></div>
+                                    <h1 class="upvotes">{{ business.upvote }}</h1>
+                                    </div>
+                                    <h1 class="heading-2">|</h1>
+                                    <div class="down-votes">
+                                    <h1 class="heading">{{ business.downvote }}</h1>
+                                    <div class="downvotes"></div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                    </div>
                 </div>
-                <div class="d-flex align-items-center"><a href="{% url 'business_page' business.id %}" class="btn btn-primary">View</a> </div>
+                </div>
             </div>
-        </div>
-        
-        {% endfor %}
     {% endif %}
-
-
 {% endblock %}

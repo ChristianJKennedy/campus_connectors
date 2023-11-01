@@ -1,6 +1,5 @@
 <head>
-  <title>Academic List</title>
-  <link rel="stylesheet" href="static/CSS/search.css">
+  <link rel="stylesheet" href="static/CSS/base.css">
   <link rel="stylesheet" href="static/CSS/normalize.css">
 </head>
 
@@ -32,9 +31,11 @@
                   <div class="navaccount-img">
                       <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
                   </div>
-                  <div class="navaccount-text">
-                      <h1 class="my-account">My Account</h1>
-                  </div>
+                  <a href="/userprofile">
+                    <div class="navaccount-text">
+                        <h1 class="my-account">My Account</h1>
+                    </div>
+                  </a>
                   </div>
                 </div>
               </div>
@@ -43,7 +44,7 @@
                 <div class="navaccount-backdrop">
                   <div class="myaccount">
                   <div class="navaccount-img">
-                      <div class="navimg"><img src="static/icons/icons_411076.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+                      <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
                   </div>
                   <div class="navaccount-text">
                       <h1 class="my-account login">Log in</h1>
@@ -57,6 +58,7 @@
 
     <!-- Content -->
     {% block content %}
+
         <!-- Extended Content in here -->
 
     {% endblock %}

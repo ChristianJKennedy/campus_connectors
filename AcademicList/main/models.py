@@ -17,6 +17,7 @@ class UserProfile(models.Model):
     admin = models.BooleanField()
     business_owner = models.BooleanField()
     #Bio
+    bio = models.TextField(max_length=255)
     field_of_study = models.CharField(max_length=255)
     tags = models.CharField(max_length=255)
     pronouns = models.CharField(max_length=255)

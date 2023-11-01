@@ -1,6 +1,12 @@
 from django.shortcuts import render
 from main.models import Categories, Business
 
+
+# Created the userprofile view to render the userprofile.html
+def userprofile(request):
+    user = request.user
+    return render(request, 'userprofile.html', {'user': user})
+
 # Ctrated the dashboard view to render the dashboard.html
 def dashboard(request):
     categories = Categories.objects.all()
