@@ -17,22 +17,13 @@ class UserProfile(models.Model):
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
     #Bio
-<<<<<<< HEAD
-    bio = models.TextField(max_length=255)
-    field_of_study = models.CharField(max_length=255)
-    tags = models.CharField(max_length=255)
-    pronouns = models.CharField(max_length=255)
-    linkedin_link = models.CharField(max_length=255)
-    google_scholar_link = models.CharField(max_length=255)
-    university_webpage = models.CharField(max_length=255)
-=======
+    bio = models.TextField(max_length=255, default="")
     field_of_study = models.CharField(max_length=255, default="")
     tags = models.CharField(max_length=255, default="")
     pronouns = models.CharField(max_length=255, default="")
     linkedin_link = models.CharField(max_length=255, default="")
     google_scholar_link = models.CharField(max_length=255, default="")
     university_webpage = models.CharField(max_length=255, default="")
->>>>>>> bfc55a408b66558cb78fb71e4d5ced2a61751f2e
 
     def __str__(self):
         return self.user.username

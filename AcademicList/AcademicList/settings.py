@@ -144,11 +144,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-<<<<<<< HEAD
-STATIC_DIRS = [
-    BASE_DIR / "static"
-]
-=======
+STATIC_URL = '/static/'
+
 
 
 LOGIN_URL = '/auth/login/'
@@ -158,4 +155,3 @@ LOGIN_REDIRECT_URL = '/'
 # reset password - email would save into sent_emails folder
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
->>>>>>> bfc55a408b66558cb78fb71e4d5ced2a61751f2e

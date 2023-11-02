@@ -1,9 +1,9 @@
+{%load static%}
 <head>
-  <link rel="stylesheet" href="static/CSS/base.css">
-  <link rel="stylesheet" href="static/CSS/normalize.css">
+  <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/normalize.css' %}">
 </head>
-
-<<<<<<< HEAD
+ 
 <!-- Background -->
 <body class="body">
   <div class="page">
@@ -19,27 +19,10 @@
         <!-- Search bar -->
         <div class="navsearchbar">
             <form class="navsearchbar-field" role="search" method="post" action="{% url 'search_results' %}">
-=======
-<body>
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container d-flex justify-content-between">
-            <a class="navbar-brand" href="{% url 'base' %}">Academic's List</a>
-            <form class="d-flex" role="search" method="post" action="{% url 'search_results' %}">
->>>>>>> bfc55a408b66558cb78fb71e4d5ced2a61751f2e
                 {% csrf_token %}
                 <button class="navsearchicon" type="submit"></button>
                 <input class="navtextfield" name="searched" type="search" placeholder="Search by City Name, Zip-Code, or Business Name......">
             </form>
-            <div style="color: white;" class="d-flex">
-                {% if user.is_authenticated %}
-                <a class="nav-link px-4" href="#">Welcome, {{ user.username }}!</a>
-                <a class="nav-link" href="{% url 'logout' %}">Logout</a>
-                {% else %}
-                <a class="nav-link px-4" href="{% url 'login' %}">Log in</a>
-                <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-                {% endif %}
-            </div>
         </div>
         <!-- Account -->
             {% if user.is_authenticated %}
