@@ -8,6 +8,10 @@ def signup(request):
         user_form = UserRegisterForm(request.POST)
         profile_form = UserProfileForm(request.POST)
         if user_form.is_valid() and profile_form.is_valid():
+            email = user_form.cleaned_data.get('email')
+            if not email.endswith('.edu'):
+                user_form.add_error('email', 'Email must end with .edu')
+                return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
             user = user_form.save()
             profile = profile_form.save(commit=False)
             profile.user = user
