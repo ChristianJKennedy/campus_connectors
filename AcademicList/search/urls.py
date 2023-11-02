@@ -4,7 +4,7 @@ from django.conf import settings # (Ali)
 from django.conf.urls.static import static # (Ali)
 
 urlpatterns = [
-    path('', views.base_page),
+    path('', views.base_page, name='base'),
     path('search_results', views.search_results, name='search_results')
 ]
 

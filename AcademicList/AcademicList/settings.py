@@ -54,6 +54,8 @@ INSTALLED_APPS = [
     'search',
     'business',
     'dashboard',
+    'authentication',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
@@ -142,3 +144,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+LOGIN_URL = '/auth/login/'
+LOGOUT_URL = '/auth/logout/'
+LOGIN_REDIRECT_URL = '/'
+
+# reset password - email would save into sent_emails folder
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
