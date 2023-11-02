@@ -6,7 +6,7 @@
             <div class="info-card">
                 <div class="card-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" class="cardimg"></div>
                 <div class="infocard">
-                    <h1 class="info name">Business Name: {{ business.name }}</h1>
+                    <h1 class="info name">{{ business.name }}</h1>
                     <h1 class="info label">Hours: {{ business.hours }}</h1>
                     <h1 class="info label">Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</h1>                    
                     <h1 class="info label">Owned by: {{ business.owner }}</h1>                    
@@ -30,6 +30,39 @@
             </div>
         </div> 
     </div>
+
+    <h1 class="title-reviews">Reviews</h1>
+    
+    {% for review in business.reviews.all %}
+    <div class="slice">
+        <div class="slice-container">
+        <div class="info-review-card">
+            <div class="review-container">
+            <div class="review-account">
+                <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                <h1 class="reviewaccname">{{ review.user }}</h1>
+            </div>
+            <div class="review-content">
+                <h1 class="review-title">{{ review.title }}</h1>
+                <p class="review">{{ review.content }}</p>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="slice">
+        <div class="slice-container">
+            <h2>Submit a Review:</h2>
+            <form method="post" lass="mb-5">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success">Submit</button>
+            </form>
+        </div>
+    </div>
+
+
 
 
 {% endblock %}

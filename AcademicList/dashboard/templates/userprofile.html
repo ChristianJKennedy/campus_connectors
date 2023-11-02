@@ -4,10 +4,10 @@
 
   <div class="slice">
     <div class="slice-container">
-      <div class="user-info">
-        <div class="user-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="userimg"></div>
-        <div class="userinfo">
-          <h1 class="info name">Name: {{user.username}}</h1>
+      <div class="info-card">
+        <div class="card-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
+        <div class="infocard">
+          <h1 class="info name">{{user.username}}</h1>
           <h1 class="info label">pronoun:</h1>
           <h1 class="info pronoun">{{user.userprofile.pronouns}}</h1>
           <h1 class="info label">tags:</h1>

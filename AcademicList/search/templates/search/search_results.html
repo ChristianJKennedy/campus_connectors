@@ -3,6 +3,7 @@
 
 {% block content %}
     {% if searched %}
+        <h1 class="title">Search Results</h1>
             <div class="slice">
                 <div class="slice-container">
                 <div class="searchresult">
@@ -25,8 +26,8 @@
                                     </div>
                                     <h1 class="heading-2">|</h1>
                                     <div class="down-votes">
-                                    <h1 class="heading">{{ business.downvote }}</h1>
-                                    <div class="downvotes"></div>
+                                    <h1 class="downvotes">{{ business.downvote }}</h1>
+                                    <div class="downvote-icon"></div>
                                     </div>
                                 </div>
                                 </div>
