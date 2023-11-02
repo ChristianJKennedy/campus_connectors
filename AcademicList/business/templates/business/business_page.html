@@ -1,86 +1,68 @@
 {% extends "search/base.html" %}
 
 {% block content %}
-
-<div class="container mt-5">
-    <img src="{{ business.image.url }}" alt="{{ business.name }}" width="200">
-    <h1>{{ business.name }}</h1>
-    <p>Hours: {{ business.hours }}</p>
-    <p>Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</p>
-    <p>Verified: {{ business.verified }}</p>
-    <p>Owned by: {{ business.owner }}</p>
-
-    <p class="font-weight-bold">Category:</p>
-    <p>{{ business.category }}</p>
-
-    <div class="d-flex align-items-center mb-3">
-        <p class="mr-3">Upvotes: {{ business.upvote }} | Downvotes: {{ business.downvote }}</p>
-        <form action="{% url 'upvote_business' business.id %}" method="post" class="mr-2">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-success btn-sm">Upvote Business</button>
-        </form>
-        <form action="{% url 'downvote_business' business.id %}" method="post">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">Downvote Business</button>
-        </form>
+    <div class="slice">
+        <div class="slice-container">
+            <div class="info-card">
+                <div class="card-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" class="cardimg"></div>
+                <div class="infocard">
+                    <h1 class="info name">{{ business.name }}</h1>
+                    <h1 class="info label">Hours: {{ business.hours }}</h1>
+                    <h1 class="info label">Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</h1>                    
+                    <h1 class="info label">Owned by: {{ business.owner }}</h1>                    
+                    <div class="votes-businesspage">
+                        <div class="up-votes">
+                        <form action="{% url 'upvote_business' business.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="upvote-icon"></button>
+                        </form>
+                        <h1 class="upvotes">{{ business.upvote }}</h1>
+                        </div>
+                        <div class="down-votes">
+                        <h1 class="downvotes">{{ business.downvote }}</h1>
+                        <form action="{% url 'downvote_business' business.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="downvote-icon"></button>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
     </div>
 
-    <h2 class="mt-4">Reviews:</h2>
+    <h1 class="title-reviews">Reviews</h1>
+    
     {% for review in business.reviews.all %}
-    <div class="review border p-3 my-3">
-        <div class="d-flex align-items-center">
-            <img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" width="40" class="rounded-circle mr-3">
-            <div>
-                <p><strong>{{ review.user }}</strong></p>
-                <h3>{{ review.title }}</h3>
+    <div class="slice">
+        <div class="slice-container">
+        <div class="info-review-card">
+            <div class="review-container">
+            <div class="review-account">
+                <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                <h1 class="reviewaccname">{{ review.user }}</h1>
             </div>
-            <img src="{{ review.review.business.image.url }}" alt="{{ review.business.name }}" width="40" class="rounded-circle ml-auto">
+            <div class="review-content">
+                <h1 class="review-title">{{ review.title }}</h1>
+                <p class="review">{{ review.content }}</p>
+            </div>
+            </div>
         </div>
-        <p>{{ review.content }}</p>
-        <p>Upvotes: {{ review.upvote }} | Downvotes: {{ review.downvote }}
-            <span class="ml-3">
-                {% if review.is_flagged %}
-                <form action="{% url 'unflag_review' business.id review.id %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit" name="unflag">Un-flag</button>
-                </form>
-                {% else %}
-                <form action="{% url 'flag_review' business.id review.id %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit" name="flag">Flag</button>
-                </form>
-                {% endif %}
-            </span>
-        </p>
-
-        <!-- Display replies for the current review -->
-        {% for reply in review.review_replies.all %}
-        <div class="reply ml-5 mt-3 border p-3">
-            <img src="{{ reply.review.business.image.url }}" alt="{{ reply.business.name }}" width="40" class="rounded-circle mr-3">
-            <p>{{ reply.content }}</p>
         </div>
-        {% endfor %}
-
-        <!-- Form to create a new reply for the current review -->
-        <form method="post" action="{% url 'create_review_reply' business.id review.id %}" class="mt-3">
-            {% csrf_token %}
-            {{ reply_form.as_p }}
-            <button type="submit" class="btn btn-primary btn-sm">Reply</button>
-        </form>
     </div>
     {% endfor %}
+    <div class="slice">
+        <div class="slice-container">
+            <h2>Submit a Review:</h2>
+            <form method="post" lass="mb-5">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success">Submit</button>
+            </form>
+        </div>
+    </div>
 
-    <h2>Submit a Review:</h2>
-    <form method="post" class="mb-5">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Submit</button>
-    </form>
-</div>
 
-<!-- Bootstrap JS, Popper.js, and jQuery -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 
 {% endblock %}
