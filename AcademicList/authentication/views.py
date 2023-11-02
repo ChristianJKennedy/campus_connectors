@@ -16,7 +16,7 @@ def signup(request):
     else:
         user_form = UserRegisterForm()
         profile_form = UserProfileForm()
-    return render(request, 'registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
+    return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
 
 def agreement(request, user_id):
     user_profile = get_object_or_404(UserProfile, user_id=user_id)
@@ -24,4 +24,4 @@ def agreement(request, user_id):
         user_profile.agreement = True
         user_profile.save()
         return redirect('/')
-    return render(request, 'registration/agreement.html', {'user_profile': user_profile})
+    return render(request, 'authentication/registration/agreement.html', {'user_profile': user_profile})
