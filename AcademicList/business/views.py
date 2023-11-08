@@ -1,13 +1,12 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, ReviewReply, UserProfile
 from .forms import ReviewForm, ReviewReplyForm
+from django.contrib.auth.models import AnonymousUser
 
 # business page function includes the review form
 def business_page(request, business_id):
     # defining business (Ali)
     business = get_object_or_404(Business, id=business_id)
-    # defining userprofile
-    userprofile = get_object_or_404(UserProfile, user=request.user)
     # calling all the business reviews
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
@@ -22,7 +21,11 @@ def business_page(request, business_id):
             review.save()
             return redirect('business_page', business_id=business.id)
         
-    return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form}) 
+    if request.user.is_authenticated:
+        userprofile = get_object_or_404(UserProfile, user=request.user)
+        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
+    else:
+        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
     
 # upvote feature for business
 def upvote_business(request, business_id):

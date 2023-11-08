@@ -1,4 +1,4 @@
-{% extends "search/base.html" %}
+{% extends "main/base.html" %}
 
 {% block content %}
     <div class="slice">
@@ -51,18 +51,19 @@
         </div>
     </div>
     {% endfor %}
-    <div class="slice">
-        <div class="slice-container">
-            <h2>Submit a Review:</h2>
-            <form method="post" lass="mb-5">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-success">Submit</button>
-            </form>
+
+    {% if user.is_authenticated %}
+        <div class="slice">
+            <div class="slice-container">
+                <h2>Submit a Review:</h2>
+                <form method="post" lass="mb-5">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </form>
+            </div>
         </div>
-    </div>
-
-
+    {% endif %}
 
 
 {% endblock %}
