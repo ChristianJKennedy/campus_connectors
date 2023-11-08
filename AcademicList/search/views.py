@@ -3,11 +3,6 @@ from main.models import Business, Review, ReviewReply, Categories, User
 # from django.db.models import Q, F, Value, FloatField
 from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
 
-
-def base_page(request):
-    user = request.user
-    return render(request, 'search/base.html', {'user': user})
-
 def search_results(request):
     if request.method == "POST":
         searched = request.POST['searched']

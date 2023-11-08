@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     'main',
     'search',
     'business',
-    'dashboard',
+    'userprofile',
     'authentication',
     'widget_tweaks',
 ]
