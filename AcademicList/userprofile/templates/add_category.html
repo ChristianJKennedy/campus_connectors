@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <!-- Add Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="mt-4">
+            {% if user.is_authenticated and user.is_staff %}
+            <h2>Add Category</h2>
+            <form method="post" class="mb-3">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Category Name:</label>
+                    <input type="text" name="name" id="name" class="form-control" required>
+                </div>
+                <button type="submit" name="add_category" class="btn btn-primary">Add Category</button>
+            </form>
+
+        </div>
+
+        <div class="mt-4">
+            <h2>Categories</h2>
+            <ul class="list-group">
+                {% for category in categories %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ category.name }}
+                    <form method="post" class="mb-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="category_id" value="{{ category.id }}">
+                        <a class="btn btn-warning btn-sm" href="{% url 'category_detail' category.id %}">See Businesses</a>
+                        <button type="submit" name="remove_category" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </li>
+                {% empty %}
+                <p>No categories available.</p>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</body>

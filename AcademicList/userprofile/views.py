@@ -7,7 +7,7 @@ def userprofile(request):
     user = request.user
     return render(request, 'userprofile.html', {'user': user})
 
-# Ctrated the dashboard view to render the dashboard.html
+# Created the dashboard view to render the dashboard.html
 def dashboard(request):
     categories = Categories.objects.all()
     business = Business.objects.all()
@@ -21,6 +21,25 @@ def dashboard(request):
             add_business(request)     
     # rendering the dashboard.html with the categories and business objects
     return render(request, 'dashboard.html', {'categories': categories, 'business': business})
+
+# Created add_category_page to render the add_category.html
+def add_category_page(request):
+    categories = Categories.objects.all()
+    businesses = Business.objects.all()
+
+    if request.method == 'POST':
+        if 'add_category' in request.POST:
+            add_category(request)
+        elif 'remove_category' in request.POST:
+            remove_category(request)
+    return render(request, 'add_category.html', {'categories': categories, 'businesses': businesses})
+
+# Created Category Detail view to render the category_detail.html
+def category_detail(request, category_id):
+    category = Categories.objects.get(id=category_id)
+    businesses = Business.objects.filter(category=category)
+    return render(request, 'category_detail.html', {'category': category, 'businesses': businesses})
+
 
 # defining each function
 

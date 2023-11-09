@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ category.name }}</title>
+    <!-- Add Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+
+<div class="container mt-5">
+    <h2>{{ category.name }}</h2>
+
+    <h4>Businesses</h4>
+    <ul class="list-group">
+        {% for business in category.business_set.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <p>{{ business.name }}</p>
+                <p>{{ business.hours }}</p>
+            </li>
+        {% empty %}
+            <p>No businesses in this category.</p>
+        {% endfor %}
+    </ul>   
+</div>
