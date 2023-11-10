@@ -6,10 +6,10 @@ from django.contrib.auth.models import User
 class UserForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['username', 'first_name', 'last_name', 'email']
+        fields = ['username', 'first_name', 'last_name', 'email', ]
 
 class UserProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
-        fields = ['tags', 'pronouns', 'bio']
+        fields = ['image', 'street_1', 'street_1', 'city', 'state', 'zip_code', 'tags', 'pronouns', 'bio', 'field_of_study', 'linkedin_link', 'google_scholar_link', 'university_webpage']
    

@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
-from django.db.models.signals import post_save
-from django.dispatch import receiver
+
 
 # Since this is the main app, I put all the models needed in here
 # To call any of these models in another app, use the 'from main.models import <model name>'
