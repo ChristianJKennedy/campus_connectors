@@ -1,5 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from main.models import Categories, Business
+from .forms import UserForm, UserProfileForm
+from django.db import models
 
 
 # Created the userprofile view to render the userprofile.html
@@ -62,3 +64,20 @@ def add_business(request):
     )
     business.save()
     
+
+
+
+
+
+def edit_profile(request):
+    if request.method == 'POST':
+        user_form = UserForm(request.POST, instance=request.user)
+        profile_form = UserProfileForm(request.POST, instance=request.user.userprofile)
+        if user_form.is_valid() and profile_form.is_valid():
+            user_form.save()
+            profile_form.save()
+            return redirect('userprofile')
+    else:
+        user_form = UserForm(instance=request.user)
+        profile_form = UserProfileForm(instance=request.user.userprofile)
+    return render(request, 'edit_profile.html', {'user_form': user_form, 'profile_form': profile_form})
