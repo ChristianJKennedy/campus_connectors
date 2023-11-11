@@ -39,7 +39,11 @@
         <div class="info-review-card">
             <div class="review-container">
             <div class="review-account">
-                <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                {% if review.user.userprofile.image %}
+                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                {% else %}
+                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                {% endif %}
                 <h1 class="reviewaccname">{{ review.user }}</h1>
             </div>
             <div class="review-content">
