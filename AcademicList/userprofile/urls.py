@@ -7,4 +7,6 @@ urlpatterns = [
     path('add_category', views.add_category_page, name='add_category'),
     path('category_detail/<int:category_id>', views.category_detail, name='category_detail'),
     path('add_business', views.add_business_page, name='add_business'),
+    path('remove_business/', views.remove_business, name='remove_business'),
+
 ]

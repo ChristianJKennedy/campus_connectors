@@ -19,13 +19,11 @@
           <h1 class="info label">bio:</h1>
           <h1 class="info bio">{{user.userprofile.bio}}</h1>
           <div class= "btn-container">
-            {% if user.is_authenticated and user.is_staff %}
               <a href="/dashboard">
                   <div class="btn-small">
                       <h1 class="btn-text-small">Dashboard</h1>
                   </div>
               </a>
-            {% endif %}
             <div class="btn-small">
               <h1 class="btn-text-small">edit profile</h1>
             </div>

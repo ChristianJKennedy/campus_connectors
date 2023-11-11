@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from main.models import Categories, Business
 from django.core.files.storage import FileSystemStorage
 
@@ -13,14 +13,7 @@ def userprofile(request):
 def dashboard(request):
     categories = Categories.objects.all()
     business = Business.objects.all()
-    # calling each function based on the button pressed
-    if request.method == 'POST':
-        if 'add_category' in request.POST:
-            add_category(request)
-        elif 'remove_category' in request.POST:
-            remove_category(request)
-        elif 'add_business' in request.POST:
-            add_business(request)     
+    
     # rendering the dashboard.html with the categories and business objects
     return render(request, 'dashboard.html', {'categories': categories, 'business': business})
 
@@ -49,15 +42,16 @@ def add_business_page(request):
     businesses = user.businesses.all()
 
     if request.method == 'POST':
-        uploaded_file = request.FILES['image']
-        fs = FileSystemStorage()
-        fs.save(uploaded_file.name, uploaded_file)
-        name = fs.save(uploaded_file.name, uploaded_file)
-        url = fs.url(name)
-        if 'add_business' in request.POST:
-            add_business(request)
-        elif 'remove_business' in request.POST:
-            remove_business(request)
+        if 'image' in request.FILES:
+            uploaded_file = request.FILES['image']
+            fs = FileSystemStorage()
+            fs.save(uploaded_file.name, uploaded_file)
+            name = fs.save(uploaded_file.name, uploaded_file)
+            url = fs.url(name)
+            if 'add_business' in request.POST:
+                add_business(request)
+            elif 'remove_business' in request.POST:
+                remove_business(request)
     return render(request, 'add_business.html', {'categories': categories, 'businesses': businesses, 'user': user})
 
 # defining each function
@@ -77,9 +71,9 @@ def remove_category(request):
 # remove_business function to remove a business
 def remove_business(request):
     business_id = request.POST['business_id']
-    business = Categories.objects.get(id=business_id)
+    business = Business.objects.get(id=business_id)
     business.delete()
-    
+
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
