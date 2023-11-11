@@ -65,19 +65,28 @@ def add_business(request):
     business.save()
     
 
-
-
-
-
 def edit_profile(request):
+    """
+    View function that handles the editing of a user's profile.
+
+    If the request method is POST, the function validates the user and profile forms,
+    saves the changes to the database, and redirects to the user's profile page.
+    If the request method is GET, the function renders the edit profile page with the
+    user and profile forms pre-filled with the user's current information.
+    """
     if request.method == 'POST':
+        # If the request method is POST, validate the user and profile forms
         user_form = UserForm(request.POST, instance=request.user)
         profile_form = UserProfileForm(request.POST, request.FILES, instance=request.user.userprofile)
         if user_form.is_valid() and profile_form.is_valid():
+            # If both forms are valid, save the changes to the database
             user_form.save()
             profile_form.save()
+            # Redirect to the user's profile page
             return redirect('userprofile')
     else:
+        # If the request method is GET, render the edit profile page with the user and profile forms
+        # pre-filled with the user's current information
         user_form = UserForm(instance=request.user)
         profile_form = UserProfileForm(instance=request.user.userprofile)
     return render(request, 'edit_profile.html', {'user_form': user_form, 'profile_form': profile_form})

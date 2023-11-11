@@ -2,8 +2,7 @@
 
 {% block content %}
   <h2>Edit profile</h2>
-  <form method="POST" enctype="multipart/form-data">  <!-- Add enctype attribute here -->
-    {% csrf_token %}
+  <form method="POST" enctype="multipart/form-data"> 
     {{ user_form.as_p }}
     {{ profile_form.as_p }}
    
