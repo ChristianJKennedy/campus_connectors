@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from main.models import Categories, Business
+from django.core.files.storage import FileSystemStorage
+
 
 
 # Created the userprofile view to render the userprofile.html
@@ -40,6 +42,23 @@ def category_detail(request, category_id):
     businesses = Business.objects.filter(category=category)
     return render(request, 'category_detail.html', {'category': category, 'businesses': businesses})
 
+# Created add_business_page to render the add_business.html
+def add_business_page(request):
+    user = request.user
+    categories = Categories.objects.all()
+    businesses = user.businesses.all()
+
+    if request.method == 'POST':
+        uploaded_file = request.FILES['image']
+        fs = FileSystemStorage()
+        fs.save(uploaded_file.name, uploaded_file)
+        name = fs.save(uploaded_file.name, uploaded_file)
+        url = fs.url(name)
+        if 'add_business' in request.POST:
+            add_business(request)
+        elif 'remove_business' in request.POST:
+            remove_business(request)
+    return render(request, 'add_business.html', {'categories': categories, 'businesses': businesses, 'user': user})
 
 # defining each function
 
@@ -54,11 +73,18 @@ def remove_category(request):
     category_id = request.POST['category_id']
     category = Categories.objects.get(id=category_id)
     category.delete()
+
+# remove_business function to remove a business
+def remove_business(request):
+    business_id = request.POST['business_id']
+    business = Categories.objects.get(id=business_id)
+    business.delete()
     
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
     hours = request.POST['hours']
+    image = request.FILES['image']
     street_1 = request.POST['street_1']
     street_2 = request.POST['Street_2']
     city = request.POST['city']
@@ -71,6 +97,7 @@ def add_business(request):
     business = Business(
         name=name,
         hours=hours,
+        image=image,
         street_1=street_1,
         Street_2=street_2,
         city=city,
