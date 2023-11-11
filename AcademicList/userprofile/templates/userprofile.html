@@ -5,7 +5,11 @@
   <div class="slice">
     <div class="slice-container">
       <div class="info-card">
-        <div class="card-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
+        {% if user.userprofile.image %}
+          <div class="card-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
+        {% else %}
+          <div class="card-img"><img src="static/icons/Profile.svg" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
+        {% endif %}
         <div class="infocard">
           <h1 class="info name">{{user.username}}</h1>
           <h1 class="info label">pronoun:</h1>

@@ -30,7 +30,11 @@
                 <div class="navaccount-backdrop">
                   <div class="myaccount">
                   <div class="navaccount-img">
+                    {% if user.userprofile.image %}
                       <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
+                    {% else %}
+                      <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+                    {% endif %}
                   </div>
                   <a href="/userprofile">
                     <div class="navaccount-text">
