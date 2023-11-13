@@ -1,25 +1,28 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>{{ category.name }}</title>
     <!-- Add Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
 
 </head>
 
-<div class="container mt-5">
-    <h2>{{ category.name }}</h2>
-
-    <h4>Businesses</h4>
-    <ul class="list-group">
+<div class="category-container">
+    <h2>{{ category.name }} Businesses</h2>
+    <ul class="">
         {% for business in category.business_set.all %}
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <p>{{ business.name }}</p>
-                <p>{{ business.hours }}</p>
+            <li class="business-list">
+                <p><b>{{ business.name }}</b> </p>
+                <!-- <p><b>Address:</b> {{ business.street_1 }}, {{ business.city }}, {{ business.state }}-{{ business.zip_code }}</p> -->
+                <p><b>Hours:</b> {{ business.hours }}</p>
             </li>
         {% empty %}
             <p>No businesses in this category.</p>
         {% endfor %}
     </ul>   
 </div>
+{% endblock %}
