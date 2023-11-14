@@ -90,12 +90,12 @@
             <div class="categoriescontainer">
               <div class="categories-grid">
                 {% for category in recommended_categories %}
-                  <div class="category-card">
+                  <a href="{% url 'category_page' category.id %}" class="category-card">
                     <div class="category-img"><img src="{{ category.image }}"  loading="lazy" alt="" class="c-card"></div>
                     <div class="category-title">
                       <h1 class="c-title">{{ category.name }}</h1>
                     </div>
-                  </div>
+                  </a>
                 {% endfor %}                                                                                                            
               </div>
             </div>
