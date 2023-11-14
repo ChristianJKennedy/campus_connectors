@@ -81,7 +81,7 @@
                     <!-- {{ business.name }} -->
                     <a href="{% url 'business_page' business.id %}">{{ business.name }}</a>
 
-                    <form method="post" class="">
+                    <form method="post" class="" action="{% url 'remove_business' %}">
                         {% csrf_token %}
                         <input type="hidden" name="business_id" value="{{ business.id }}">
                         <button type="submit" name="remove_business" class="btn-danger">Remove</button>

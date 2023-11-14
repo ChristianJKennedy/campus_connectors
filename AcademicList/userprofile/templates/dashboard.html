@@ -1,20 +1,24 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Dashboard</title>
-    <!-- Add Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
 </head>
 <body>
 
-<div class="container mt-5">
+<div class="category-container">
     <h1 class="text-center">Dashboard</h1>
 
-    <a href="{% url 'add_category' %}" class="btn btn-primary">Add Category</a>
-    <a href="{% url 'add_business' %}" class="btn btn-primary">Add Business</a>
+    {% if user.is_authenticated and user.is_staff %}
+        <a href="{% url 'add_category' %}" class="add-category">Add Category</a>
+    {% endif %}
+    <a href="{% url 'add_business' %}" class="add-category">Add Business</a>
 
 </div>
 
 </body>
 </html>
+{% endblock %}

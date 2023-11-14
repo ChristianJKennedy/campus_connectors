@@ -73,6 +73,7 @@ def remove_business(request):
     business_id = request.POST['business_id']
     business = Business.objects.get(id=business_id)
     business.delete()
+    return redirect('add_business')
 
 # add_business function to add a business
 def add_business(request):

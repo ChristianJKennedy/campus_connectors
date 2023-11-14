@@ -12,7 +12,8 @@
 
 .add-category {
     display:inline-block;
-    width: 10%;
+    width: 20%;
+    text-decoration: none;
     padding: 10px;
     border: none;
     border-radius: 5px;
