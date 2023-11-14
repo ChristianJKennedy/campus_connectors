@@ -31,6 +31,7 @@ class UserProfile(models.Model):
 
 # I made the name plurar for this model so that the reference will be easier instead of having Categorys.
 class Categories(models.Model):
+    image = models.ImageField(upload_to='category_images/', default='null')
     name = models.CharField(max_length=50)
     
     def __str__(self):

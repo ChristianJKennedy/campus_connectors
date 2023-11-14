@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect
 from main.models import Categories, Business
 from .forms import UserForm, UserProfileForm
-from django.db import models
 
 
 # Created the userprofile view to render the userprofile.html

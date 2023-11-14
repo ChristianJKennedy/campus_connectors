@@ -3,6 +3,14 @@ from main.models import Business, Review, ReviewReply, Categories, User
 # from django.db.models import Q, F, Value, FloatField
 from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
 
+def search_page(request):
+    user = request.user
+    categories = Categories.objects.all()
+    recommended_categories = categories [:8]
+    
+    return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
+
+
 def search_results(request):
     if request.method == "POST":
         searched = request.POST['searched']
