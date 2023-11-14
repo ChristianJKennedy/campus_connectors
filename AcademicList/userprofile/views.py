@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from main.models import Categories, Business
 from .forms import UserForm, UserProfileForm
+from django.contrib.auth import get_user_model
 from django.db import models
 
 
@@ -90,3 +91,9 @@ def edit_profile(request):
         user_form = UserForm(instance=request.user)
         profile_form = UserProfileForm(instance=request.user.userprofile)
     return render(request, 'edit_profile.html', {'user_form': user_form, 'profile_form': profile_form})
+
+def delete_profile(request):
+    User = get_user_model()
+    user = User.objects.get(username=request.user.username)
+    user.delete()
+    return redirect('http://127.0.0.1:8000/')  # Redirect to home page or login page after deleting the profile
