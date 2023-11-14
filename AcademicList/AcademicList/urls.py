@@ -15,6 +15,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 urlpatterns = [
@@ -26,3 +28,8 @@ urlpatterns = [
     path('', include('authentication.urls')),
 ]
 
+# (Ali & Amer)
+# # This will serve media files at the MEDIA_BUSINESS_URL path during development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_BUSINESS_URL, document_root=settings.MEDIA_BUSINESS_ROOT)
+    urlpatterns += static(settings.MEDIA_CATEGORIES_URL, document_root=settings.MEDIA_CATEGORIES_ROOT)

@@ -4,7 +4,7 @@
 }
 
 .title{
-  align-self:center;
+  align-self:center; 
   margin: 0;
   font-size: 50px;
 }
@@ -483,6 +483,7 @@ button.downvote-icon:hover {
 .info {
   color: #fff;
   margin-top: 0;
+  word-break: break-all;
 }
 
 .info.name {
@@ -492,7 +493,7 @@ button.downvote-icon:hover {
 
 .info.pronoun {
   margin-bottom: 0;
-  font-size: 25px;
+  font-size: 20px;
 }
 
 .info.label {

@@ -1,0 +1,108 @@
+{%load static%}
+
+<head>
+  <link rel="stylesheet" href="{% static 'CSS/searchpage.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/normalize.css' %}">
+</head>
+
+<body>
+  <div class="page">
+    <div class="navbar">
+      <div class="navbar-elements">
+
+        <!-- Logo -->
+        <a href="/" class="navlogo">
+            <div class="navlogo-bacdrop">
+                <h1 class="logo">"Academics List"</h1>
+            </div>
+        </a>
+
+        <!-- Links -->
+        <div class="home-links">
+          <div class="links">
+            <ul role="list" class="list">
+              <li class="list-item">
+                <a href="#" class="link">Text Link</a>
+              </li>
+              <li class="list-item">
+                <a href="#" class="link">Text Link</a>
+              </li>
+              <li class="list-item">
+                <a href="#" class="link">Text Link</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Account -->
+        {% if user.is_authenticated %}
+            <div class="navaccount">
+            <div class="navaccount-backdrop">
+                <div class="myaccount">
+                <div class="navaccount-img">
+                {% if user.userprofile.image %}
+                    <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
+                {% else %}
+                    <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+                {% endif %}
+                </div>
+                <a href="/userprofile">
+                <div class="navaccount-text">
+                    <h1 class="my-account">My Account</h1>
+                </div>
+                </a>
+                </div> 
+            </div>
+            </div>
+        {% else %}
+            <div class="navaccount">
+            <div class="navaccount-backdrop">
+                <div class="myaccount">
+                <div class="navaccount-img">
+                    <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
+                </div>
+                <a href="/login">
+                <div class="navaccount-text">
+                    <h1 class="my-account login">Log in</h1>
+                </div>
+                </div>
+                </a>
+            </div>
+            </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="slice">
+      <div class="slice-container">
+        <div class="searchbar-container">
+          <div class="searchbar-card">
+            <div class="searchbarcontainer">
+                <form class="navsearchbar-field home" role="search" method="post" action="{% url 'search_results' %}">
+                    {% csrf_token %}
+                    <button class="navsearchicon" type="submit"></button>
+                    <input class="navtextfield" name="searched" type="search" placeholder="Search by City Name, Zip-Code, or Business Name......">
+                </form>
+            </div>
+
+            <!-- Categories -->
+            <div class="categoriescontainer">
+              <div class="categories-grid">
+                {% for category in recommended_categories %}
+                  <div class="category-card">
+                    <div class="category-img"><img src="{{ category.image }}"  loading="lazy" alt="" class="c-card"></div>
+                    <div class="category-title">
+                      <h1 class="c-title">{{ category.name }}</h1>
+                    </div>
+                  </div>
+                {% endfor %}                                                                                                            
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
