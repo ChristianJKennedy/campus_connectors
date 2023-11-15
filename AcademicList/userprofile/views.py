@@ -4,7 +4,6 @@ from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
 from django.contrib.auth import get_user_model
 
-
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
     user = request.user
@@ -59,9 +58,17 @@ def add_business_page(request):
 
 # add_category function to add a category
 def add_category(request):
-    name = request.POST['name']
-    category = Categories(name=name)
-    category.save()
+    if request.method == 'POST':
+        name = request.POST['name']
+        image = request.FILES.get('picture')  # Retrieve the uploaded image
+
+        category = Categories(name=name, image=image)
+
+        if image:
+            category.image = image  # Assign the image to the category's picture field
+
+        category.save()
+
 
 # remove_category function to remove a category
 def remove_category(request):
