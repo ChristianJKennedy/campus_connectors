@@ -6,6 +6,10 @@ from django.conf.urls.static import static # (Ali)
 urlpatterns = [
     # business profile page
     path('business/<int:business_id>/', views.business_page, name='business_page'),
+    
+    # Category page
+    path('category/<int:category_id>/', views.category_page, name='category_page'),
+    
     # business upvote downvote routes
     path('business/<int:business_id>/upvote/', views.upvote_business, name='upvote_business'),
     path('business/<int:business_id>/downvote/', views.downvote_business, name='downvote_business'),

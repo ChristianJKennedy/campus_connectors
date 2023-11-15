@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.db import models
 
 
+
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
     user = request.user
