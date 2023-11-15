@@ -14,6 +14,7 @@
 
     {% if user.is_authenticated and user.is_staff %}
         <a href="{% url 'add_category' %}" class="add-category">Add Category</a>
+        <a href="{% url 'user_list' %}" class="add-category">Users</a>
     {% endif %}
     <a href="{% url 'add_business' %}" class="add-category">Add Business</a>
 

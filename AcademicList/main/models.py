@@ -17,6 +17,7 @@ class UserProfile(models.Model):
     agreement = models.BooleanField(default=False)
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
+    is_flagged = models.BooleanField(default=False)
     #Bio
     bio = models.TextField(max_length=255, default="")
     field_of_study = models.CharField(max_length=255, default="")

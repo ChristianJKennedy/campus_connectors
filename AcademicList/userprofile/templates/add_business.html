@@ -17,6 +17,14 @@
     <div class="form-container">
         <div class="">
             {% if user.is_authenticated %}
+            {% if messages %}
+            <div class="err-mess">
+                {% for message in messages %}
+                <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}
+            </div>
+            {% endfor %}
+            </div>
+            {% endif %}
             <h2>Add Business</h2>
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
