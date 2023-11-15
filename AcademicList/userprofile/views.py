@@ -1,9 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from main.models import Categories, Business
 from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
 from django.contrib.auth import get_user_model
-
+from django.contrib.auth.models import User
+from main.models import UserProfile
+from django.contrib import messages
 
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
@@ -17,6 +19,18 @@ def dashboard(request):
     
     # rendering the dashboard.html with the categories and business objects
     return render(request, 'dashboard.html', {'categories': categories, 'business': business})
+
+# Admin can view all the users and flag them so that they can't review any business
+def user_list(request):
+    user_profile = UserProfile.objects.all()
+    return render(request, 'user_list.html', {'user_profile': user_profile})
+
+# Admin can flag a user so that they can't review any business
+def flag_user(request, user_id):
+    user_profile = get_object_or_404(UserProfile, user_id=user_id)
+    user_profile.is_flagged = not user_profile.is_flagged
+    user_profile.save()
+    return redirect('user_list')
 
 # Created add_category_page to render the add_category.html
 def add_category_page(request):
@@ -39,6 +53,11 @@ def category_detail(request, category_id):
 # Created add_business_page to render the add_business.html
 def add_business_page(request):
     user = request.user
+    user_profile = get_object_or_404(UserProfile, user=user)
+    if user_profile.is_flagged:
+        messages.error(request, 'You are flagged and cannot create a business')
+        return render(request, 'add_business.html', {'user': user})
+
     categories = Categories.objects.all()
     businesses = user.businesses.all()
 
