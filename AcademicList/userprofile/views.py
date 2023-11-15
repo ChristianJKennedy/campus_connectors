@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect
 from main.models import Categories, Business
 from .forms import UserForm, UserProfileForm
+from django.contrib.auth import get_user_model
+from django.db import models
+
 
 
 # Created the userprofile view to render the userprofile.html
@@ -89,3 +92,31 @@ def edit_profile(request):
         user_form = UserForm(instance=request.user)
         profile_form = UserProfileForm(instance=request.user.userprofile)
     return render(request, 'edit_profile.html', {'user_form': user_form, 'profile_form': profile_form})
+
+
+
+def delete_profile(request):
+    """
+    A view function that deletes the user profile of the currently logged in user.
+
+    Args:
+        request (HttpRequest): The HTTP request object.
+
+    Returns:
+        HttpResponseRedirect: A redirect to the home page.
+
+    Raises:
+        Http404: If the user profile does not exist.
+    """
+
+    # Get the user model
+    User = get_user_model()
+
+    # Get the user object for the currently logged in user
+    user = User.objects.get(username=request.user.username)
+
+    # Delete the user object
+    user.delete()
+    # Redirect to the home page
+    return redirect('http://127.0.0.1:8000/')
+
