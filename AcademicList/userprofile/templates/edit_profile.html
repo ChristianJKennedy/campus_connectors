@@ -1,0 +1,25 @@
+<!-- edit_profile.html -->
+
+
+<!--
+This HTML file contains a form for editing user profile information. 
+It includes two forms, one for editing user information and the other 
+for deleting the user's profile. The user information form includes a 
+CSRF token and fields for the user's information. The delete profile 
+form includes a CSRF token and a button to submit the form. 
+-->
+{% block content %}
+  <h2>Edit profile</h2>
+  <form method="POST" enctype="multipart/form-data"> 
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ profile_form.as_p }}
+   
+    <button type="submit">Save changes</button>
+  </form>
+
+  <form action="{% url 'delete_profile' %}" method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Delete Profile">
+  </form>
+{% endblock %}

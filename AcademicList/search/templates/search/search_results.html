@@ -3,40 +3,46 @@
 
 {% block content %}
     {% if searched %}
-        <h1 class="title">Search Results</h1>
-            <div class="slice">
-                <div class="slice-container">
-                <div class="searchresult">
-                    <div class="grid">
-                    {% for business in businesses %}
-                        <a href="{% url 'business_page' business.id %}">
-                            <div id="search-results-grid" class="businesscard">
-                                <div class="business-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" alt="" class="image"></div>
-                                <div class="business-details">
-                                <h1 class="business-name">{{ business.name }}</h1>
-                                <div class="business-address">
-                                    <h1 class="adress-field">{{ business.street_1 }}</h1>
-                                    <h1 class="adress-field">{% if business.street_2 %}{{ business.street_2 }}<br>{% endif %}</h1>
-                                    <h1 class="adress-field">{{ business.city }}, {{ business.state }}, {{ business.zip_code }}</h1>
-                                </div>
-                                <div class="votes">
-                                    <div class="up-votes">
-                                    <div class="upvote-icon"></div>
-                                    <h1 class="upvotes">{{ business.upvote }}</h1>
+        {% if businesses %}
+            <h1 class="title">Search Results</h1>
+                <div class="slice">
+                    <div class="slice-container">
+                    <div class="searchresult"> 
+                        <div class="grid">
+                        {% for business in businesses %}
+                            <a href="{% url 'business_page' business.id %}">
+                                <div id="search-results-grid" class="businesscard">
+                                    <div class="business-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" alt="" class="image"></div>
+                                    <div class="business-details">
+                                    <h1 class="business-name">{{ business.name }}</h1>
+                                    <div class="business-address">
+                                        <h1 class="adress-field">{{ business.street_1 }}</h1>
+                                        <h1 class="adress-field">{% if business.street_2 %}{{ business.street_2 }}<br>{% endif %}</h1>
+                                        <h1 class="adress-field">{{ business.city }}, {{ business.state }}, {{ business.zip_code }}</h1>
                                     </div>
-                                    <h1 class="heading-2">|</h1>
-                                    <div class="down-votes">
-                                    <h1 class="downvotes">{{ business.downvote }}</h1>
-                                    <div class="downvote-icon"></div>
+                                    <div class="votes">
+                                        <div class="up-votes">
+                                        <div class="upvote-icon"></div>
+                                        <h1 class="upvotes">{{ business.upvote }}</h1>
+                                        </div>
+                                        <h1 class="heading-2">|</h1>
+                                        <div class="down-votes">
+                                        <h1 class="downvotes">{{ business.downvote }}</h1>
+                                        <div class="downvote-icon"></div>
+                                        </div>
+                                    </div>
                                     </div>
                                 </div>
-                                </div>
-                            </div>
-                        </a>
-                    {% endfor %}
+                            </a>
+                        {% endfor %}
+                        </div>
+                    </div>
                     </div>
                 </div>
-                </div>
-            </div>
+        {% else %}
+            <h1 class="title">No businesses found.</h1>
+        {% endif %}
+    {% else %}
+        <h1 class="title">Type anything to show results.</h1>
     {% endif %}
 {% endblock %}

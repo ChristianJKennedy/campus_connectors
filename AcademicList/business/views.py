@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review, ReviewReply, UserProfile
+from main.models import Business, Review, UserProfile, Categories
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib.auth.models import AnonymousUser
 
@@ -27,6 +27,13 @@ def business_page(request, business_id):
     else:
         return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
     
+# category page function
+def category_page(request, category_id):
+    category = get_object_or_404(Categories, id=category_id)
+    businesses = Business.objects.filter(category=category)
+    return render(request, 'business/category.html', {'category': category, 'businesses': businesses})    
+
+
 # upvote feature for business
 def upvote_business(request, business_id):
     business = get_object_or_404(Business, id=business_id)
