@@ -1,49 +1,113 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from main.models import Categories, Business
+from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
 from django.contrib.auth import get_user_model
-from django.db import models
-
-
+from django.contrib.auth.models import User
+from main.models import UserProfile
+from django.contrib import messages
 
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
     user = request.user
     return render(request, 'userprofile.html', {'user': user})
 
-# Ctrated the dashboard view to render the dashboard.html
+# Created the dashboard view to render the dashboard.html
 def dashboard(request):
     categories = Categories.objects.all()
     business = Business.objects.all()
-    # calling each function based on the button pressed
+    
+    # rendering the dashboard.html with the categories and business objects
+    return render(request, 'dashboard.html', {'categories': categories, 'business': business})
+
+# Admin can view all the users and flag them so that they can't review any business
+def user_list(request):
+    user_profile = UserProfile.objects.all()
+    return render(request, 'user_list.html', {'user_profile': user_profile})
+
+# Admin can flag a user so that they can't review any business
+def flag_user(request, user_id):
+    user_profile = get_object_or_404(UserProfile, user_id=user_id)
+    user_profile.is_flagged = not user_profile.is_flagged
+    user_profile.save()
+    return redirect('user_list')
+
+# Created add_category_page to render the add_category.html
+def add_category_page(request):
+    categories = Categories.objects.all()
+    businesses = Business.objects.all()
+
     if request.method == 'POST':
         if 'add_category' in request.POST:
             add_category(request)
         elif 'remove_category' in request.POST:
             remove_category(request)
-        elif 'add_business' in request.POST:
-            add_business(request)     
-    # rendering the dashboard.html with the categories and business objects
-    return render(request, 'dashboard.html', {'categories': categories, 'business': business})
+    return render(request, 'add_category.html', {'categories': categories, 'businesses': businesses})
+
+# Created Category Detail view to render the category_detail.html
+def category_detail(request, category_id):
+    category = Categories.objects.get(id=category_id)
+    businesses = Business.objects.filter(category=category)
+    return render(request, 'category_detail.html', {'category': category, 'businesses': businesses})
+
+# Created add_business_page to render the add_business.html
+def add_business_page(request):
+    user = request.user
+    user_profile = get_object_or_404(UserProfile, user=user)
+    if user_profile.is_flagged:
+        messages.error(request, 'You are flagged and cannot create a business')
+        return render(request, 'add_business.html', {'user': user})
+
+    categories = Categories.objects.all()
+    businesses = user.businesses.all()
+
+    if request.method == 'POST':
+        if 'image' in request.FILES:
+            uploaded_file = request.FILES['image']
+            fs = FileSystemStorage()
+            fs.save(uploaded_file.name, uploaded_file)
+            name = fs.save(uploaded_file.name, uploaded_file)
+            url = fs.url(name)
+            if 'add_business' in request.POST:
+                add_business(request)
+            elif 'remove_business' in request.POST:
+                remove_business(request)
+    return render(request, 'add_business.html', {'categories': categories, 'businesses': businesses, 'user': user})
 
 # defining each function
 
 # add_category function to add a category
 def add_category(request):
-    name = request.POST['name']
-    category = Categories(name=name)
-    category.save()
+    if request.method == 'POST':
+        name = request.POST['name']
+        image = request.FILES.get('picture')  # Retrieve the uploaded image
+
+        category = Categories(name=name, image=image)
+
+        if image:
+            category.image = image  # Assign the image to the category's picture field
+
+        category.save()
+
 
 # remove_category function to remove a category
 def remove_category(request):
     category_id = request.POST['category_id']
     category = Categories.objects.get(id=category_id)
     category.delete()
-    
+
+# remove_business function to remove a business
+def remove_business(request):
+    business_id = request.POST['business_id']
+    business = Business.objects.get(id=business_id)
+    business.delete()
+    return redirect('add_business')
+
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
     hours = request.POST['hours']
+    image = request.FILES['image']
     street_1 = request.POST['street_1']
     street_2 = request.POST['Street_2']
     city = request.POST['city']
@@ -56,6 +120,7 @@ def add_business(request):
     business = Business(
         name=name,
         hours=hours,
+        image=image,
         street_1=street_1,
         Street_2=street_2,
         city=city,

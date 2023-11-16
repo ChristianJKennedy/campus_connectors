@@ -1,10 +1,16 @@
 from django.urls import path
 from . import views
-from .views import delete_profile
+
 
 urlpatterns = [
     path('dashboard', views.dashboard, name='dashboard'),
     path('userprofile', views.userprofile, name='userprofile'),
+    path('add_category', views.add_category_page, name='add_category'),
+    path('category_detail/<int:category_id>', views.category_detail, name='category_detail'),
+    path('add_business', views.add_business_page, name='add_business'),
+    path('remove_business/', views.remove_business, name='remove_business'),
     path('edit_profile', views.edit_profile, name='edit_profile'),
-    path('delete_profile', delete_profile, name='delete_profile')
+    path('delete_profile', views.delete_profile, name='delete_profile'),
+    path('user_list', views.user_list, name='user_list'),
+    path('users/flag/<int:user_id>/', views.flag_user, name='flag_user'),
 ]

@@ -1,0 +1,51 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <div class="category-container">
+        <div class="">
+            {% if user.is_authenticated %}
+            <h2>Add Category</h2>
+            <form method="POST" enctype="multipart/form-data" class="mb-3">
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="name">Category Name:</label>
+                    <input type="text" name="name" id="name" class="" required>
+                </div>
+                <div class="form-field" >
+                    <label for="picture">Upload Picture:</label>
+                    <input type="file" name="picture" id="picture" class="" accept="image/*" required>
+                </div>
+                <button type="submit" name="add_category" class="add-category">Add Category</button>
+            </form>
+        </div>
+
+        <div class="">
+            <h2>All Categories</h2>
+            <ul class="">
+                {% for category in categories %}
+                <li class="business-list">
+                    <p class="category-name">{{ category.name }}</p>
+                    <form method="post" class="mb-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="category_id" value="{{ category.id }}">
+                        <a class="btn btn-warning btn-sm" href="{% url 'category_detail' category.id %}">See Businesses</a>
+                        <button type="submit" name="remove_category" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </li>
+                {% empty %}
+                <p>No categories available.</p>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</body>
+{% endblock %}
