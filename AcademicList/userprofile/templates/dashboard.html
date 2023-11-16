@@ -9,15 +9,25 @@
 </head>
 <body>
 
-<div class="category-container">
-    <h1 class="text-center">Dashboard</h1>
-
-    {% if user.is_authenticated and user.is_staff %}
-        <a href="{% url 'add_category' %}" class="add-category">Add Category</a>
-        <a href="{% url 'user_list' %}" class="add-category">Users</a>
-    {% endif %}
-    <a href="{% url 'add_business' %}" class="add-category">Add Business</a>
-
+<div class="main-container">
+    <h1 class="">Dashboard</h1>
+    <div class="dash-btn-group">
+        {% if user.is_authenticated and user.is_staff %}
+            <div class="dash-btn-each">
+                <a href="{% url 'add_category' %}" class="">Add Category</a>
+                <p>{{ categories }}</p>
+            </div>
+            <div class="dash-btn-each">
+                <a href="{% url 'user_list' %}" class="">Users</a>
+                <p>{{ business }}</p>
+            </div>
+        {% endif %}
+        <div class="dash-btn-each">
+            <a href="{% url 'add_business' %}" class="">Add Business</a>
+            <p>{{ user_profile }}</p>
+        </div>
+        
+    </div>
 </div>
 
 </body>

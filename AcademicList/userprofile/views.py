@@ -14,11 +14,12 @@ def userprofile(request):
 
 # Created the dashboard view to render the dashboard.html
 def dashboard(request):
-    categories = Categories.objects.all()
-    business = Business.objects.all()
+    categories = Categories.objects.all().count()
+    business = Business.objects.all().count()
+    user_profile = UserProfile.objects.all().count()
     
     # rendering the dashboard.html with the categories and business objects
-    return render(request, 'dashboard.html', {'categories': categories, 'business': business})
+    return render(request, 'dashboard.html', {'categories': categories, 'business': business, 'user_profile': user_profile})
 
 # Admin can view all the users and flag them so that they can't review any business
 def user_list(request):
