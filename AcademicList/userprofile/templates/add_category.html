@@ -13,13 +13,13 @@
         <div class="">
             {% if user.is_authenticated %}
             <h2>Add Category</h2>
-            <form method="post" class="mb-3">
+            <form method="POST" enctype="multipart/form-data" class="mb-3">
                 {% csrf_token %}
                 <div class="form-field">
                     <label for="name">Category Name:</label>
                     <input type="text" name="name" id="name" class="" required>
                 </div>
-                <div class="form-field">
+                <div class="form-field" >
                     <label for="picture">Upload Picture:</label>
                     <input type="file" name="picture" id="picture" class="" accept="image/*" required>
                 </div>
