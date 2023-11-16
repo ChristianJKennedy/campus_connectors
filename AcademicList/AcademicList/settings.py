@@ -152,6 +152,24 @@ LOGIN_URL = '/auth/login/'
 LOGOUT_URL = '/auth/logout/'
 LOGIN_REDIRECT_URL = '/'
 
-# reset password - email would save into sent_emails folder
-EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
-EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+# # reset password - email would save into sent_emails folder
+# EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+# EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+
+
+# (Ali)
+# For production (you will replace with your actual email configuration)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'ali.asghar101298@gmail.com'
+EMAIL_HOST_PASSWORD = 'silp rtmm kfal lowr'
+# DEFAULT_FROM_EMAIL = 'webmaster@example.com'
+
+# For development (prints to console)
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# For development (saves to a file)
+# EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+# EMAIL_FILE_PATH = BASE_DIR / "sent_emails"  # already set up in your settings.py

@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+import pyotp
 
 # Since this is the main app, I put all the models needed in here
 # To call any of these models in another app, use the 'from main.models import <model name>'
@@ -25,8 +26,20 @@ class UserProfile(models.Model):
     google_scholar_link = models.CharField(max_length=255, default="")
     university_webpage = models.CharField(max_length=255, default="")
 
+    #2FA OTP
+    otp_secret_key = models.CharField(max_length=100, default=pyotp.random_base32())
+    otp = models.CharField(max_length=6, blank=True, null=True)
+    otp_created_at = models.DateTimeField(blank=True, null=True)
+    has_completed_2fa = models.BooleanField(default=False) # This is to check if the user has completed 2FA setup
+
     def __str__(self):
         return self.user.username
+    
+    # Creates a TOTP code from the user's secret key. This goeas through the otp algorithm to generate an otp code from the secret key (bunch of string of random characters). It also sets the interval to 900 seconds (15 minutes) so that the code will remain valid for 15 minutes.
+    def get_totp(self):
+        totp = pyotp.TOTP(self.otp_secret_key, interval=900)
+        return totp.now()
+    
 
 # I made the name plurar for this model so that the reference will be easier instead of having Categorys.
 class Categories(models.Model):
