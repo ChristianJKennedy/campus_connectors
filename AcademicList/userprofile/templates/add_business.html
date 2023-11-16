@@ -1,0 +1,106 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <!-- Add Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+
+    <!-- <link rel="stylesheet" href="{% static 'css/businessForm.css' %}"> -->
+
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="">
+            {% if user.is_authenticated %}
+            {% if messages %}
+            <div class="err-mess">
+                {% for message in messages %}
+                <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}
+            </div>
+            {% endfor %}
+            </div>
+            {% endif %}
+            <h2>Add Business</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="business_name">Business Name:</label>
+                    <input type="text" name="business_name" id="business_name" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="hours">Business Hours:</label>
+                    <input type="text" name="hours" id="hours" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="image">Business Image:</label>
+                    <input type="file" name="image" id="image" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="street_1">Street Address 1:</label>
+                    <input type="text" name="street_1" id="street_1" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="Street_2">Street Address 2:</label>
+                    <input type="text" name="Street_2" id="Street_2" class="form-control">
+                </div>
+
+                <div class="form-field">
+                    <label for="city">City:</label>
+                    <input type="text" name="city" id="city" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="state">State:</label>
+                    <input type="text" name="state" id="state" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="zip_code">Zip Code:</label>
+                    <input type="number" name="zip_code" id="zip_code" class="form-control" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="category">Category:</label>
+                    <select name="category" id="category" class="form-control">
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" name="add_business" class="form-submit">Add Business</button>
+            </form>
+            {% endif %}
+        </div>
+        <div class="">
+            <h2>All Businesses</h2>
+            <ul class="">
+                {% for business in businesses %}
+                <li class="business-list">
+                    <!-- {{ business.name }} -->
+                    <a href="{% url 'business_page' business.id %}">{{ business.name }}</a>
+
+                    <form method="post" class="" action="{% url 'remove_business' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="business_id" value="{{ business.id }}">
+                        <button type="submit" name="remove_business" class="btn-danger">Remove</button>
+                    </form>
+                </li>
+                {% empty %}
+                <p>No businesses available.</p>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+
+{% endblock %}
