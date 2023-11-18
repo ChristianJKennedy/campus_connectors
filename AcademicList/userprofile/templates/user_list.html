@@ -11,10 +11,9 @@
 
 <body>
     <!-- show all the user  -->
-    <div>
+    <div class="main-container">
         <h1 class="text-center">User List</h1>
-        <table class="table table-striped">
-            <thead>
+        <table class="user-table">
                 <tr>
                     <th>Username</th>
                     <th>Email</th>
@@ -22,11 +21,9 @@
                     <th>Last Name</th>
                     <th>Take Action</th>
                 </tr>
-            </thead>
-            <tbody>
                 {% for user in user_profile %}
                 <tr>
-                    <td>{{ user.user.username }}</td>
+                    <td>{{ user.user.username }}</td> 
                     <td>{{ user.user.email }}</td>
                     <td>{{ user.user.first_name }}</td>
                     <td>{{ user.user.last_name }}</td>
@@ -38,7 +35,6 @@
                     </td>
                 </tr>
                 {% endfor %}
-            </tbody>
         </table>
     </div>
 </body>

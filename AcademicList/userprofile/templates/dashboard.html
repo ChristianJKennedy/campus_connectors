@@ -19,13 +19,18 @@
             </div>
             <div class="dash-btn-each">
                 <a href="{% url 'user_list' %}" class="">Users</a>
+                <p>{{ user_profile }}</p>
+            </div>
+            <div class="dash-btn-each">
+                <a href="{% url 'add_business' %}" class="">Add Business</a>
                 <p>{{ business }}</p>
             </div>
+        {% else %}
+            <div class="dash-btn-each">
+                <a href="{% url 'add_business' %}" class="">Add Business</a>
+                <p>{{ user_business }}</p>
+            </div>
         {% endif %}
-        <div class="dash-btn-each">
-            <a href="{% url 'add_business' %}" class="">Add Business</a>
-            <p>{{ user_profile }}</p>
-        </div>
         
     </div>
 </div>

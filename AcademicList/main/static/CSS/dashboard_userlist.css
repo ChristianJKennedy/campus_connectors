@@ -51,3 +51,40 @@
     font-size: xx-large;
     padding-top: 35px;
 }
+
+/* user-table css */
+.user-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: larger;
+    /* border-radius: 25px; */
+    /* color: red; */
+}
+
+.user-table td,
+.user-table th {
+    border: none;
+    padding: 8px;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #e9eae9;
+}
+
+.user-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #003087;
+    color: white;
+}
+
+.user-table button {
+    background-color: #003087;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
