@@ -22,7 +22,9 @@ form includes a CSRF token and a button to submit the form.
     {% csrf_token %}
 
     <div class="form-field">
-      <!-- <label for="{{ profile_form.image.id_for_label }}">Image:</label> -->
+      <label for="{{ profile_form.image.id_for_label }}">
+        <img id="plus-icon" src="{% static 'icons/plus.svg' %}" alt="Upload image"/>
+      </label>
       {{ profile_form.image }}
     </div>
     
