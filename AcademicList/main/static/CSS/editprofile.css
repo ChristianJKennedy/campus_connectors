@@ -1,8 +1,11 @@
 .edit-container {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     width: 60%;
     margin: 40px auto;
     padding: 20px;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items:stretch;
+    display: flex;
 
     /* background-color: hsl(0, 0%, 95%);
     border-radius: 10px;
@@ -45,6 +48,7 @@
 }
 .form-field > label {
     position: relative;
+    z-index: 0;
 }
 
 #plus-icon {
