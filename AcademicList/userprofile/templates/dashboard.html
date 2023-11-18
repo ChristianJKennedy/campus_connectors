@@ -3,10 +3,10 @@
 {% block content %}
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Dashboard</title>
+    <head>
+        <title>Dashboard</title>
 
-</head>
+    </head>
 <body>
 
 <div class="main-container">
@@ -14,13 +14,15 @@
     <div class="dash-btn-group">
         {% if user.is_authenticated and user.is_staff %}
             <div class="dash-btn-each">
-                <a href="{% url 'add_category' %}" class="">Add Category</a>
+                <a href="{% url 'add_category' %}" >Add Category</a>
                 <p>{{ categories }}</p>
             </div>
+
             <div class="dash-btn-each">
                 <a href="{% url 'user_list' %}" class="">Users</a>
                 <p>{{ user_profile }}</p>
             </div>
+            
             <div class="dash-btn-each">
                 <a href="{% url 'add_business' %}" class="">Add Business</a>
                 <p>{{ business }}</p>

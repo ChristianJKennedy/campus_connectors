@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
 # Since this is the main app, I put all the models needed in here
 # To call any of these models in another app, use the 'from main.models import <model name>'
 
@@ -9,11 +8,11 @@ from django.contrib.auth.models import User
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     image = models.ImageField(upload_to='user_images/')
-    street_1 = models.CharField(max_length=255)
+    street_1 = models.CharField(max_length=255, default="")
     street_2 = models.CharField(max_length=255, blank=True, null=True)
-    city = models.CharField(max_length=255)
-    state = models.CharField(max_length=255)
-    zip_code = models.IntegerField()
+    city = models.CharField(max_length=255, default="")
+    state = models.CharField(max_length=255, default="")
+    zip_code = models.IntegerField(default=0)
     agreement = models.BooleanField(default=False)
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
