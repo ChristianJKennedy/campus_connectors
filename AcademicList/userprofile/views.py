@@ -184,4 +184,3 @@ def delete_profile(request):
     user.delete()
     # Redirect to the home page
     return redirect('http://127.0.0.1:8000/')
-
