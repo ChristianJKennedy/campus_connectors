@@ -12,3 +12,6 @@ class UserProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
         fields = ['image', 'street_1', 'street_2', 'city', 'state', 'zip_code', 'tags', 'pronouns', 'bio', 'field_of_study', 'linkedin_link', 'google_scholar_link', 'university_webpage']
+        widgets = {
+            'image': forms.FileInput(attrs={'class': 'hidden-field'})
+         }
