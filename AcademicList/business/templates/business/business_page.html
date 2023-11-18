@@ -59,6 +59,13 @@
     {% if user.is_authenticated %}
         <div class="slice">
             <div class="slice-container">
+                {% if messages %}
+                <div class="err-mess">
+                    {% for message in messages %}
+                    <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }} </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
                 <h2>Submit a Review:</h2>
                 <form method="post" lass="mb-5">
                     {% csrf_token %}

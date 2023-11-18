@@ -6,11 +6,6 @@
 
 <head>
     <title>Dashboard</title>
-    <!-- Add Bootstrap CSS -->
-    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
-
-    <!-- <link rel="stylesheet" href="{% static 'css/businessForm.css' %}"> -->
-
 </head>
 
 <body>
@@ -18,12 +13,11 @@
         <div class="">
             {% if user.is_authenticated %}
             {% if messages %}
-            <div class="err-mess">
-                {% for message in messages %}
-                <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}
-            </div>
-            {% endfor %}
-            </div>
+                <div class="err-mess">
+                    {% for message in messages %}
+                        <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }} </div>
+                    {% endfor %}
+                </div>
             {% endif %}
             <h2>Add Business</h2>
             <form method="post" enctype="multipart/form-data">
