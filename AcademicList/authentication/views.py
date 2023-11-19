@@ -3,7 +3,9 @@ from datetime import timedelta
 from django.shortcuts import get_object_or_404, render, redirect
 from main.models import UserProfile
 from .forms import UserRegisterForm, UserProfileForm, OTPForm
-from django.contrib.auth import login
+from django.contrib.auth import login as auth_login
+from django.contrib.auth.views import LoginView
+from django.shortcuts import redirect
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib import messages
@@ -101,6 +103,27 @@ def verify_otp(request, user_id):
     return render(request, 'authentication/registration/verify_otp.html', {'otp_form': otp_form})
 
 
+def resend_otp(request, user_id):
+    user_profile = get_object_or_404(UserProfile, user_id=user_id)
+    
+    # Generate a new OTP and save it
+    otp = user_profile.get_totp()
+    user_profile.otp = otp
+    user_profile.otp_created_at = timezone.now()
+    user_profile.save()
+
+    # Send the new OTP to the user's email
+    send_mail(
+        'Your new verification code',
+        f'Your new verification code is {user_profile.otp}',
+        settings.DEFAULT_FROM_EMAIL,
+        [user_profile.user.email],
+    )
+
+    messages.success(request, 'A new verification code has been sent to your email.')
+    return redirect('verify_otp', user_id=user_id)
+
+
 def agreement(request, user_id):
     user_profile = get_object_or_404(UserProfile, user_id=user_id)
     if request.method == 'POST':
@@ -108,3 +131,20 @@ def agreement(request, user_id):
         user_profile.save()
         return redirect('base')
     return render(request, 'authentication/registration/agreement.html', {'user_profile': user_profile})
+
+
+class CustomLoginView(LoginView):
+    def form_valid(self, form):
+        auth_login(self.request, form.get_user())
+
+        # If the user is a superuser, bypass 2FA check
+        if self.request.user.is_superuser:
+            return redirect('base')
+
+        user_profile = get_object_or_404(UserProfile, user=self.request.user)
+
+        # Add the 2FA check here
+        if user_profile.has_completed_2fa:
+            return redirect('base')
+        else:
+            return redirect('verify_otp', user_id=user_profile.user.id)
