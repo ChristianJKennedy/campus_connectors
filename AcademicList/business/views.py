@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, UserProfile, Categories
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib.auth.models import AnonymousUser
+from django.contrib import messages
 
 # business page function includes the review form
 def business_page(request, business_id):
@@ -11,6 +12,14 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
+
+    user = request.user
+    user_profile = get_object_or_404(UserProfile, user=user)
+    if user_profile.is_flagged:
+        messages.error(request, 'You are flagged and cannot REVIEW a business')
+        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
+    
+
     #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST)

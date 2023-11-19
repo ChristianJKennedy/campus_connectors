@@ -112,7 +112,9 @@ ul {
 }
 
 .err-mess {
-    padding: 10px 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px 20px;
     border-radius: 5px;
-    background-color: rgb(159, 159, 22);
+    background-color: rgb(255,255,153)
 }

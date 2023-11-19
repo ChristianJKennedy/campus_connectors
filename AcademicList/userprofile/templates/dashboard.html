@@ -3,21 +3,38 @@
 {% block content %}
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Dashboard</title>
+    <head>
+        <title>Dashboard</title>
 
-</head>
+    </head>
 <body>
 
-<div class="category-container">
-    <h1 class="text-center">Dashboard</h1>
+<div class="main-container">
+    <h1 class="">Dashboard</h1>
+    <div class="dash-btn-group">
+        {% if user.is_authenticated and user.is_staff %}
+            <div class="dash-btn-each">
+                <a href="{% url 'add_category' %}" >Add Category</a>
+                <p>{{ categories }}</p>
+            </div>
 
-    {% if user.is_authenticated and user.is_staff %}
-        <a href="{% url 'add_category' %}" class="add-category">Add Category</a>
-        <a href="{% url 'user_list' %}" class="add-category">Users</a>
-    {% endif %}
-    <a href="{% url 'add_business' %}" class="add-category">Add Business</a>
-
+            <div class="dash-btn-each">
+                <a href="{% url 'user_list' %}" class="">Users</a>
+                <p>{{ user_profile }}</p>
+            </div>
+            
+            <div class="dash-btn-each">
+                <a href="{% url 'add_business' %}" class="">Add Business</a>
+                <p>{{ business }}</p>
+            </div>
+        {% else %}
+            <div class="dash-btn-each">
+                <a href="{% url 'add_business' %}" class="">Add Business</a>
+                <p>{{ user_business }}</p>
+            </div>
+        {% endif %}
+        
+    </div>
 </div>
 
 </body>
