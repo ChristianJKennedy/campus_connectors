@@ -96,23 +96,21 @@ form includes a CSRF token and a button to submit the form.
             <label for="{{ profile_form.university_webpage.id_for_label }}">University Webpage:</label>
             {{ profile_form.university_webpage }}
           </div>
+        
+          <button type="submit" class="btn-small-editprofile">
+            <h1 class="btn-text-small">Save changes</h1>
+          </button>
+          
+        </form>
 
-
-
-            <button type="submit" class="btn-small-editprofile">
-              <h1 class="btn-text-small">Save changes</h1>
-            </button>
-
-            <!-- Delete profile form -->
-            <form action="{% url 'delete_profile' %}" method="POST">
-              {% csrf_token %}
-              <button type="submit" class="btn-small-deleteprofile">
-                <p class="btn-text-small-delete">Delete Profile</p>
-              </button>
-            </form>
-          </div>
+        <!-- Delete Profile Form -->
+        <form action="{% url 'delete_profile' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="btn-small-deleteprofile">
+            <p class="btn-text-small-delete">Delete Profile</p>
+          </button>
         </form>
       </div>
     </div>
   </div>
-{% endblock %}
+{% endblock %} 
