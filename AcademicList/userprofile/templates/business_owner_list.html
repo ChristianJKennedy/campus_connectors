@@ -27,11 +27,15 @@
             <ul class="">
                 {% for user in user_profile %}
                 <li class="business-list">
-                    <p class="category-name">{{ user.user.username }}</p>
-                    <form method="post" class="mb-0">
+                    {% if user.user.first_name and user.user.last_name %}
+                        <p class="category-name">{{ user.user.username }} ({{user.user.first_name}} {{user.user.last_name}})</p>
+                    {% else %}
+                        <p class="category-name">{{ user.user.username }}</p>
+                    {% endif %}
+                    <!-- <form method="post" class="mb-0">
                         {% csrf_token %}
                         <button type="submit" name="remove_category" class="btn btn-danger btn-sm">Remove</button>
-                    </form>
+                    </form> -->
                 </li>
                 {% empty %}
                 <p>No categories available.</p>

@@ -31,9 +31,9 @@
 .form-field input[type="number"],
 .form-field select {
     width: 100%;
-    padding: 12px;
+    padding: 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     background-color: #fff;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
@@ -74,9 +74,9 @@ ul {
     justify-content: space-between;
     background-color: #fff;
     /* border: 1px solid #ddd; */
-    padding: 12px;
+    padding: 12px 25px;
     margin-bottom: 10px;
-    border-radius: 5px;
+    border-radius: 10px;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
 
