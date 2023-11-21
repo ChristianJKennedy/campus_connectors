@@ -151,6 +151,11 @@ def add_business(request):
         owner=request.user
     )
     business.save()
+
+    if request.user.email.endswith('.edu'):
+        user_profile = UserProfile.objects.get(user=request.user)
+        user_profile.business_owner = True
+        user_profile.save()
     
 
 def edit_profile(request):

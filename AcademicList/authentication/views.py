@@ -17,7 +17,8 @@ def signup(request):
             user = user_form.save()
             profile = profile_form.save(commit=False)
             profile.user = user
-            profile.business_owner = True 
+            if not profile.user.email.endswith('.edu'):
+                profile.business_owner = True 
             profile.save()
             return redirect('agreement', user_id=user.id)
     else:
