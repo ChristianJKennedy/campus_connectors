@@ -19,9 +19,9 @@ def signup(request):
         profile_form = UserProfileForm(request.POST)
         if user_form.is_valid() and profile_form.is_valid():
             email = user_form.cleaned_data.get('email')
-            # if not email.endswith('.edu'):
-            #     user_form.add_error('email', 'Email must end with .edu')
-            #     return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
+            if not email.endswith('.edu'):
+                user_form.add_error('email', 'Email must end with .edu')
+                return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
             
             user = user_form.save()
             profile = profile_form.save(commit=False)
@@ -55,32 +55,10 @@ def signup(request):
     return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
 
 
-# The view to verify OTP after sign up
-# def verify_otp(request):
-#     if not request.user.is_authenticated:
-#         return redirect('login')
-    
-#     if request.method == 'POST':
-#         otp_form = OTPForm(request.POST)
-#         # otp = request.POST.get('otp')
-#         otp = otp_form.cleaned_data['otp']
-#         profile = request.user.userprofile
-#         totp = pyotp.TOTP(profile.otp_secret_key)
-#         if totp.verify(otp):
-#             profile.has_completed_2fa = True
-#             profile.save()
-#             messages.success(request, 'Your account has been verified!')
-#             return redirect(request, 'main/search/base.html')  # Or wherever you want to send the user after 2FA is complete
-#         else:
-#             messages.error(request, 'Invalid verification code. Please try again.')
-    
-#     return render(request, 'authentication/registration/verify_otp.html')
-
 
 def verify_otp(request, user_id):
-    
+    user_profile = get_object_or_404(UserProfile, user_id=user_id)
     if request.method == 'POST':
-        user_profile = get_object_or_404(UserProfile, user_id=user_id)
         otp_form = OTPForm(request.POST)
         if otp_form.is_valid():
             otp = otp_form.cleaned_data['otp']
@@ -100,14 +78,15 @@ def verify_otp(request, user_id):
     else:
         otp_form = OTPForm()
     
-    return render(request, 'authentication/registration/verify_otp.html', {'otp_form': otp_form})
+    return render(request, 'authentication/registration/verify_otp.html', {'otp_form': otp_form, 'user_profile': user_profile})
 
 
 def resend_otp(request, user_id):
     user_profile = get_object_or_404(UserProfile, user_id=user_id)
     
     # Generate a new OTP and save it
-    otp = user_profile.get_totp()
+    # otp = user_profile.get_totp()
+    otp = user_profile.get_hotp()
     user_profile.otp = otp
     user_profile.otp_created_at = timezone.now()
     user_profile.save()
@@ -118,6 +97,7 @@ def resend_otp(request, user_id):
         f'Your new verification code is {user_profile.otp}',
         settings.DEFAULT_FROM_EMAIL,
         [user_profile.user.email],
+        fail_silently=False,
     )
 
     messages.success(request, 'A new verification code has been sent to your email.')

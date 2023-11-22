@@ -31,14 +31,23 @@ class UserProfile(models.Model):
     otp = models.CharField(max_length=6, blank=True, null=True)
     otp_created_at = models.DateTimeField(blank=True, null=True)
     has_completed_2fa = models.BooleanField(default=False) # This is to check if the user has completed 2FA setup
-
+    otp_counter = models.IntegerField(default=0) # This is to count the number of times the user has tried to enter the OTP code
+    
     def __str__(self):
         return self.user.username
     
-    # Creates a TOTP code from the user's secret key. This goeas through the otp algorithm to generate an otp code from the secret key (bunch of string of random characters). It also sets the interval to 900 seconds (15 minutes) so that the code will remain valid for 15 minutes.
+    # Creates a TOTP code from the user's secret key. This goes through the otp algorithm to generate an otp code from the secret key (bunch of string of random characters). It also sets the interval to 900 seconds (15 minutes) so that the code will remain valid for 15 minutes.
     def get_totp(self):
         totp = pyotp.TOTP(self.otp_secret_key, interval=900)
         return totp.now()
+    
+    # Creates a HOTP (Hash-based Message Authentication Code) code from the user's secret key. This goes through the otp algorithm to generate an otp code from the secret key.
+    def get_hotp(self):
+        hotp = pyotp.HOTP(self.otp_secret_key)
+        self.otp_counter += 1
+        self.save()
+        return hotp.at(self.otp_counter)
+
     
 
 # I made the name plurar for this model so that the reference will be easier instead of having Categorys.
