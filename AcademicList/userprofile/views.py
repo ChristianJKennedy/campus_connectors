@@ -5,6 +5,7 @@ from .forms import UserForm, UserProfileForm
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import User
 from main.models import UserProfile
+from .models import NonEduBusinessOwner
 from django.contrib import messages
 
 # Created the userprofile view to render the userprofile.html
@@ -18,9 +19,11 @@ def dashboard(request):
     business = Business.objects.all().count()
     user_profile = UserProfile.objects.all().count()
     user_business = Business.objects.filter(owner=request.user).count()
+    # number of users who has business_owner = True
+    business_owner = UserProfile.objects.filter(business_owner=True).count()
     
     # rendering the dashboard.html with the categories and business objects
-    return render(request, 'dashboard.html', {'categories': categories, 'business': business, 'user_profile': user_profile, 'user_business': user_business})
+    return render(request, 'dashboard.html', {'categories': categories, 'business': business, 'user_profile': user_profile, 'user_business': user_business, 'business_owner': business_owner})
 
 # Admin can view all the users and flag them so that they can't review any business
 def user_list(request):
@@ -33,6 +36,22 @@ def flag_user(request, user_id):
     user_profile.is_flagged = not user_profile.is_flagged
     user_profile.save()
     return redirect('user_list')
+
+# Admin can see all business owners and can give permission to a non '.edu' email to create a business
+def business_owner_list(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        if email:  # Check if email is not empty
+            non_edu = NonEduBusinessOwner(email=email)
+            non_edu.save()
+        else:
+            messages.error(request, 'Email field cannot be empty.')
+        # non_edu = NonEduBusinessOwner(email=email)
+        # non_edu.save()
+        return redirect('business_owner_list')
+    # show people who has business_owner = True
+    user_profile = UserProfile.objects.filter(business_owner=True)
+    return render(request, 'business_owner_list.html', {'user_profile': user_profile})
 
 # Created add_category_page to render the add_category.html
 def add_category_page(request):
@@ -132,6 +151,11 @@ def add_business(request):
         owner=request.user
     )
     business.save()
+
+    if request.user.email.endswith('.edu'):
+        user_profile = UserProfile.objects.get(user=request.user)
+        user_profile.business_owner = True
+        user_profile.save()
     
 
 def edit_profile(request):
