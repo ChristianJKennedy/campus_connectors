@@ -1,0 +1,51 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Busines Owners</title>
+</head>
+<body>
+    <div class="category-container">
+        <div class="">
+            {% if user.is_authenticated %}
+            <h2>Give Permission to 'Non-Edu' Email Address</h2>
+            <form method="POST" class="mb-3">
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="email">Non-Edu Email:</label>
+                    <input type="email" name="email" id="email" class="" required>
+                </div>
+                <button type="submit" name="business_owner_list" class="add-category">Submit</button>
+            </form>
+        </div>
+    
+        <div class="">
+            <h2>All Business Owners</h2>
+            <ul class="">
+                {% for user in user_profile %}
+                <li class="business-list">
+                    {% if user.user.first_name and user.user.last_name %}
+                        <p class="category-name">{{ user.user.username }} ({{user.user.first_name}} {{user.user.last_name}})</p>
+                    {% else %}
+                        <p class="category-name">{{ user.user.username }}</p>
+                    {% endif %}
+                    <!-- <form method="post" class="mb-0">
+                        {% csrf_token %}
+                        <button type="submit" name="remove_category" class="btn btn-danger btn-sm">Remove</button>
+                    </form> -->
+                </li>
+                {% empty %}
+                <p>No categories available.</p>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
+
+{% endblock %}
