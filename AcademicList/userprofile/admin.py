@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import NonEduBusinessOwner
+from main.models import NonEduBusinessOwner
 
 # Register your models here.
 admin.site.register(NonEduBusinessOwner)
