@@ -3,6 +3,7 @@ from main.models import Business, Review, UserProfile, Categories
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib.auth.models import AnonymousUser
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # business page function includes the review form
 def business_page(request, business_id):
@@ -14,11 +15,13 @@ def business_page(request, business_id):
     form = ReviewForm()
 
     user = request.user
-    user_profile = get_object_or_404(UserProfile, user=user)
-    if user_profile.is_flagged:
-        messages.error(request, 'You are flagged and cannot REVIEW a business')
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
-    
+    user_profile = None  # Initialize user_profile as None
+
+    if user.is_authenticated:  # Check if the user is authenticated
+        user_profile = get_object_or_404(UserProfile, user=user)
+        if user_profile.is_flagged:
+            messages.error(request, 'You are flagged and cannot REVIEW a business')
+            return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile})
 
     #Review feature
     if request.method == 'POST':
@@ -32,9 +35,9 @@ def business_page(request, business_id):
         
     if request.user.is_authenticated:
         userprofile = get_object_or_404(UserProfile, user=request.user)
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
+        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
     else:
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
+        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews})
     
 # category page function
 def category_page(request, category_id):
