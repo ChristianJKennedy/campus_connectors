@@ -3,7 +3,6 @@ from main.models import Business, Review, UserProfile, Categories
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib.auth.models import AnonymousUser
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 
 # business page function includes the review form
 def business_page(request, business_id):
@@ -13,6 +12,8 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
+    
+    
 
     user = request.user
     user_profile = None  # Initialize user_profile as None
@@ -112,5 +113,3 @@ def create_review_reply(request, business_id, review_id):
         reply_form = ReviewReplyForm()
         
     return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review, 'business': business})
-
-
