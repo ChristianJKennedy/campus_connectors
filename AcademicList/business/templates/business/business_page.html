@@ -1,5 +1,5 @@
 {% extends "main/base.html" %}
-
+{% load static %}
 {% block content %}
     <div class="slice">
         <div class="slice-container">
@@ -81,10 +81,10 @@
                     <div class="info-review-card">
                         <div class="review-container">
                             <div class="review-account">
-                                {% if user.userprofile.image %}
+                                {% if user.userprofile.image != 'static/icons/Profile.svg' %}
                                     <div class="review-acc-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user }}" class="reviewaccimg"></div>
                                 {% else %}
-                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ user }}" class="reviewaccimg"></div>
+                                    <div class="review-acc-img"><img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ user }}" class="reviewaccimg"></div>
                                 {% endif %}
                                 <h1 class="reviewaccname">{{ user }}</h1>
                             </div>
@@ -104,10 +104,3 @@
 
 
 {% endblock %}
-
-
-<form method="post" lass="mb-5">
-                    {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit" class="btn btn-success">Submit</button>
-                </form>
