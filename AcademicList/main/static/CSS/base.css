@@ -466,6 +466,7 @@ button.downvote-icon:hover {
   padding: 15px;
   margin-top: 10px;
   justify-content: center;
+  display: flex;
   
 }
 
