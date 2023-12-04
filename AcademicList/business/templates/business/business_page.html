@@ -73,8 +73,9 @@
         </div>
     </div>
     {% endfor %}
-    <h1 class="title-reviews">Add a review</h1>
+    
     {% if user.is_authenticated %}
+        <h1 class="title-reviews">Add a review</h1>
         <div class="slice">
             <div class="slice-container">
                 <div class="info-review-card-container">
@@ -91,7 +92,10 @@
                             <div class="review-content">
                                 <form method="post">
                                     {% csrf_token %}
-                                    {{ form.as_p }}
+                                    <h1 class="review-title">Title</h1>
+                                    <p class="new-review-container title">{{ form.title }}</p>
+                                    <p class="review">Review</p>
+                                    <p class="new-review-container content">{{ form.content }}</p>
                                     <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
                                 </form>
                             </div>

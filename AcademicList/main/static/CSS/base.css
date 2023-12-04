@@ -463,9 +463,10 @@ button.downvote-icon:hover {
 }
 
 .new-review-container {
-  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
   justify-content: center;
-  display: flex;
+  
 }
 
 .new-review-container.title {
@@ -478,6 +479,17 @@ button.downvote-icon:hover {
   min-height: 150px;
   background-color: #fff;
   border-radius: 19px;
+}
+
+input,
+textarea {
+  min-width: 100%;
+  
+  border: initial;
+  font: initial;
+  margin: initial;
+  padding: initial;
+  color: initial;
 }
 
 .info-card:hover {
@@ -699,13 +711,13 @@ button.btn-small-deleteprofile:hover {
 
 .review-title {
   color: #fff;
+  
 }
 
 .review {
   width: 100%;
   color: #fff;
-  margin-top: -20;
-  margin-bottom: 0;
+  
   word-break: break-all;
   font-size: 20px;
   line-height: 30px;
