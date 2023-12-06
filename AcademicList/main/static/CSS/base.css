@@ -700,12 +700,11 @@ button.btn-small-deleteprofile:hover {
 }
 
 .review-content {
-  width: 100%;
-  max-width: 100%;
+  width: 95%;
+  max-width: 95%;
   min-height: 200px;
   flex-wrap: wrap;
   flex-direction: column;
-  align-items: flex-start;
   display: flex;
   margin-left: 50px;
 }
