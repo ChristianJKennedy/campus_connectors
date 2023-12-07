@@ -90,18 +90,21 @@ def flag_review(request, business_id, review_id):
         review.save()
     return redirect('business_page', business_id=business_id)
 
-# reply feature for reviews (Ali)
-def create_review_reply(request, business_id, review_id):
-    business = get_object_or_404(Business, id=business_id)
-    review = get_object_or_404(Review, id=review_id, business_id=business_id)
 
+def create_review_reply(request, business_id, review_id):
+    if not request.user.is_authenticated:
+        return redirect('login')
+
+    review = get_object_or_404(Review, id=review_id, business_id=business_id)
     if request.method == 'POST':
-        reply_form = ReviewReplyForm(request.POST)
-        if reply_form.is_valid():
-            review_reply = reply_form.save(commit=False)
-            review_reply.review = review
-            review_reply.user = request.user
-            review_reply.save()
+        form = ReviewReplyForm(request.POST)
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.user = request.user
+            reply.review = review
+            reply.save()
             return redirect('business_page', business_id=business_id)
-    
-    return redirect('business_page', business_id=business_id)
+    else:
+        form = ReviewReplyForm()
+
+    return render(request, 'reply_form.html', {'form': form})

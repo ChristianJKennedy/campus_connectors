@@ -11,4 +11,4 @@ class ReviewForm(forms.ModelForm):
 class ReviewReplyForm(forms.ModelForm):
     class Meta:
         model = ReviewReply
-        fields = ['title', 'content']
+        fields = ['content']

@@ -32,9 +32,8 @@
     </div>
 
     
-    
-    {% for review in business.reviews.all %}
     <h1 class="title-reviews">Reviews</h1>
+    {% for review in business.reviews.all %}
     <div class="slice">
         <div class="slice-container">
             <div class="info-review-card-container">
@@ -67,7 +66,7 @@
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
                             </div>
-                        </div>
+                        </div>                        
                     {% endfor %}
                     <div class="review-container reply">
                         <div class="review-account">
@@ -78,16 +77,15 @@
                             {% endif %}
                             <h1 class="reviewaccname">{{ user }}</h1>
                         </div>
-                        <div class="review-content">
-                            <form method="post" action="{% url 'create_review_reply' business.id review.id %}">
-                                {% csrf_token %}
-                                <h1 class="review-title">Title</h1>
-                                    {{ reply_form.title }}
-                                <p class="review">Review</p>
-                                    {{ reply_form.content }}
-                                <button type="submit" class="btn btn-primary btn-sm">Reply</button>
-                            </form>
-                        </div>
+                            <div class="review-content">
+                                <form action="{% url 'create_review_reply' business.id review.id %}" method="post">
+                                        {% csrf_token %}
+                                        <p class="review">Reply</p>
+                                        <p class="new-review-container content">{{ form.content }}</p>
+                                    <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Reply </h1> </button>
+                                </form>
+                            </div>
+                        
                     </div>
                 </div>
             </div>
