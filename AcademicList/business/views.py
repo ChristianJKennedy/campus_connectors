@@ -95,6 +95,13 @@ def create_review_reply(request, business_id, review_id):
     if not request.user.is_authenticated:
         return redirect('login')
 
+    # Check if the user is a business owner and owns the business
+    user_profile = get_object_or_404(UserProfile, user=request.user)
+    if not user_profile.business_owner or business.owner != request.user:
+        messages.error(request, "You are not authorized to reply to this review.")
+        return redirect('business_page', business_id=business_id)
+    
+    
     review = get_object_or_404(Review, id=review_id, business_id=business_id)
     if request.method == 'POST':
         form = ReviewReplyForm(request.POST)
