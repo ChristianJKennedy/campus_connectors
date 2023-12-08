@@ -1,11 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from main.models import Categories, Business
+from main.models import Categories, Business, UserProfile, NonEduBusinessOwner
 from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import User
-from main.models import UserProfile
-from .models import NonEduBusinessOwner
 from django.contrib import messages
 
 # Created the userprofile view to render the userprofile.html

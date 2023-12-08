@@ -5,7 +5,7 @@
   <div class="slice">
     <div class="slice-container">
       <div class="info-card">
-        {% if user.userprofile.image %}
+        {% if user.userprofile.image != 'static/icons/Profile.svg' %}
           <div class="card-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
         {% else %}
           <div class="card-img"><img src="static/icons/DarkProfile.svg" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>

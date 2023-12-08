@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 # This model extends from the defaut Django user model since Django already have user features
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    image = models.ImageField(upload_to='user_images/')
+    image = models.ImageField(upload_to='user_images/', default='static/icons/Profile.svg')
     street_1 = models.CharField(max_length=255, default="")
     street_2 = models.CharField(max_length=255, blank=True, null=True)
     city = models.CharField(max_length=255, default="")
@@ -46,6 +46,7 @@ class Business(models.Model):
     downvote = models.IntegerField(default=0)
     street_1 = models.CharField(max_length=255)
     Street_2 = models.CharField(max_length=255, blank=True, null=True)
+    map_link = models.CharField(max_length=500, default="")
     city = models.CharField(max_length=255)
     state = models.CharField(max_length=255)
     zip_code = models.IntegerField()
@@ -69,7 +70,7 @@ class Review(models.Model):
     
     def __str__(self):
         return self.content
-    
+  
 # Each Review Reply should be linked to a review, created by a business owner
 class ReviewReply(models.Model):
     review = models.ForeignKey(Review, related_name='review_replies', on_delete=models.CASCADE)
@@ -79,3 +80,9 @@ class ReviewReply(models.Model):
     
     def __str__(self):
         return self.content    
+    
+class NonEduBusinessOwner(models.Model):
+    email = models.CharField(max_length=255, unique=True)
+    
+    def __str__(self):
+        return self.email

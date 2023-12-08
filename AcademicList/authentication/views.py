@@ -1,7 +1,6 @@
 
 from django.shortcuts import get_object_or_404, render, redirect
-from main.models import UserProfile
-from userprofile.models import NonEduBusinessOwner
+from main.models import UserProfile, NonEduBusinessOwner
 from .forms import UserRegisterForm, UserProfileForm
 
 def signup(request):

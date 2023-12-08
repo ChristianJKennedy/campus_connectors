@@ -12,13 +12,17 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
-
-    user = request.user
-    user_profile = get_object_or_404(UserProfile, user=user)
-    if user_profile.is_flagged:
-        messages.error(request, 'You are flagged and cannot REVIEW a business')
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
     
+    #defining the users
+    user = request.user
+    owner = business.owner
+    user_profile = None  # Initialize user_profile as None
+
+    if user.is_authenticated:  # Check if the user is authenticated
+        user_profile = get_object_or_404(UserProfile, user=user)
+        if user_profile.is_flagged:
+            messages.error(request, 'You are flagged and cannot REVIEW a business')
+            return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile})
 
     #Review feature
     if request.method == 'POST':
@@ -28,13 +32,13 @@ def business_page(request, business_id):
             review.user = request.user
             review.business = business
             review.save()
-            return redirect('business_page', business_id=business.id)
+            return redirect('business_page', business_id=business.id)          
         
     if request.user.is_authenticated:
         userprofile = get_object_or_404(UserProfile, user=request.user)
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
+        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
     else:
-        return render (request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form})
+        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews})
     
 # category page function
 def category_page(request, category_id):
@@ -87,27 +91,27 @@ def flag_review(request, business_id, review_id):
     return redirect('business_page', business_id=business_id)
 
 
-# reply feature for reviews (Ali)
 def create_review_reply(request, business_id, review_id):
-    # initializing business, review, and reviewreply objects
-    business = get_object_or_404(Business, id=business_id)
+    if not request.user.is_authenticated:
+        return redirect('login')
+
+    # Check if the user is a business owner and owns the business
+    user_profile = get_object_or_404(UserProfile, user=request.user)
+    if not user_profile.business_owner or business.owner != request.user:
+        messages.error(request, "You are not authorized to reply to this review.")
+        return redirect('business_page', business_id=business_id)
+    
+    
     review = get_object_or_404(Review, id=review_id, business_id=business_id)
-    reviewreply = review.review_replies
-
-    # calling the ReviewReplyForm from form.py
-    # initializing the review reply object
-    reply_form = ReviewReplyForm()
     if request.method == 'POST':
-        reply_form = ReviewReplyForm(request.POST)
-        if reply_form.is_valid():
-            review_reply = reply_form.save(commit=False)
-            review_reply.user = request.user
-            review_reply.review = review
-            review_reply.save()
-            return redirect('business_page', business_id=business.id)
+        form = ReviewReplyForm(request.POST)
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.user = request.user
+            reply.review = review
+            reply.save()
+            return redirect('business_page', business_id=business_id)
     else:
-        reply_form = ReviewReplyForm()
-        
-    return render(request, 'business/business_page.html', {'form': reply_form, 'reviewreply': reviewreply, 'review': review, 'business': business})
+        form = ReviewReplyForm()
 
-
+    return render(request, 'reply_form.html', {'form': form})

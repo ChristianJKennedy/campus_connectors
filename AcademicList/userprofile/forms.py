@@ -16,4 +16,3 @@ class UserProfileForm(forms.ModelForm):
         widgets = {
             'image': forms.FileInput(attrs={'class': 'hidden-field'})
          }
-    image = forms.ImageField(required=False)

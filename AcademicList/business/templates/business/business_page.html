@@ -1,5 +1,5 @@
 {% extends "main/base.html" %}
-
+{% load static %}
 {% block content %}
     <div class="slice">
         <div class="slice-container">
@@ -31,47 +31,99 @@
         </div> 
     </div>
 
-    <h1 class="title-reviews">Reviews</h1>
     
+    <h1 class="title-reviews">Reviews</h1>
     {% for review in business.reviews.all %}
     <div class="slice">
         <div class="slice-container">
-        <div class="info-review-card">
-            <div class="review-container">
-            <div class="review-account">
-                {% if review.user.userprofile.image %}
-                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
-                {% else %}
-                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
-                {% endif %}
-                <h1 class="reviewaccname">{{ review.user }}</h1>
+            <div class="info-review-card-container">
+                <div class="info-review-card">
+                    <div class="review-container">
+                        <div class="review-account">
+                            {% if review.user.userprofile.image %}
+                                <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                            {% else %}
+                                <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                            {% endif %}
+                            <h1 class="reviewaccname">{{ review.user }}</h1>
+                        </div>
+                        <div class="review-content">
+                            <h1 class="review-title">{{ review.title }}</h1>
+                            <p class="review">{{ review.content }}</p>
+                        </div>
+                    </div>
+                    {% for review in review.review_replies.all %}
+                        <div class="review-container reply">
+                            <div class="review-account">
+                                {% if review.user.userprofile.image %}
+                                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                {% else %}
+                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                {% endif %}
+                                <h1 class="reviewaccname">{{ review.user }}</h1>
+                            </div>
+                            <div class="review-content">
+                                <h1 class="review-title">{{ review.title }}</h1>
+                                <p class="review">{{ review.content }}</p>
+                            </div>
+                        </div>                        
+                    {% endfor %}
+                    {% if messages %}
+                        <div class="review-container reply">
+                            <div class="review-account">
+                                {% if user.userprofile.image != 'static/icons/Profile.svg' %}
+                                    <div class="review-acc-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user }}" class="reviewaccimg"></div>
+                                {% else %}
+                                    <div class="review-acc-img"><img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ user }}" class="reviewaccimg"></div>
+                                {% endif %}
+                                <h1 class="reviewaccname">{{ user }}</h1>
+                            </div>
+                            
+                                <div class="review-content">
+                                    <form action="{% url 'create_review_reply' business.id review.id %}" method="post">
+                                            {% csrf_token %}
+                                            <p class="review">Reply</p>
+                                            <p class="new-review-container content">{{ form.content }}</p>
+                                        <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Reply </h1> </button>
+                                    </form>
+                                </div>
+                            
+                        </div>
+                    {% endif %}
+                </div>
             </div>
-            <div class="review-content">
-                <h1 class="review-title">{{ review.title }}</h1>
-                <p class="review">{{ review.content }}</p>
-            </div>
-            </div>
-        </div>
         </div>
     </div>
     {% endfor %}
-
+    
     {% if user.is_authenticated %}
+        <h1 class="title-reviews">Add a review</h1>
         <div class="slice">
             <div class="slice-container">
-                {% if messages %}
-                <div class="err-mess">
-                    {% for message in messages %}
-                    <div {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }} </div>
-                    {% endfor %}
+                <div class="info-review-card-container">
+                    <div class="info-review-card">
+                        <div class="review-container">
+                            <div class="review-account">
+                                {% if user.userprofile.image != 'static/icons/Profile.svg' %}
+                                    <div class="review-acc-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user }}" class="reviewaccimg"></div>
+                                {% else %}
+                                    <div class="review-acc-img"><img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ user }}" class="reviewaccimg"></div>
+                                {% endif %}
+                                <h1 class="reviewaccname">{{ user }}</h1>
+                            </div>
+                            <div class="review-content">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <h1 class="review-title">Title</h1>
+                                    <p class="new-review-container title">{{ form.title }}</p>
+                                    <p class="review">Review</p>
+                                    <p class="new-review-container content">{{ form.content }}</p>
+                                    <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                {% endif %}
-                <h2>Submit a Review:</h2>
-                <form method="post" lass="mb-5">
-                    {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit" class="btn btn-success">Submit</button>
-                </form>
             </div>
         </div>
     {% endif %}

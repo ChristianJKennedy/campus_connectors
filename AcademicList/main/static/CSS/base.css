@@ -439,8 +439,15 @@ button.downvote-icon:hover {
   box-shadow: 0 1px 20px 8px rgba(0, 0, 0, .21);
 }
 
+.info-review-card-container{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .info-review-card {
-  background-color: #2a65d3;
+  width: 90%;
+  background-color: var(--tiger-blue);
   border-radius: 25px;
   flex-direction: row;
   align-items: center;
@@ -453,6 +460,37 @@ button.downvote-icon:hover {
 
 .info-review-card:hover {
   box-shadow: 1px 0 20px 6px rgba(0, 0, 0, .49);
+}
+
+.new-review-container {
+  padding: 15px;
+  margin-top: 10px;
+  justify-content: center;
+  display: flex;
+  
+}
+
+.new-review-container.title {
+  min-height: 70px;
+  background-color: #fff;
+  border-radius: 19px;
+}
+
+.new-review-container.content {
+  min-height: 150px;
+  background-color: #fff;
+  border-radius: 19px;
+}
+
+input,
+textarea {
+  min-width: 100%;
+  
+  border: initial;
+  font: initial;
+  margin: initial;
+  padding: initial;
+  color: initial;
 }
 
 .info-card:hover {
@@ -624,6 +662,13 @@ button.btn-small-deleteprofile:hover {
   flex-wrap: wrap;
   align-items: flex-start;
   display: flex;
+  border-bottom: 1px solid #fff;
+}
+
+.review-container.reply {
+  width: 90%;
+  margin-top: 20px;
+  margin-left: 10%;
 }
 
 .review-account {
@@ -644,6 +689,7 @@ button.btn-small-deleteprofile:hover {
 }
 
 .reviewaccname {
+  font-size: 20px;
   color: #fff;
   justify-content: center;
   align-items: center;
@@ -654,24 +700,24 @@ button.btn-small-deleteprofile:hover {
 }
 
 .review-content {
-  width: 100%;
-  max-width: 100%;
+  width: 95%;
+  max-width: 95%;
   min-height: 200px;
   flex-wrap: wrap;
   flex-direction: column;
-  align-items: flex-start;
   display: flex;
+  margin-left: 50px;
 }
 
 .review-title {
   color: #fff;
+  
 }
 
 .review {
   width: 100%;
   color: #fff;
-  margin-top: -20;
-  margin-bottom: 0;
+  
   word-break: break-all;
   font-size: 20px;
   line-height: 30px;
