@@ -1,7 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review, UserProfile, Categories
+from main.models import Business, Review, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
-from django.contrib.auth.models import AnonymousUser
 from django.contrib import messages
 
 # business page function includes the review form
@@ -49,19 +48,65 @@ def category_page(request, category_id):
 
 # upvote feature for business
 def upvote_business(request, business_id):
-    business = get_object_or_404(Business, id=business_id)
-    business.upvote += 1
-    business.save()
+    if not request.user.is_authenticated:
+        return redirect('login')  # Redirect to login if the user is not authenticated
 
+    business = get_object_or_404(Business, id=business_id)
+
+    vote, created = BusinessVote.objects.get_or_create(
+        user=request.user, 
+        business=business,
+        defaults={'vote_type': 'upvote'}
+    )
+
+    if not created:
+        if vote.vote_type == 'downvote':
+            vote.vote_type = 'upvote'
+            vote.save()
+            # Adjust business votes accordingly
+            business.upvote += 1
+            business.downvote -= 1
+        else:
+            # User is trying to upvote again, you might want to handle this case.
+            pass
+    else:
+        # New vote, increment the upvote count
+        business.upvote += 1
+
+    business.save()
     return redirect('business_page', business_id=business_id)
+
 
 # downvote feature for business
 def downvote_business(request, business_id):
+    if not request.user.is_authenticated:
+        return redirect('login')  # Redirect to login if the user is not authenticated
+
     business = get_object_or_404(Business, id=business_id)
-    business.downvote += 1
+
+    vote, created = BusinessVote.objects.get_or_create(
+        user=request.user, 
+        business=business,
+        defaults={'vote_type': 'downvote'}
+    )
+
+    if not created:
+        if vote.vote_type == 'upvote':
+            vote.vote_type = 'downvote'
+            vote.save()
+            # Adjust business votes accordingly
+            business.downvote += 1
+            business.upvote -= 1
+        else:
+            # User is trying to downvote again, you might want to handle this case.
+            pass
+    else:
+        # New vote, increment the downvote count
+        business.downvote += 1
+
     business.save()
-    
     return redirect('business_page', business_id=business_id)
+
 
 # upvote feature for reviews
 def upvote_review(request, business_id, review_id):

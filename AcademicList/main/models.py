@@ -13,7 +13,7 @@ class UserProfile(models.Model):
     city = models.CharField(max_length=255, default="")
     state = models.CharField(max_length=255, default="")
     zip_code = models.IntegerField(default=0)
-    agreement = models.BooleanField(default=False)
+    agreement = models.BooleanField(default=False) 
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
     is_flagged = models.BooleanField(default=False)
@@ -79,7 +79,16 @@ class ReviewReply(models.Model):
     user = models.ForeignKey(User, related_name='review_replies', on_delete=models.CASCADE)
     
     def __str__(self):
-        return self.content    
+        return self.content   
+    
+class BusinessVote(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    business = models.ForeignKey(Business, on_delete=models.CASCADE)
+    vote_type = models.CharField(max_length=10)  # 'upvote' or 'downvote'
+
+    class Meta:
+        unique_together = ('user', 'business') 
+    
     
 class NonEduBusinessOwner(models.Model):
     email = models.CharField(max_length=255, unique=True)
