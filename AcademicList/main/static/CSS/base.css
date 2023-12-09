@@ -880,6 +880,21 @@ button.registration-btn:hover {
   padding: 20px;
 }
 
+.social-logo {
+  min-width: 50px;
+  min-height: 50px;
+  max-width: 50px;
+  max-height: 50px;
+  margin-right: 20px;
+  margin-bottom: 10px;
+
+  transition: all .3s;
+}
+
+.social-logo:hover {
+  transform: scale(1.1);
+}
+
 #search-results-grid {
   grid-area: span 1 / span 1 / span 1 / span 1;
 }
