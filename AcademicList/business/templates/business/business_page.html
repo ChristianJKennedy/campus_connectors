@@ -68,7 +68,7 @@
                             </div>
                         </div>                        
                     {% endfor %}
-                    {% if messages %}
+                    {% if user.is_authenticated and business.owner == user %}
                         <div class="review-container reply">
                             <div class="review-account">
                                 {% if user.userprofile.image != 'static/icons/Profile.svg' %}
