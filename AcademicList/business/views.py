@@ -16,12 +16,17 @@ def business_page(request, business_id):
     user = request.user
     owner = business.owner
     user_profile = None  # Initialize user_profile as None
+    
+    reply_forms = {}
+    for review in reviews:
+        if request.user.is_authenticated and business.owner == request.user:
+            reply_forms[review.id] = ReviewReplyForm()
 
     if user.is_authenticated:  # Check if the user is authenticated
         user_profile = get_object_or_404(UserProfile, user=user)
         if user_profile.is_flagged:
             messages.error(request, 'You are flagged and cannot REVIEW a business')
-            return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile})
+            return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile, 'reply_forms': reply_forms})
 
     #Review feature
     if request.method == 'POST':
@@ -137,6 +142,7 @@ def flag_review(request, business_id, review_id):
 
 
 def create_review_reply(request, business_id, review_id):
+    business = get_object_or_404(Business, id=business_id)
     if not request.user.is_authenticated:
         return redirect('login')
 

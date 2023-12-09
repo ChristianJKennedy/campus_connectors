@@ -41,4 +41,46 @@
       </div>
     </div>
   </div>
+
+      {% for review in user.reviews.all %}
+
+            <div class="slice">
+            <div class="slice-container">
+                <div class="info-review-card-container">
+                    <div class="info-review-card">
+                        <div class="review-container">
+                            <div class="review-account">
+                                {% if review.user.userprofile.image %}
+                                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                {% else %}
+                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                {% endif %}
+                                <h1 class="reviewaccname">{{ review.user }}</h1>
+                            </div>
+                            <div class="review-content">
+                                <h1 class="review-title">{{ review.title }}</h1>
+                                <p class="review">{{ review.content }}</p>
+                            </div>
+                        </div>
+                        {% for review in review.review_replies.all %}
+                            <div class="review-container reply">
+                                <div class="review-account">
+                                    {% if review.user.userprofile.image %}
+                                        <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                    {% else %}
+                                        <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                    {% endif %}
+                                    <h1 class="reviewaccname">{{ review.user }}</h1>
+                                </div>
+                                <div class="review-content">
+                                    <h1 class="review-title">{{ review.title }}</h1>
+                                    <p class="review">{{ review.content }}</p>
+                                </div>
+                            </div>                        
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+      {% endfor %}
 {% endblock %}
