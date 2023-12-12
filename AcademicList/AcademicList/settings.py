@@ -21,11 +21,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # These are the URL paths where image files for user and business will be served
 MEDIA_USER_URL = '/user_images/'
 MEDIA_BUSINESS_URL = '/business_images/'
+MEDIA_CATEGORIES_URL = '/category_images/'
 
 # (Ali)
 # Here we set the absolute filesystem path where image files for user and business will be stored
 MEDIA_USER_ROOT = os.path.join(BASE_DIR, 'user_images')
 MEDIA_BUSINESS_ROOT = os.path.join(BASE_DIR, 'business_images')
+MEDIA_CATEGORIES_ROOT = os.path.join(BASE_DIR, 'category_images')
 
 
 # Quick-start development settings - unsuitable for production
@@ -64,6 +66,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'authentication.middleware.AgreementMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'authentication.VerificationCheckMiddleware.VerificationCheckMiddleware',
@@ -165,7 +168,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'academicslist901@gmail.com'
-EMAIL_HOST_PASSWORD = 'fiiq nzks eyxy abfw'
+EMAIL_HOST_PASSWORD = 'mnhh spls gqpk pvkl'
 # DEFAULT_FROM_EMAIL = 'webmaster@example.com'
 
 # For development (prints to console)

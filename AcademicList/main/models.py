@@ -8,15 +8,16 @@ import pyotp
 # This model extends from the defaut Django user model since Django already have user features
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    image = models.ImageField(upload_to='user_images/')
-    street_1 = models.CharField(max_length=255)
+    image = models.ImageField(upload_to='user_images/', default='static/icons/Profile.svg')
+    street_1 = models.CharField(max_length=255, default="")
     street_2 = models.CharField(max_length=255, blank=True, null=True)
-    city = models.CharField(max_length=255)
-    state = models.CharField(max_length=255)
-    zip_code = models.IntegerField()
-    agreement = models.BooleanField(default=False)
+    city = models.CharField(max_length=255, default="")
+    state = models.CharField(max_length=255, default="")
+    zip_code = models.IntegerField(default=0)
+    agreement = models.BooleanField(default=False) 
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
+    is_flagged = models.BooleanField(default=False)
     #Bio
     bio = models.TextField(max_length=255, default="")
     field_of_study = models.CharField(max_length=255, default="")
@@ -52,6 +53,7 @@ class UserProfile(models.Model):
 
 # I made the name plurar for this model so that the reference will be easier instead of having Categorys.
 class Categories(models.Model):
+    image = models.ImageField(upload_to='category_images/', default='null')
     name = models.CharField(max_length=50)
     
     def __str__(self):
@@ -66,6 +68,7 @@ class Business(models.Model):
     downvote = models.IntegerField(default=0)
     street_1 = models.CharField(max_length=255)
     Street_2 = models.CharField(max_length=255, blank=True, null=True)
+    map_link = models.CharField(max_length=500, default="")
     city = models.CharField(max_length=255)
     state = models.CharField(max_length=255)
     zip_code = models.IntegerField()
@@ -89,7 +92,7 @@ class Review(models.Model):
     
     def __str__(self):
         return self.content
-    
+  
 # Each Review Reply should be linked to a review, created by a business owner
 class ReviewReply(models.Model):
     review = models.ForeignKey(Review, related_name='review_replies', on_delete=models.CASCADE)
@@ -98,4 +101,19 @@ class ReviewReply(models.Model):
     user = models.ForeignKey(User, related_name='review_replies', on_delete=models.CASCADE)
     
     def __str__(self):
-        return self.content    
+        return self.content   
+    
+class BusinessVote(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    business = models.ForeignKey(Business, on_delete=models.CASCADE)
+    vote_type = models.CharField(max_length=10)  # 'upvote' or 'downvote'
+
+    class Meta:
+        unique_together = ('user', 'business') 
+    
+    
+class NonEduBusinessOwner(models.Model):
+    email = models.CharField(max_length=255, unique=True)
+    
+    def __str__(self):
+        return self.email

@@ -7,7 +7,6 @@ class ReviewForm(forms.ModelForm):
         model = Review
         fields = ['title', 'content']
 
-
 # Creating the review reply form with it's fields: content      (Ali)
 class ReviewReplyForm(forms.ModelForm):
     class Meta:

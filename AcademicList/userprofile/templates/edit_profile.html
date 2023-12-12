@@ -1,0 +1,116 @@
+<!-- edit_profile.html -->
+<!--
+This HTML file contains a form for editing user profile information. 
+It includes two forms, one for editing user information and the other 
+for deleting the user's profile. The user information form includes a 
+CSRF token and fields for the user's information. The delete profile 
+form includes a CSRF token and a button to submit the form. 
+-->
+
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="slice">
+    <div class="slice-container">
+      <div class="edit-container">
+        {% if user.userprofile.image %}
+          <img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="edit-img">
+        {% else %}
+          <img src="{% static 'icons/Profile.svg' %}" alt="{{ user.username }}" loading="lazy" class="edit-img">
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class=""> 
+          {% csrf_token %}
+
+          <div class="form-field">
+            <label for="{{ profile_form.image.id_for_label }}">
+              <img id="plus-icon" src="{% static 'icons/plus.svg' %}" alt="Upload image"/>
+            </label>
+            {{ profile_form.image }}
+          </div>
+          
+          <!-- Render UserForm fields manually -->
+          <div class="form-field">
+            <label for="{{ user_form.username.id_for_label }}" class="">Username:</label>
+            {{ user_form.username }}
+          </div>
+
+          <div class="form-field">
+            <label for="{{ user_form.first_name.id_for_label }}">First name:</label>
+            {{ user_form.first_name }}
+          </div>
+          <div class="form-field">
+            <label for="{{ user_form.last_name.id_for_label }}">Last name:</label>
+            {{ user_form.last_name }}
+          </div>
+          <div class="form-field">
+            <label for="{{ user_form.email.id_for_label }}">Email:</label>
+            {{ user_form.email }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.street_1.id_for_label }}">Street 1:</label>
+            {{ profile_form.street_1 }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.street_2.id_for_label }}">Street 2:</label>
+            {{ profile_form.street_2 }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.city.id_for_label }}">City:</label>
+            {{ profile_form.city }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.state.id_for_label }}">State:</label>
+            {{ profile_form.state }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.zip_code.id_for_label }}">Zip Code:</label>
+            {{ profile_form.zip_code }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.tags.id_for_label }}">Tags:</label>
+            {{ profile_form.tags }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.pronouns.id_for_label }}">Pronouns:</label>
+            {{ profile_form.pronouns }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.bio.id_for_label }}">Bio:</label>
+            {{ profile_form.bio }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.field_of_study.id_for_label }}">Fields of Study:</label>
+            {{ profile_form.field_of_study }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.linkedin_link.id_for_label }}">Linkedlin Link:</label>
+            {{ profile_form.linkedin_link }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.google_scholar_link.id_for_label }}">Google Scholar Link:</label>
+            {{ profile_form.google_scholar_link }}
+          </div>
+          <div class="form-field">
+            <label for="{{ profile_form.university_webpage.id_for_label }}">University Webpage:</label>
+            {{ profile_form.university_webpage }}
+          </div>
+        
+          <button type="submit" class="btn-small-editprofile">
+            <h1 class="btn-text-small">Save changes</h1>
+          </button>
+          
+        </form>
+
+        <!-- Delete Profile Form -->
+        <form action="{% url 'delete_profile' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="btn-small-deleteprofile">
+            <p class="btn-text-small-delete">Delete Profile</p>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %} 

@@ -1,0 +1,25 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ category.name }}</title>
+</head>
+
+<div class="category-container">
+    <h2>{{ category.name }} Businesses</h2>
+    <ul class="">
+        {% for business in category.business_set.all %}
+            <li class="business-list">
+                <p><b>{{ business.name }}</b> </p>
+                <!-- <p><b>Address:</b> {{ business.street_1 }}, {{ business.city }}, {{ business.state }}-{{ business.zip_code }}</p> -->
+                <p><b>Hours:</b> {{ business.hours }}</p>
+            </li>
+        {% empty %}
+            <p>No businesses in this category.</p>
+        {% endfor %}
+    </ul>   
+</div>
+{% endblock %}

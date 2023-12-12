@@ -1,7 +1,7 @@
 
 from datetime import timedelta
 from django.shortcuts import get_object_or_404, render, redirect
-from main.models import UserProfile
+from main.models import UserProfile, NonEduBusinessOwner
 from .forms import UserRegisterForm, UserProfileForm, OTPForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.views import LoginView
@@ -12,14 +12,14 @@ from django.contrib import messages
 import pyotp
 from django.utils import timezone
 
-
 def signup(request):
+    non_edu_business_owner = NonEduBusinessOwner.objects.values_list('email', flat=True)
     if request.method == 'POST':
         user_form = UserRegisterForm(request.POST)
         profile_form = UserProfileForm(request.POST)
         if user_form.is_valid() and profile_form.is_valid():
             email = user_form.cleaned_data.get('email')
-            if not email.endswith('.edu'):
+            if not email.endswith('.edu') and email not in non_edu_business_owner:
                 user_form.add_error('email', 'Email must end with .edu')
                 return render(request, 'authentication/registration/signup.html', {'user_form': user_form, 'profile_form': profile_form})
             
@@ -32,6 +32,8 @@ def signup(request):
             otp = profile.get_totp()
             profile.otp = otp
             profile.otp_created_at = timezone.now()
+            if not profile.user.email.endswith('.edu'):
+                profile.business_owner = True 
             profile.save()
 
             # Send OTP via email
@@ -109,7 +111,8 @@ def agreement(request, user_id):
     if request.method == 'POST':
         user_profile.agreement = True
         user_profile.save()
-        return redirect('base')
+
+        return redirect('/')
     return render(request, 'authentication/registration/agreement.html', {'user_profile': user_profile})
 
 
@@ -119,12 +122,12 @@ class CustomLoginView(LoginView):
 
         # If the user is a superuser, bypass 2FA check
         if self.request.user.is_superuser:
-            return redirect('base')
+            return redirect('search_page')
 
         user_profile = get_object_or_404(UserProfile, user=self.request.user)
 
         # Add the 2FA check here
         if user_profile.has_completed_2fa:
-            return redirect('base')
+            return redirect('search_page')
         else:
             return redirect('verify_otp', user_id=user_profile.user.id)

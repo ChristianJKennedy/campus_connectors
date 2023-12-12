@@ -1,0 +1,64 @@
+.edit-container {
+    width: 60%;
+    margin: 40px auto;
+    padding: 20px;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items:stretch;
+    display: flex;
+
+    /* background-color: hsl(0, 0%, 95%);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    gap: 30px; */
+}
+
+.edit-img {
+    /* put the image in center horizontally */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: cover;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-bottom: 40px;
+}
+
+.edit-btn {
+    display: block;
+    width: 200px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+/* I want to second .edit-btn to be red colored */
+.save-changes-btn {
+    background-color: rgb(2, 144, 9);
+}
+.delete-btn {
+    background-color: rgb(255, 42, 0);
+}
+.form-field > label {
+    position: relative;
+    z-index: 0;
+}
+
+#plus-icon {
+    position: absolute;
+    bottom: 30px;
+    left: 58%;
+    transform: translateX(-60%);
+    width: 40px; /* Adjust as needed */
+    height: 40px; /* Adjust as needed */
+}
+.hidden-field {
+    display: none;
+}
