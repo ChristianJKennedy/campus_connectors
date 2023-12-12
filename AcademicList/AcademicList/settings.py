@@ -69,6 +69,7 @@ MIDDLEWARE = [
     'authentication.middleware.AgreementMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'authentication.VerificationCheckMiddleware.VerificationCheckMiddleware',
 ]
 
 ROOT_URLCONF = 'AcademicList.urls'
@@ -155,6 +156,24 @@ LOGIN_URL = '/auth/login/'
 LOGOUT_URL = '/auth/logout/'
 LOGIN_REDIRECT_URL = '/'
 
-# reset password - email would save into sent_emails folder
-EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
-EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+# # reset password - email would save into sent_emails folder
+# EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+# EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+
+
+# (Ali)
+# For production (you will replace with your actual email configuration)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'academicslist901@gmail.com'
+EMAIL_HOST_PASSWORD = 'mnhh spls gqpk pvkl'
+# DEFAULT_FROM_EMAIL = 'webmaster@example.com'
+
+# For development (prints to console)
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# For development (saves to a file)
+# EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+# EMAIL_FILE_PATH = BASE_DIR / "sent_emails"  # already set up in your settings.py

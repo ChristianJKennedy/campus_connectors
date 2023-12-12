@@ -10,3 +10,6 @@ class UserProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
         fields = ['street_1', 'street_2', 'city', 'state', 'zip_code']
+
+class OTPForm(forms.Form):
+    otp = forms.CharField(label='Enter verification code', max_length=6)

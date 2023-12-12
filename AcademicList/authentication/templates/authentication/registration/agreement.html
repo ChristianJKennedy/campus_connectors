@@ -8,23 +8,53 @@
         <form method="post">
         {% csrf_token %}
             <div class="agreement-container">
-            <div class="agreement-box">
-                <div class="agreements">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.</p>
+                <div class="agreement-box">
+                    <div class="agreements">
+                    <p>User agreements
+
+Users must be affiliated with universities and register with a .edu email address
+No anonymous posting. This forum is dedicated to building trust and sharing helpful information. 
+Users must provide their own information and post on their own behalf.
+These reviews are meant to be POSITIVE and HELPFUL. This is not a forum for airing grievances. 
+No hate speech. NO. HATE. SPEECH. Hate speech is grounds for permanent automatic removal from the forum.
+
+Frequently Asked Questions
+
+Question: I had a bad experience with a person, provider, place, or service. Can I share that? 
+Answer: Not here you can’t! Feel free to head over to Yelp or Google Reviews or NextDoor for that. Here at Academic’s List, we just tell people where TO go. Not where NOT to go. 
+
+Question: What do I do if I disagree with a review someone else has left? 
+Answer: If someone posts a review of a person, provider, place, or service that you disagree with, you can use the “downvote” option. Or you can just disagree and move on. 
+
+Question: What do I do if I want to “second” a review that someone has left? 
+Answer: If you agree with a review, you can “upvote” the review. 
+
+Question: What if I see a really problematic review or post, like with hate speech? 
+Answer: There’s an option to “flag” a post that will notify me to check it out. People who use hate speech or violate other parts of the User Agreements will be permanently banned from Academic’s List. 
+
+Question: Do you accept feedback or ideas about the functionality of this website?
+Answer: Sure! Also, this is a free service. WYSIWYG. If you have suggestions for improvement, questions, or problems, please send those to admin [@] academicslist [dot] com and I’ll get to it once grades are submitted. 
+</p>
+                    </div>
+                </div>
+                <div class="agreement-checkbox">
+                    <input type="checkbox" class="form-check-input" id="agree" name="agree" >
+                    <label class="agreements-text" for="agree">I agree to the terms and conditions</label>
+                </div>
+                <div class="agreement-button">
+                    <button type="submit" class="btn-small">
+                        <h1 class="btn-text-small">Submit</h1>
+                    </button>
                 </div>
             </div>
-            <div class="agreement-checkbox">
-                <input type="checkbox" class="form-check-input" id="agree" name="agree" required>
-                <label class="agreements-text" for="agree">I agree to the terms and conditions</label>
-                
-            </div>
-            <div class="agreement-button">
-                <button type="submit" class="btn-small">
-                    <h1 class="btn-text-small">Submit</h1>
-                </button>
-            </div>
-            </div>
         </form>
+        <div class="agreement-button">
+            <button class="btn-small">
+                <a href="{% url 'logout' %}">
+                    <h1 class="btn-text-small">Log Out</h1>
+                </a>
+            </button>
+        </div>
       </div>
     </div>
 {% endblock %}

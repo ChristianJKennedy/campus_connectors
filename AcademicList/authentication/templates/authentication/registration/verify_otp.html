@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="slice">
+  <div class="slice-container">
+    <div class="registration-container">
+      <div class="registration-card">
+        <h1 class="reigistration-title">Log-in</h1>
+        <form method="post" class="registration-fields">
+            {% csrf_token %}
+            <div class="field-container">
+                <h1 class="field-lable">Enter your OTP</h1>
+                <div class="field-input"> {{ otp_form.otp }} </div>
+            </div>
+            <button class="registration-btn" type="submit">
+                <h1 class="btn-text">Verify</h1>
+            </button>
+        </form>
+        <button class="registration-btn">
+            <a href="{% url 'resend_otp' user_id=user_profile.user.id %}">
+                <h1 class="btn-text">Resend Code</h1>
+            </a>
+        </button>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="field-lable error">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

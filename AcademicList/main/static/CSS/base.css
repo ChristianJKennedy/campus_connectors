@@ -849,6 +849,10 @@ button.registration-btn:hover {
   box-shadow: 0 0 20px 12px rgba(0, 0, 0, .2);
 }
 
+input, form-check-input {
+    min-width: 0%;
+}
+
 .agreement-container:hover {
   box-shadow: 0 0 20px 15px rgba(0, 0, 0, .36);
 }
