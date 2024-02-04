@@ -35,10 +35,10 @@ After running the server, navigate to `localhost:8000` in your web browser. This
 
 ## Contribution
 
-- Amer Awad
-- Ali Zamin
-- Suayeb Ahmed
-- Anas Zaheer
+- Amer Awad (`https://github.com/YalkoMalko`)
+- Ali Zamin (`https://github.com/ali101298`)
+- Suayeb Ahmed (`https://github.com/suayebahmed`)
+- Anas Zaheer (`https://github.com/anasmeer786`)
 
 ## Contact
 
