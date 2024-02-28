@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'userprofile',
     'authentication',
     'widget_tweaks',
+    'ContactUs', #ContactUs page Vishal
 ]
 
 MIDDLEWARE = [
