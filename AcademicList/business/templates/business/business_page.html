@@ -52,6 +52,26 @@
                             <p class="review">{{ review.content }}</p>
                         </div>
                     </div>
+                    <div class="votes-businesspage">
+                        <div class="review" id="review-{{ review.id }}">
+                            <div class="up-votes">
+                                <form action="{% url 'upvote_review' business.id review.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="upvote-icon"></button>
+                                </form>
+                                <h1 class="upvotes">{{ review.upvote }}</h1>
+                            </div>
+                            <div class="down-votes">
+                                <h1 class="downvotes">{{ review.downvote }}</h1>
+                                <form action="{% url 'downvote_review' business.id review.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="downvote-icon"></button>
+                                </form>
+                            <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
+                            <p>{{ review.comment }}</p>
+                            </div>
+                        </div>
+                    </div>
                     {% for review in review.review_replies.all %}
                         <div class="review-container reply">
                             <div class="review-account">

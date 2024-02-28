@@ -2,6 +2,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
+from django.db.models import Count, Q
+from main.models import ReviewVote
 
 # business page function includes the review form
 def business_page(request, business_id):
@@ -19,6 +21,9 @@ def business_page(request, business_id):
     
     reply_forms = {}
     for review in reviews:
+        review.upvote_count = ReviewVote.objects.filter(review=review, vote_type='upvote').count()
+        review.downvote_count = ReviewVote.objects.filter(review=review, vote_type='downvote').count()
+
         if request.user.is_authenticated and business.owner == request.user:
             reply_forms[review.id] = ReviewReplyForm()
 
@@ -47,9 +52,17 @@ def business_page(request, business_id):
 # category page function
 def category_page(request, category_id):
     category = get_object_or_404(Categories, id=category_id)
-    businesses = Business.objects.filter(category=category)
-    return render(request, 'business/category.html', {'category': category, 'businesses': businesses})    
+    sort = request.GET.get('sort', 'default')
 
+    if sort == 'upvotes':
+        businesses = Business.objects.filter(category=category).annotate(upvote_count=Count('businessvote', filter=Q(businessvote__vote_type='upvote'))).order_by('-upvote_count')
+    elif sort == 'downvotes':
+        businesses = Business.objects.filter(category=category).annotate(downvote_count=Count('businessvote', filter=Q(businessvote__vote_type='downvote'))).order_by('-downvote_count')
+    else:
+        businesses = Business.objects.filter(category=category)
+
+    context = {'category': category, 'businesses': businesses}
+    return render(request, 'business/category.html', context)
 
 # upvote feature for business
 def upvote_business(request, business_id):
@@ -115,18 +128,41 @@ def downvote_business(request, business_id):
 
 # upvote feature for reviews
 def upvote_review(request, business_id, review_id):
+    user = request.user
     review = get_object_or_404(Review, id=review_id)
-    review.upvote += 1
-    review.save()
     
+    # Check if user has already voted on this review
+    vote, created = ReviewVote.objects.get_or_create(user=user, review=review)
+    
+    if created or vote.vote_type == 'downvote':
+        # If the user hasn't voted or has downvoted, allow upvote
+        review.upvote += 1
+        if vote.vote_type == 'downvote':
+            review.downvote -= 1
+        vote.vote_type = 'upvote'
+        vote.save()
+        review.save()
+
     return redirect('business_page', business_id=business_id)
+
 
 # downvote feature for reviews
 def downvote_review(request, business_id, review_id):
+    user = request.user
     review = get_object_or_404(Review, id=review_id)
-    review.downvote += 1
-    review.save()
     
+    # Check if user has already voted on this review
+    vote, created = ReviewVote.objects.get_or_create(user=user, review=review)
+    
+    if created or vote.vote_type == 'upvote':
+        # If the user hasn't voted or has upvoted, allow downvote
+        review.downvote += 1
+        if vote.vote_type == 'upvote':
+            review.upvote -= 1
+        vote.vote_type = 'downvote'
+        vote.save()
+        review.save()
+
     return redirect('business_page', business_id=business_id)
 
 # flag feature for reviews (Ali)

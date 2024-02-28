@@ -8,6 +8,14 @@
             <div class="slice-container">
                 <div class="searchresult"> 
                     <div class="grid">
+                        <form action="" method="get">
+                            <label for="sort">Sort by:</label>
+                            <select name="sort" id="sort">
+                                <option value="upvotes">Most Upvoted</option>
+                                <option value="downvotes">Most Downvoted</option>
+                            </select>
+                            <input type="submit" value="Sort">
+                        </form>
                         {% for business in businesses %}
                             <a href="{% url 'business_page' business.id %}">
                                 <div id="search-results-grid" class="businesscard">
