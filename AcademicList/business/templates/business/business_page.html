@@ -67,6 +67,8 @@
                                     {% csrf_token %}
                                     <button type="submit" class="downvote-icon"></button>
                                 </form>
+                            <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
+                            <p>{{ review.comment }}</p>
                             </div>
                         </div>
                     </div>
