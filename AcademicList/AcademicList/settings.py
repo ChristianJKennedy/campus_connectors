@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'userprofile',
     'authentication',
     'widget_tweaks',
+    'ContactUs',  # sprint 2 by Vishal
 ]
 
 MIDDLEWARE = [
@@ -101,7 +102,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'lists',
         'USER': 'AL',
-        'PASSWORD': config('DB_PASSWORD'),
+        'PASSWORD': 'password',
         'HOST':'localhost',
         'PORT':'3306',
     }
