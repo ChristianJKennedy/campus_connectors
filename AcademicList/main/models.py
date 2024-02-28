@@ -109,7 +109,19 @@ class BusinessVote(models.Model):
     vote_type = models.CharField(max_length=10)  # 'upvote' or 'downvote'
 
     class Meta:
-        unique_together = ('user', 'business') 
+        unique_together = ('user', 'business')
+
+class ReviewVote(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    review = models.ForeignKey(Review, on_delete=models.CASCADE, related_name='review_votes')
+    vote_type = models.CharField(max_length=10) # 'upvote' or 'downvote'
+
+    class Meta:
+        unique_together = ('user', 'review')
+
+    def __str__(self):
+        vote = 'Upvote' if self.vote_type == 'upvote' else 'Downvote'
+        return f"{self.user.username} {vote} on Review ID {self.review.id}"
     
     
 class NonEduBusinessOwner(models.Model):
