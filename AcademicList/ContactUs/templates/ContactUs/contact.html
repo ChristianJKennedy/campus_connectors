@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+     <!-- load the static files -->
+    {% load static %}
+    <!-- Linking external CSS stylesheets for styling the page -->
+    <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/normalize.css' %}">
+    
+
+    
+    <style>
+        :root {
+            --off-white: #d8d8d8;
+            --tiger-blue: #003087;
+        }
+        
+    </style>
+</head>
+<body class="page">
+    <!-- Navigation bar container -->
+    <div class="navbar">
+        <div class="navbar-elements">
+            <!-- Container for elements within the navbar -->
+            <!-- Logo -->
+            <a href="/" class="navlogo">
+                <div class="navlogo-bacdrop">
+                    <h1 class="logo">"Academics List"</h1>
+                </div>
+            </a>
+            
+        </div>
+    </div>
+    <div class="slice">
+        <div class="slice-container">
+            <!-- Main heading for the contact page, centered -->
+            <h1 style="text-align: center;">Contact Us</h1>
+           
+            <!-- Start of the contact form -->
+            <form class="contact-form" action="{% url 'contact' %}" method="post">
+                {% csrf_token %}
+
+                <!-- Input fields for the form -->
+                <input type="text" id="name" name="name" placeholder="Your Name" required class="form-input">
+                <input type="email" id="email" name="email" placeholder="Your Email" required class="form-input">
+
+                <!-- Dropdown menu for selecting the issue type -->
+                <select id="issue" name="issue" required class="form-field">
+                    <option value="">--Please choose an issue--</option>
+                    <option value="report_user">Report User</option>
+                    <option value="report_business">Report Business</option>
+                    <option value="general_inquiry">General Inquiry</option>
+                </select>
+
+                <!-- Editable div for user to describe their problem -->
+                <div contenteditable="true" class="editable-div" placeholder="Describe your problem"></div>
+
+                <!-- Submission button for the form -->
+                <button type="submit" class="form-button">Send Message</button>
+            </form>
+            <!-- End of the contact form -->
+        </div>
+    </div>
+    <div class="footer">
+
+        <!--Links-->
+        <div class="links">
+            <ul role="list" class="list">
+                <li class="list-item">
+                    <a href="{% url 'contact' %}" class="link" style="color: #fff; text-decoration: none;">Contact us</a>
+                </li>
+                <li class="list-item" style="color: #fff;">
+                        <span>About Us</span>
+                </li>
+                <li class="list-item" style="color: #fff;">
+                        <span>Visit Site 3</span>
+                </li>
+            </ul>
+          </div>
+    </div>
+</body>
+</html>
