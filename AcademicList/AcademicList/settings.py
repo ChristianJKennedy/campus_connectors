@@ -22,13 +22,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_USER_URL = '/user_images/'
 MEDIA_BUSINESS_URL = '/business_images/'
 MEDIA_CATEGORIES_URL = '/category_images/'
+# (Omarcus)
+MEDIA_REVIEWS_URL = '/reviews_images/'
 
 # (Ali)
 # Here we set the absolute filesystem path where image files for user and business will be stored
 MEDIA_USER_ROOT = os.path.join(BASE_DIR, 'user_images')
 MEDIA_BUSINESS_ROOT = os.path.join(BASE_DIR, 'business_images')
 MEDIA_CATEGORIES_ROOT = os.path.join(BASE_DIR, 'category_images')
-
+# (Omarcus)
+MEDIA_REVIEWS_ROOT = os.path.join(BASE_DIR, 'reviews_images')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
@@ -102,7 +105,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'lists',
         'USER': 'AL',
-        'PASSWORD': 'password',
+        'PASSWORD': config('DB_PASSWORD'),
         'HOST':'localhost',
         'PORT':'3306',
     }

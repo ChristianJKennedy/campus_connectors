@@ -35,7 +35,7 @@ def business_page(request, business_id):
 
     #Review feature
     if request.method == 'POST':
-        form = ReviewForm(request.POST)
+        form = ReviewForm(request.POST, request.FILES)
         if form.is_valid():
             review = form.save(commit=False)
             review.user = request.user
