@@ -34,3 +34,5 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_BUSINESS_URL, document_root=settings.MEDIA_BUSINESS_ROOT)
     urlpatterns += static(settings.MEDIA_CATEGORIES_URL, document_root=settings.MEDIA_CATEGORIES_ROOT)
+    # (Omarcus)
+    urlpatterns += static(settings.MEDIA_REVIEWS_URL, document_root=settings.MEDIA_REVIEWS_ROOT)

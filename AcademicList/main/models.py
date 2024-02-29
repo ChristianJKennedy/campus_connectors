@@ -89,6 +89,8 @@ class Review(models.Model):
     is_flagged = models.BooleanField(default = False)
     business = models.ForeignKey(Business, related_name='reviews', on_delete=models.CASCADE,  blank=True, null=True)
     user = models.ForeignKey(User, related_name='reviews', on_delete=models.CASCADE)
+    # (Omarcus)
+    image = models.ImageField(upload_to='reviews_images/', null = True, blank = True)
     
     def __str__(self):
         return self.content
