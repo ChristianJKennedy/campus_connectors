@@ -37,39 +37,34 @@
 
         <!-- Account -->
         {% if user.is_authenticated %}
-            <div class="navaccount">
-            <div class="navaccount-backdrop">
-                <div class="myaccount">
-                <div class="navaccount-img">
-                {% if user.userprofile.image %}
-                    <div class="navimg"><img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg"></div>
-                {% else %}
-                    <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
-                {% endif %}
-                </div>
-                <a href="/userprofile">
-                <div class="navaccount-text">
-                    <h1 class="my-account">My Account</h1>
-                </div>
-                </a>
-                </div> 
+        <div class="navaccount">
+          <div class="navaccount-backdrop dropdown">
+            <button class="dropbtn">
+              {% if user.userprofile.image %}
+                <img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
+              {% else %}
+                <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+              {% endif %}
+              My Account
+            </button>
+            <div class="dropdown-content">
+              <a href="/userprofile">View Profile</a> 
+              <a href="{% url 'edit_profile' %}">Edit Profile</a>
+              <a href="{% url 'account_settings' %}">Account Settings</a>
+              <a href="/myreviews">My Reviews</a>
+              <a href="{% url 'logout' %}">Sign-out</a>
             </div>
-            </div>
+          </div>
+        </div>
         {% else %}
-            <div class="navaccount">
-            <div class="navaccount-backdrop">
-                <div class="myaccount">
-                <div class="navaccount-img">
-                    <div class="navimg"><img src="static/icons/Profile.svg" loading="lazy" alt="" class="navaccountimg login"></div>
-                </div>
-                <a href="/login">
-                <div class="navaccount-text">
-                    <h1 class="my-account login">Log in</h1>
-                </div>
-                </div>
-                </a>
-            </div>
-            </div>
+        <div class="navaccount">
+          <div class="navaccount-backdrop">
+            <a href="/login" class="navaccount-text">
+                <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+                <h1 class="my-account login">Log in</h1>
+            </a>
+          </div>
+        </div>
         {% endif %}
       </div>
     </div>
