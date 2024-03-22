@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
-from django.db.models import Count, Q, F, Case, When, IntegerField
+from django.db.models import Count, Q, F
 from main.models import ReviewVote
 
 # business page function includes the review form
@@ -14,24 +14,27 @@ def business_page(request, business_id):
     # calling form ReviewForm form form.py
     form = ReviewForm()
 
-    sort = request.GET.get('sort', None)
+    sort = request.GET.get('sort', 'upvotes')  # Default sort by upvotes
 
-    # Dynamically adjust ordering based on sort parameter
+    # Prepare the base query with annotations for vote counts
+    reviews_base_query = business.reviews.annotate(
+        upvote_count=Count('review_votes', filter=Q(review_votes__vote_type='upvote')),
+        downvote_count=Count('review_votes', filter=Q(review_votes__vote_type='downvote'))
+    )
+
+    # Apply sorting based on the selection
     if sort == 'upvotes':
-        reviews = business.reviews.annotate(
-            votes=Count(Case(When(review_votes__vote_type='upvote', then=1), output_field=IntegerField()))
-        ).order_by('-votes')
+        reviews = reviews_base_query.order_by('-upvote_count')
     elif sort == 'downvotes':
-        reviews = business.reviews.annotate(
-            votes=Count(Case(When(review_votes__vote_type='downvote', then=1), output_field=IntegerField()))
-        ).order_by('-votes')
+        reviews = reviews_base_query.order_by('-downvote_count')
     else:
-        reviews = business.reviews.all()
+        reviews = reviews_base_query.order_by('-upvote_count')
 
     #defining the users
     user = request.user
     owner = business.owner
     user_profile = None  # Initialize user_profile as None
+    
     
     reply_forms = {}
     for review in reviews:
