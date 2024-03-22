@@ -66,6 +66,7 @@
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
+                                <img src ="{{ review.image.url }}" width = 500>
                             </div>
                         </div>
                         {% for review in review.review_replies.all %}
