@@ -182,6 +182,7 @@ input.navtextfield {
     height: 45px;
     object-fit: cover;
     border-radius: 100%;
+    margin-right: 10px;
 }
 
 .navaccountimg.login {
@@ -725,4 +726,136 @@ button.downvote-icon:hover {
     margin-top: 0;
     margin-bottom: 0;
     font-size: 30px;
+}
+
+/* Dropdown Button to match the original "My Account" button styles */
+.dropbtn {
+    background-color: #fff; /* White background */
+    color: var(--tiger-blue); /* Text color to match the tiger-blue variable */
+    font-weight: bold; /* Make the text bold */
+    text-decoration: underline; /* Underline the text */
+    padding: 0; /* Start with no padding */
+    font-size: 20px; /* Match original font size */
+    border: none;
+    cursor: pointer;
+    height: 60px; /* Match original button height */
+    line-height: 60px; /* Add line height to match button height for vertical centering */
+    border-radius: 15px; /* Match original border radius */
+    display: flex; /* Use flex to align items */
+    align-items: center; /* Center items vertically */
+    margin-left: 10px;
+    box-shadow: none; /* No shadow for the button */
+    width: 100%; /* Ensure button stretches to full width of its container */
+    
+  }
+  
+  /* On hover, change background color to a light grey instead of blue to indicate hover state */
+  .dropbtn:hover {
+    background-color: #f8f8f8;
+  }
+  
+  /* The container <div> - needed to position the dropdown content */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    height: 5px; /* Same height as the desired gap */
+    width: 100%;
+    background: transparent;
+  }
+  
+  /* Dropdown Content */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 100%; /* Set minimum width to match the button */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 0;
+    left: 0; /* Align with the left edge of the dropdown container */
+    top: calc(100% + 5px); /* Align with the bottom edge of the button */
+    border-top: 0 px; /* No border at the top edge of the dropdown content */
+}
+  
+  /* Links inside the dropdown */
+.dropdown-content a {
+    color: var(--tiger-blue); /* Make dropdown link color match the button text color */
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border-bottom: 1px solid #e7e7e7; /* Add light borders for separation */
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+  
+  /* Change color of dropdown links on hover */
+  .dropdown-content a:hover {
+    background-color: #ddd;
+  }
+  
+  /* Show the dropdown menu on hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  .dropdown:hover::after {
+    display: block;
+  }
+  
+.form-input {
+    width: 50%; 
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: block; 
+    margin-left: auto;
+    margin-right: auto;
+}
+  
+.form-field {
+    width: 50%; 
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.editable-div {
+    width: 50%; 
+    height: 150px; 
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+}
+  
+.form-button {
+    padding: 10px 20px;
+    margin: 10px auto; /* Auto margin for horizontal centering */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+}
+  
+.form-button:hover {
+    background-color: #ddd; /* A subtle hover effect */
 }
