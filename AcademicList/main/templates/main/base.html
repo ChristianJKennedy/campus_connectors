@@ -42,10 +42,11 @@
               My Account
             </button>
             <div class="dropdown-content">
-              <a href="/editprofile">Edit profile</a>
-              <a href="/accountsettings">Account settings</a>
-              <a href="/myreviews">My reviews</a>
-              <a href="/signout">Sign-out</a>
+              <a href="/userprofile">View Profile</a> 
+              <a href="{% url 'edit_profile' %}">Edit Profile</a>
+              <a href="{% url 'account_settings' %}">Account Settings</a>
+              <a href="/myreviews">My Reviews</a>
+              <a href="{% url 'logout' %}">Sign-out</a>
             </div>
           </div>
         </div>

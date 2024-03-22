@@ -10,6 +10,10 @@ def userprofile(request):
     user = request.user
     return render(request, 'userprofile.html', {'user': user})
 
+def my_reviews(request):
+    user = request.user
+    return render(request, 'myreviews.html', {'user': user})
+
 # Created the dashboard view to render the dashboard.html
 def dashboard(request):
     categories = Categories.objects.all().count()

@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     'authentication',
     'widget_tweaks',
     'ContactUs', #ContactUs page Vishal
+    'accountsettings', #settings page - Jimmy
 ]
 
 MIDDLEWARE = [

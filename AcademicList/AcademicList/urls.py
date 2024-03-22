@@ -27,6 +27,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('authentication.urls')),
     path('contact-us/', include('ContactUs.urls')), #Link to ContactUs
+    path('settings/', include('accountsettings.urls')), # New line
 ]
 
 # (Ali & Amer)
