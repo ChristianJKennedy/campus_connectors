@@ -31,7 +31,15 @@
         </div> 
     </div>
 
-    
+    <form action="" method="get">
+        <label for="sort">Sort reviews by:</label>
+        <select name="sort" id="sort">
+            <option value="upvotes">Most Upvotes</option>
+            <option value="downvotes">Most Downvotes</option>
+        </select>
+        <input type="submit" value="Sort">
+    </form>
+
     <h1 class="title-reviews">Reviews</h1>
     {% for review in business.reviews.all %}
     <div class="slice">
@@ -50,7 +58,6 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-                            <img src="{{ review.image.url }}" width = 500>
                         </div>
                     </div>
                     <div class="votes-businesspage">

@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
-from django.db.models import Count, Q
+from django.db.models import Count, Q, F, Case, When, IntegerField
 from main.models import ReviewVote
 
 # business page function includes the review form
@@ -13,7 +13,21 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
-    
+
+    sort = request.GET.get('sort', None)
+
+    # Dynamically adjust ordering based on sort parameter
+    if sort == 'upvotes':
+        reviews = business.reviews.annotate(
+            votes=Count(Case(When(review_votes__vote_type='upvote', then=1), output_field=IntegerField()))
+        ).order_by('-votes')
+    elif sort == 'downvotes':
+        reviews = business.reviews.annotate(
+            votes=Count(Case(When(review_votes__vote_type='downvote', then=1), output_field=IntegerField()))
+        ).order_by('-votes')
+    else:
+        reviews = business.reviews.all()
+
     #defining the users
     user = request.user
     owner = business.owner
@@ -32,7 +46,7 @@ def business_page(request, business_id):
         if user_profile.is_flagged:
             messages.error(request, 'You are flagged and cannot REVIEW a business')
             return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile, 'reply_forms': reply_forms})
-
+        
     #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST, request.FILES)
@@ -42,7 +56,7 @@ def business_page(request, business_id):
             review.business = business
             review.save()
             return redirect('business_page', business_id=business.id)          
-        
+
     if request.user.is_authenticated:
         userprofile = get_object_or_404(UserProfile, user=request.user)
         return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
