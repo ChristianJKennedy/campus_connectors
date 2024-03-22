@@ -105,7 +105,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'lists',
         'USER': 'AL',
-        'PASSWORD': config('DB_PASSWORD'),
+        'PASSWORD': 'password',
         'HOST':'localhost',
         'PORT':'3306',
     }
