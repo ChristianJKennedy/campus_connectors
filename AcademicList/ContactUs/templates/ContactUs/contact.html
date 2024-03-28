@@ -1,47 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <!-- Load the static files -->
-    {% load static %}
-    <!-- Linking external CSS stylesheets for styling the page -->
-    <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
-    <link rel="stylesheet" href="{% static 'CSS/normalize.css' %}">
-    <style>
-        :root {
-            --off-white: #d8d8d8;
-            --tiger-blue: #003087;
-        }
-        messages {
-        width: 100%; /* Ensure it spans the full width */
-        text-align: center; /* Center the text */
-        margin-top: 20px; /* Adjust as needed for spacing from the top */
-        padding: 10px 0; /* Padding for visual appeal */
-        background-color: var(--off-white); /* Optional: background color */
-        color: var(--tiger-blue); /* Text color */
-        font-size: 1.2rem; /* Adjust the font size as needed */
-    }
-        
-    </style>
-</head>
-<body class="page">
-    <!-- Navigation bar container -->
-    <div class="navbar">
-        <div class="navbar-elements">
-            <!-- Container for elements within the navbar -->
-            <!-- Logo -->
-            <a href="/" class="navlogo">
-                <div class="navlogo-bacdrop">
-                    <h1 class="logo">"Academics List"</h1>
-                </div>
-            </a>
-        </div>
-    </div>
+{% extends "main/base.html" %}  {# Assuming 'main/base.html' is the path to your base template #}
 
+{% block content %}
     <!-- Messages container for displaying success/error messages -->
-    
     <div class="messages">
         {% for message in messages %}
         <div class="{{ message.tags }}">
@@ -60,7 +20,8 @@
                 {% csrf_token %}
                 <!-- Input fields for the form -->
                 <input type="text" id="name" name="name" placeholder="Your Name" required class="form-input">
-                <input type="email" id="email" name="email" placeholder="Your Email" required class="form-input">
+                <input type="email" id="email" name="email" placeholder="Your Email" required class="form-input" value="{{ request.user.email|default_if_none:'' }}">
+
                 <!-- Dropdown menu for selecting the issue type -->
                 <select id="issue" name="issue" required class="form-field">
                     <option value="">--Please choose an issue--</option>
@@ -89,22 +50,4 @@
             </script>
         </div>
     </div>
-
-    <div class="footer">        
-        <!-- Links -->
-        <div class="links">
-            <ul role="list" class="list">
-                <li class="list-item">
-                    <a href="{% url 'contact' %}" class="link" style="color: #fff; text-decoration: none;">Contact us</a>
-                </li>
-                <li class="list-item" style="color: #fff;">
-                    <span>About Us</span>
-                </li>
-                <li class="list-item" style="color: #fff;">
-                    <span>Visit Site 3</span>
-                </li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+{% endblock %}
