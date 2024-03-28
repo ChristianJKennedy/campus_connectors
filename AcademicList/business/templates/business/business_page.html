@@ -30,11 +30,14 @@
             </div>
         </div> 
     </div>
+
     <form method="get" id="sort-reviews-form" class="review-sort-options">
         <label for="sort">Sort Reviews:</label>
         <select name="sort" id="sort">
             <option value="upvotes">Sort by Upvotes</option>
             <option value="downvotes">Sort by Downvotes</option>
+            <option value="latest">Sort by Latest Date</option>
+            <option value="earliest">Sort by Earliest Date</option>
         </select>
         <button type="submit">Sort</button>
     </form>
@@ -74,7 +77,7 @@
                                     {% csrf_token %}
                                     <button type="submit" class="downvote-icon"></button>
                                 </form>
-                            <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
+                                <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
                             <p>{{ review.comment }}</p>
                             </div>
                         </div>

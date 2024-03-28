@@ -24,11 +24,15 @@ def business_page(request, business_id):
 
     # Apply sorting based on the selection
     if sort == 'upvotes':
-        reviews = reviews_base_query.order_by('-upvote_count')
+        reviews = reviews_base_query.order_by('-upvote_count', '-date_created')
     elif sort == 'downvotes':
-        reviews = reviews_base_query.order_by('-downvote_count')
-    else:
-        reviews = reviews_base_query.order_by('-upvote_count')
+        reviews = reviews_base_query.order_by('-downvote_count', '-date_created')
+    elif sort == 'earliest':
+        reviews = reviews_base_query.order_by('date_created')  # Sort by earliest date
+    elif sort == 'latest':
+        reviews = reviews_base_query.order_by('-date_created')  # Sort by latest date
+    else:  # Default sort by date (latest)
+        reviews = reviews_base_query.order_by('-date_created')
 
     #defining the users
     user = request.user
