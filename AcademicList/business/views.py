@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review, UserProfile, Categories, BusinessVote
+from main.models import Business, Review, ReviewImage, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
 from django.db.models import Count, Q, F
@@ -62,6 +62,11 @@ def business_page(request, business_id):
             review.user = request.user
             review.business = business
             review.save()
+
+            #handling multiple images
+            images = request.FILES.getlist('images')
+            for image in images:
+                ReviewImage.objects.create(review=review, image=image)
             return redirect('business_page', business_id=business.id)          
 
     if request.user.is_authenticated:
