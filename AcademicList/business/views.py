@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from main.models import Business, Review, ReviewImage, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
-from django.db.models import Count, Q
+from django.db.models import Count, Q, F
 from main.models import ReviewVote
 
 # business page function includes the review form
@@ -13,11 +13,32 @@ def business_page(request, business_id):
     reviews = business.reviews.all()
     # calling form ReviewForm form form.py
     form = ReviewForm()
-    
+
+    sort = request.GET.get('sort', 'upvotes')  # Default sort by upvotes
+
+    # Prepare the base query with annotations for vote counts
+    reviews_base_query = business.reviews.annotate(
+        upvote_count=Count('review_votes', filter=Q(review_votes__vote_type='upvote')),
+        downvote_count=Count('review_votes', filter=Q(review_votes__vote_type='downvote'))
+    )
+
+    # Apply sorting based on the selection
+    if sort == 'upvotes':
+        reviews = reviews_base_query.order_by('-upvote_count', '-date_created')
+    elif sort == 'downvotes':
+        reviews = reviews_base_query.order_by('-downvote_count', '-date_created')
+    elif sort == 'earliest':
+        reviews = reviews_base_query.order_by('date_created')  # Sort by earliest date
+    elif sort == 'latest':
+        reviews = reviews_base_query.order_by('-date_created')  # Sort by latest date
+    else:  # Default sort by date (latest)
+        reviews = reviews_base_query.order_by('-date_created')
+
     #defining the users
     user = request.user
     owner = business.owner
     user_profile = None  # Initialize user_profile as None
+    
     
     reply_forms = {}
     for review in reviews:
@@ -32,7 +53,7 @@ def business_page(request, business_id):
         if user_profile.is_flagged:
             messages.error(request, 'You are flagged and cannot REVIEW a business')
             return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile, 'reply_forms': reply_forms})
-
+        
     #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST, request.FILES)
@@ -47,7 +68,7 @@ def business_page(request, business_id):
             for image in images:
                 ReviewImage.objects.create(review=review, image=image)
             return redirect('business_page', business_id=business.id)          
-        
+
     if request.user.is_authenticated:
         userprofile = get_object_or_404(UserProfile, user=request.user)
         return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
