@@ -1034,3 +1034,14 @@ input, form-check-input {
 .form-button:hover {
   background-color: #ddd; /* A subtle hover effect */
 }
+
+.link {
+  color: #fff; /* default color */
+  text-decoration: none; /* removes underline */
+  transition: color 0.3s; /* smooth color transition */
+}
+
+.link:hover {
+  color: #000; /* color when hovering */
+  background-color: transparent; /* ensure the background is transparent or any color you prefer */
+}
