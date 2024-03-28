@@ -50,7 +50,11 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-                            <img src="{{ review.image.url }}" width = 500>
+                            {% for image in review.images.all %}
+                                <img src="{{ image.image.url }}" width="500">
+                            {% empty %}
+                                <p>No images for this review.</p>
+                            {% endfor %}
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -139,7 +143,7 @@
                                     <p class="new-review-container title">{{ form.title }}</p>
                                     <p class="review">Review</p>
                                     <p class="new-review-container content">{{ form.content }}</p>
-                                    <input type="file" name="image" id="image" class="form-control" required>
+                                    <input type="file" name="images" id="images" class="form-control" multiple>
                                     <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
                                 </form>
                             </div>
