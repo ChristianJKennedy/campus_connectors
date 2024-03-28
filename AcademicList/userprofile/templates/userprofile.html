@@ -38,10 +38,10 @@
               <h1 class="btn-text-small">edit profile</h1>
             </div>
           </a>
-            <a href="{% url 'logout' %}">
-              <div class="btn-small">
-                  <h1 class="btn-text-small">Log-out</h1>
-              </div>
+          <form action="{% url 'logout' %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-small btn-text-small" style="font-weight: bold; text-decoration: underline;">Log out</button>
+        </form>
             </a>
           </div>
         </div>
