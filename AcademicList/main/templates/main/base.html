@@ -46,7 +46,10 @@
               <a href="{% url 'edit_profile' %}">Edit Profile</a>
               <a href="{% url 'account_settings' %}">Account Settings</a>
               <a href="/myreviews">My Reviews</a>
-              <a href="{% url 'logout' %}">Sign-out</a>
+              <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Sign Out</button>
+              </form>
             </div>
           </div>
         </div>
