@@ -3,8 +3,17 @@
 {% block content %}
 <div class="content-container" style="margin: 20px; padding: 20px;">
     <h1>Account Settings</h1>
-    <!-- Settings content will go here. For now, it's a placeholder content. -->
-    <p>This is the account settings page. Here you'll be able to customize your account preferences in the future.</p>
+    <p>This is the account settings page. Here you'll be able to customize your account preferences.</p>
+    
+    <!-- Link to change password page -->
+    <div style="margin-top: 20px;">
+        <a href="{% url 'change_password' %}" class="btn btn-primary">Change Password</a>
+    </div>
+    
+    <!-- Link to delete account page -->
+    <div style="margin-top: 20px;">
+        <a href="{% url 'delete_account' %}" class="btn btn-danger">Delete Account</a>
+    </div>
 </div>
 {% endblock %}
 
