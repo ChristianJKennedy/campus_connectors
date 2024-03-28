@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from main.models import Categories, Business, UserProfile, NonEduBusinessOwner
 from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, logout
 from django.contrib import messages
 
 # Created the userprofile view to render the userprofile.html
@@ -211,3 +211,7 @@ def delete_profile(request):
     user.delete()
     # Redirect to the home page
     return redirect('http://127.0.0.1:8000/')
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')

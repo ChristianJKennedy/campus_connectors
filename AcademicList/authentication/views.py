@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.shortcuts import get_object_or_404, render, redirect
 from main.models import UserProfile, NonEduBusinessOwner
 from .forms import UserRegisterForm, UserProfileForm, OTPForm
-from django.contrib.auth import login as auth_login
+from django.contrib.auth import login as auth_login, logout
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect
 from django.core.mail import send_mail
@@ -114,6 +114,10 @@ def agreement(request, user_id):
 
         return redirect('/')
     return render(request, 'authentication/registration/agreement.html', {'user_profile': user_profile})
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
 
 
 class CustomLoginView(LoginView):
