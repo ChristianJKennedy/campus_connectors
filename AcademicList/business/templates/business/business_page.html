@@ -60,14 +60,11 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-<<<<<<< HEAD
-=======
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
                                 <p>No images for this review.</p>
                             {% endfor %}
->>>>>>> dc4755a0469781baea299c4bfc157067c1a721fa
                         </div>
                     </div>
                     <div class="votes-businesspage">
