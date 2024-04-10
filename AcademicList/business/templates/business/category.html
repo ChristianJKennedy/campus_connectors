@@ -4,18 +4,19 @@
 {% block content %}
     {% if businesses %}
         <h1 class="title">Businesses in {{ category.name }}</h1>
+        <div class="sort-container">
+            <form action="" method="get">
+                <select name="sort" id="sort" class="sort-select">
+                    <option value="upvotes">Most Upvoted</option>
+                    <option value="downvotes">Most Downvoted</option>
+                </select>
+                <input type="submit" value="Sort" class="sort-button">
+            </form>
+        </div>
         <div class="slice">
             <div class="slice-container">
                 <div class="searchresult"> 
                     <div class="grid">
-                        <form action="" method="get">
-                            <label for="sort">Sort by:</label>
-                            <select name="sort" id="sort">
-                                <option value="upvotes">Most Upvoted</option>
-                                <option value="downvotes">Most Downvoted</option>
-                            </select>
-                            <input type="submit" value="Sort">
-                        </form>
                         {% for business in businesses %}
                             <a href="{% url 'business_page' business.id %}">
                                 <div id="search-results-grid" class="businesscard">
