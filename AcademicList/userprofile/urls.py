@@ -1,10 +1,11 @@
 from django.urls import path
 from . import views
-
+from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     path('dashboard', views.dashboard, name='dashboard'),
     path('userprofile', views.userprofile, name='userprofile'),
+    path('logout/', LogoutView.as_view(next_page='login'), name='logout'),
     path('add_category', views.add_category_page, name='add_category'),
     path('category_detail/<int:category_id>', views.category_detail, name='category_detail'),
     path('add_business', views.add_business_page, name='add_business'),
