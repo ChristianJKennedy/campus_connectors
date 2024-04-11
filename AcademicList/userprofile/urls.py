@@ -16,4 +16,8 @@ urlpatterns = [
     path('business_owner_list', views.business_owner_list, name='business_owner_list'),
     path('users/flag/<int:user_id>/', views.flag_user, name='flag_user'),
     path('myreviews/', views.my_reviews, name='my_reviews'),
+    path('delete_review/<int:review_id>/',views.delete_review, name='delete_review'),
+    path('confirm_delete_review/<int:review_id>/', views.confirm_delete_review, name='confirm_delete_review'),
+    path('edit_review/<int:review_id>/', views.edit_review, name='edit_review'),
+
 ]
