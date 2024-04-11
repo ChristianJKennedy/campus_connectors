@@ -62,18 +62,12 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-<<<<<<< HEAD
-=======
                         <div class="grid">
->>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
                             {% endfor %}
-<<<<<<< HEAD
-=======
                         </div>
->>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -163,14 +157,6 @@
                                     <p class="new-review-container title">{{ form.title }}</p>
                                     <h1 class="review-title">Review</h1>
                                     <p class="new-review-container content">{{ form.content }}</p>
-<<<<<<< HEAD
-                                    {% for image in review.images.all %}
-                                    <img src="{{ image.image.url }}" width="500">
-                                    {% empty %}
-                                    {% endfor %}
-                                    <input type="file" name="images" id="images" class="form-control" multiple>
-                                    <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
-=======
                                     <!-- Hidden file input -->
                                     <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple>
 
@@ -183,7 +169,6 @@
                                     <button type="submit" class="btn btn-small">
                                         <h1 class="btn-text-small">Submit</h1>
                                     </button>
->>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                                 </form>
                             </div>
                         </div>
