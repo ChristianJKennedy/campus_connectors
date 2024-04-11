@@ -62,11 +62,13 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
+                        <div class="grid">
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
                                 <p>No images for this review.</p>
                             {% endfor %}
+                        </div>
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -101,7 +103,9 @@
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
+                                <div class="grid">
                                 <img src="{{ review.image.url }}" width = 500>
+                            </div>
                             </div>
                         </div>                        
                     {% endfor %}
@@ -152,10 +156,20 @@
                                     {% csrf_token %}
                                     <h1 class="review-title">Title</h1>
                                     <p class="new-review-container title">{{ form.title }}</p>
-                                    <p class="review">Review</p>
+                                    <h1 class="review-title">Review</h1>
                                     <p class="new-review-container content">{{ form.content }}</p>
-                                    <input type="file" name="images" id="images" class="form-control" multiple>
-                                    <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
+                                    <!-- Hidden file input -->
+                                    <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple>
+
+                                    <!-- Custom label styled as a button -->
+                                    <label for="file-upload" class="btn btn-small">
+                                        <h1 class="btn-text-small">Choose Files</h1>
+                                    </label>
+
+                                    <!-- Existing submit button -->
+                                    <button type="submit" class="btn btn-small">
+                                        <h1 class="btn-text-small">Submit</h1>
+                                    </button>
                                 </form>
                             </div>
                         </div>

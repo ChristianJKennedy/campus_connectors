@@ -79,12 +79,12 @@ button.navsearchicon {
   background-image: url('../icons/searchIcon.svg');
   background-position: center;  
   position: absolute;           
-  right: 10px;                  
+  right: 10px;
   top: 50%;                     
   transform: translateY(-50%);           
   border: none;                 
   background-color: transparent;
-  box-shadow: none;    
+  box-shadow: none;      
 }
 
 input.navtextfield {
@@ -255,8 +255,28 @@ input.navtextfield {
 
 .grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 5px; /* Space between items */
+  margin-bottom: 20px; 
+  grid-template-columns: repeat(4, minmax(200px, 1fr)); /* Adjust the 'min' value to make images smaller */
+  grid-auto-rows: min-content; /* Row height based on content */
+}
+
+.grid img {
+  width: 100%; /* Makes the image responsive to the size of the column */
+  height: 100%; /* Maintain the aspect ratio */
+  object-fit: cover; /* Adjusts the image's size to cover the grid area */
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* Smaller images for medium-sized screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr; /* One column for very small screens */
+  }
 }
 
 .businesscard {
@@ -852,7 +872,7 @@ button.registration-btn:hover {
 }
 
 input, form-check-input {
-    min-width: 0%;
+    min-width: 100%;
 }
 
 .agreement-container:hover {
@@ -1078,6 +1098,22 @@ input, form-check-input {
 .link:hover {
   color: #000; /* color when hovering */
   background-color: transparent; /* ensure the background is transparent or any color you prefer */
+}
+
+.custom-file-upload {
+  display: inline-block;
+  cursor: pointer;
+  padding: 8px 20px; /* Adjust to match the Submit button */
+  margin-right: 5px; /* Spacing between the Choose Files and Submit buttons */
+  background-color: #007bff; /* Match the Submit button's background color */
+  color: white; /* Match the Submit button's text color */
+  border-radius: 4px; /* Match the Submit button's border radius */
+  /* Add other styling here to match the Submit button */
+}
+
+/* Hides the text of the default file input */
+.file-upload-input {
+  display: none;
 }
 
 .review-date {
