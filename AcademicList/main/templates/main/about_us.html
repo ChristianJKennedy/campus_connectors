@@ -1,9 +1,58 @@
-{% extends "main/base.html" %}  {# Assuming you're extending a base template #}
+{% extends "main/base.html" %}
 
 {% load static %}
 
 {% block content %}
- <!-- Main heading for the AboutUs page, centered -->
-<h1 style="text-align: center;">About Us</h1>
+<header>
+    <h1>About Academic's List</h1>
+</header>
 
+<div class="content">
+    <p><b>Hi! I'm Leah Windsor.</b> I'm an Associate Professor of Applied Linguistics at The University of Memphis. I love connecting people with each other and with recommendations for people, providers, places, and services that I love. In Fall 2023, I worked with undergraduate students in a Computer Science Capstone class at The University of Memphis to build Academic's List so that more people could help each other get situated and acclimated to their new community. </p>
+    <p>One of the hardest things about academia is relocating to a new area and having to start over with finding a new mechanic, pediatrician, favorite park, or laundromat. Academic's List is a one-stop shop for trusted reviews and recommendations from real people in your community. </p>
+    <p>The purpose of Academic's List is to welcome new colleagues to the community with positive, helpful reviews of people, providers, places, and services that will make their arrival in their new community go more smoothly. Newcomers may need suggestions for primary care physicians or medical specialists, or they may want to hire a plumber or electrician. There are other places online to get this information, but crowdsourcing from public websites can be overwhelming. Bots impersonate people, and people tend to leave more reviews when they are dissatisfied. You want recommendations from people you can trust when you're new in town.  </p>
+    <p>This is why no one can post anonymously on “Academic's List.” You need a .edu email address to contribute, and on your profile you can link to your University's webpage, your LinkedIn account, your Google Scholar page, and also provide a short bio about yourself. The idea is to build social capital and provide reliable information that people can trust. </p>
+    <p>People may have differing experiences with the same people, providers, places, and services. Human brains are hardwired for negativity<sup><a href="https://psycnet.apa.org/record/1998-12834-004" target="_blank">1</a></sup>. The goal is to mindfully and thoughtfully<sup><a href="https://journals.sagepub.com/doi/abs/10.1177/1948550610396585?casa_token=iPDkvBnxvwIAAAAA:TBAcQdg5jG_I4YJTG1npeTlDHgLJo-0THouwo70wrDoQQmNOGjmCBF-f8W4obKAH_nu1SC5Rrf4Bhg" target="_blank">2</a></sup> curate a place where people new to an area can get helpful information about people, providers, places, and services in their new community. Please leave reviews for the people, providers, places, and services you <b>love</b>.</p>
+    <p>If you are a business or service provider, you can create an account to manage the reviews of your business or service.</p>
+
+    <h3>Anyone can read the reviews. To post reviews, you have to abide by the following agreements: </h3>
+    <h2>User Agreements</h2>
+    <ul>
+        <li>1. Users must be affiliated with universities and register with a .edu email address</li>
+        <li>2. No anonymous<sup><a href="https://www.sciencedirect.com/science/article/abs/pii/S0747563211002731?casa_token=NHuo5APQJRgAAAAA:8yuzyu_v06ANBEPyHrjIVKSRQhQzYPp76-XDy1sVY5SBhPjZ2Xj4IJamJRgy_L4aN1jnomtmHJQ" target="_blank">3</a></sup> posting. This forum is dedicated to building trust<sup><a href="http://bowlingalone.com/" target="_blank">4</a></sup> and sharing helpful information.</li>
+        <li>3. Users must provide their own information and post on their own behalf. Share your own experiences, not what you've heard secondhand or via rumors. You may not post for someone else without a .edu email account. </li>
+        <li>4. These reviews are meant to be POSITIVE and HELPFUL. This is not a forum for airing grievances.</li>
+        <li>5. No hate speech. NO. HATE. SPEECH. Hate speech is grounds for permanent automatic removal from the forum.</li>
+        <li>6. Stay on topic. This forum is for sharing resources for newcomers, not for sharing general thoughts on society. Admins can remove posts and users from the forum at any time.</li>
+    </ul>
+    
+    <h2>Citations</h2>
+    <ul>
+        <li>1. Ito, T. A., Larsen, J. T., Smith, N. K. & Cacioppo, J. T. Negative information weighs more heavily on the brain: The negativity bias in evaluative categorizations. Journal of Personality and Social Psychology <b>75</b>, 887-900 (1998).</li>
+        <li>2. Kiken, L. G. & Shook, N. J. Looking Up: Mindfulness Increases Positive Judgments and Reduces Negativity Bias. Social Psychological and Personality Science <b>2</b>, 425-431 (2011).  </li>
+        <li>3. Moore, M. J., Nakano, T., Enomoto, A. & Suda, T. Anonymity and roles associated with aggressive posts in an online forum. Computers in Human Behavior <b>28</b>, 861-867 (2012).</li>
+        <li>4. Putnam, R. D. Bowling Alone: The Collapse and Revival of American Community. (Simon and schuster, 2000).</li>
+        
+    </ul>
+    
+    <h2>Frequently Asked Questions</h2>
+    <p class="bold">Question: I had a bad experience with a person, provider, place, or service. Can I share that?</p>
+    <p>Answer: Not here you can't! Feel free to head over to Yelp or Google Reviews or NextDoor for that. Here at Academic's List, we just tell people where <b>TO</b> go. Not where <b>NOT</b> to go.</p>
+    <p class="bold">Question: What do I do if I disagree with a review someone else has left?</p>
+    <p>Answer: If someone posts a review of a person, provider, place, or service that you disagree with, you can use the “downvote” option. Or you can just disagree in your head and move on. </p>
+    <p class="bold">Question: What do I do if I want to “second” a review that someone has left? </p>
+    <p>Answer: If you agree with a review, you can “upvote” the review.</p>
+    <p class="bold">Question: What if I see a really problematic review or post, like with hate speech? </p>
+    <p>Answer: There's an option to “flag” a post that will notify me to check it out. People who use hate speech or violate other parts of the User Agreements will be permanently banned from Academic's List. </p>
+    <p class="bold">Question: Do you accept feedback or ideas about the functionality of this website?</p>
+    <p>Answer: Sure! Also, this is a free service. WYSIWYG. If you have suggestions for improvement, questions, or problems, please send those to admin [@] academicslist [dot] com and I'll get to it once grades are submitted. </p>
+
+    <h2>About me</h2>
+    <p>Dr. Leah Windsor is an Associate Professor of Applied Linguistics in the Institute for Intelligent Systems and Department of English at The University of Memphis. She also has Faculty Affiliate status with CAESER (Center for Applied Earth Science and Engineering Research) and in the Department of Political Science. She directs the Languages Across Cultures Lab and is PI on an NSF grant studying multimodal signals in world leaders’ speeches. Her research broadly examines how what we say reveals who we are. Dr. Windsor received her Bachelor of Science in Linguistics degree from Georgetown University in 1998, her Master’s degree in Political Science at The University of Memphis in 2005, and her Ph.D. in Political Science from The University of Mississippi in 2012. From 2014-2019, Dr. Windsor served as PI for a DoD Minerva Initiative grant that examined political communication in authoritarian regimes and opaque political groups. She is currently PI on a National Science Foundation grant examining embodied cognition and multimodal communication for international relations research (#2117009). Her book on bias in family formation in academia, The PhD Parenthood Trap: Gender, Bias, and the Elusive Work-Family Balance in Academia (with Dr. Kerry Crawford) is available from Georgetown University Press, and the follow-up book on the hidden curriculum in higher education is under review. She was a 2020-2023 Non-Resident Fellow for the Krulak Center in the Marine Corps University, and currently serves on the boards of the Text-as-Data and Tennessee Higher Education in Prison Initiative. She is a fourth generation farmer. </p>
+    
+</div>
+
+<footer>
+    <p>&copy; 2024 Academic's List. All rights reserved.</p>
+</footer>
 {% endblock %}

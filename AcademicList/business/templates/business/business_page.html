@@ -30,18 +30,17 @@
             </div>
         </div> 
     </div>
-
-    <form method="get" id="sort-reviews-form" class="review-sort-options">
-        <label for="sort">Sort Reviews:</label>
-        <select name="sort" id="sort">
-            <option value="upvotes">Sort by Upvotes</option>
-            <option value="downvotes">Sort by Downvotes</option>
-            <option value="latest">Sort by Latest Date</option>
-            <option value="earliest">Sort by Earliest Date</option>
-        </select>
-        <button type="submit">Sort</button>
-    </form>
-
+    <div class="sort-container">
+        <form method="get" id="sort-reviews-form" class="review-sort-options">
+            <select name="sort" id="sort" class="sort-select">
+                <option value="upvotes">Sort by Upvotes</option>
+                <option value="downvotes">Sort by Downvotes</option>
+                <option value="latest">Sort by Latest Date</option>
+                <option value="earliest">Sort by Earliest Date</option>
+            </select>
+            <input type="submit" value="Sort" class="sort-button">
+        </form>
+    </div>
     <h1 class="title-reviews">Reviews</h1>
     {% for review in reviews %}
     <div class="slice">
@@ -57,13 +56,24 @@
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
+                        <div class="info-review-card-container">
+                            <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                        </div>
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
+<<<<<<< HEAD
+=======
+                        <div class="grid">
+>>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
                             {% endfor %}
+<<<<<<< HEAD
+=======
+                        </div>
+>>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -81,7 +91,6 @@
                                     {% csrf_token %}
                                     <button type="submit" class="downvote-icon"></button>
                                 </form>
-                                <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
                             <p>{{ review.comment }}</p>
                             </div>
                         </div>
@@ -99,7 +108,9 @@
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
+                                <div class="grid">
                                 <img src="{{ review.image.url }}" width = 500>
+                            </div>
                             </div>
                         </div>                        
                     {% endfor %}
@@ -150,14 +161,29 @@
                                     {% csrf_token %}
                                     <h1 class="review-title">Title</h1>
                                     <p class="new-review-container title">{{ form.title }}</p>
-                                    <p class="review">Review</p>
+                                    <h1 class="review-title">Review</h1>
                                     <p class="new-review-container content">{{ form.content }}</p>
+<<<<<<< HEAD
                                     {% for image in review.images.all %}
                                     <img src="{{ image.image.url }}" width="500">
                                     {% empty %}
                                     {% endfor %}
                                     <input type="file" name="images" id="images" class="form-control" multiple>
                                     <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
+=======
+                                    <!-- Hidden file input -->
+                                    <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple>
+
+                                    <!-- Custom label styled as a button -->
+                                    <label for="file-upload" class="btn btn-small">
+                                        <h1 class="btn-text-small">Choose Files</h1>
+                                    </label>
+
+                                    <!-- Existing submit button -->
+                                    <button type="submit" class="btn btn-small">
+                                        <h1 class="btn-text-small">Submit</h1>
+                                    </button>
+>>>>>>> 0d780256bf8e629d10797eccb62daf84efc9da69
                                 </form>
                             </div>
                         </div>

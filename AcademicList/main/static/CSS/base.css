@@ -79,12 +79,12 @@ button.navsearchicon {
   background-image: url('../icons/searchIcon.svg');
   background-position: center;  
   position: absolute;           
-  right: 10px;                  
+  right: 10px;
   top: 50%;                     
   transform: translateY(-50%);           
   border: none;                 
   background-color: transparent;
-  box-shadow: none;    
+  box-shadow: none;      
 }
 
 input.navtextfield {
@@ -255,8 +255,28 @@ input.navtextfield {
 
 .grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 5px; /* Space between items */
+  margin-bottom: 20px; 
+  grid-template-columns: repeat(4, minmax(200px, 1fr)); /* Adjust the 'min' value to make images smaller */
+  grid-auto-rows: min-content; /* Row height based on content */
+}
+
+.grid img {
+  width: 100%; /* Makes the image responsive to the size of the column */
+  height: 100%; /* Maintain the aspect ratio */
+  object-fit: cover; /* Adjusts the image's size to cover the grid area */
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* Smaller images for medium-sized screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr; /* One column for very small screens */
+  }
 }
 
 .businesscard {
@@ -441,6 +461,7 @@ button.downvote-icon:hover {
 }
 
 .info-review-card-container{
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -1123,4 +1144,181 @@ input, form-check-input {
 .link:hover {
   color: #000; /* color when hovering */
   background-color: transparent; /* ensure the background is transparent or any color you prefer */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+header {
+  background: #003087;
+  color: #fff;
+  padding-top: 30px;
+  min-height: 70px;
+  border-bottom: #0779e4 3px solid;
+}
+
+header h1 {
+  text-align: center;
+  margin: 0;
+}
+
+.content {
+  padding: 20px;
+  background: #fff;
+}
+
+.content h2, .content h3 {
+  color: #0779e4;
+}
+
+.content p, .content ul li {
+  margin: 10px 0;
+}
+
+.content ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.content ul li {
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.content a {
+  color: #0779e4;
+  text-decoration: none;
+}
+
+footer {
+  background:  #003087;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.location-input-container {
+  position: relative;
+  margin: 20px;
+}
+
+.location-input {
+  width: 100%;
+  padding: 10px 20px 10px 40px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+.location-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+}
+
+.location-input-container:hover .location-input,
+.location-input-container .location-input:focus {
+  border-color: #333;
+  outline: none;
+}
+
+.list-item {
+  margin-right: 20px; /* Adjust as needed */
+}
+
+.navbar-elements {
+  display: flex;
+  justify-content: space-between;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 25px;
+  padding: 5px 10px;
+}
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  border-radius: 25px;
+  margin-right: 5px;
+}
+.search-box button {
+  border: none;
+  background: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+  color: #0099ff; /* Example color */
+}
+.custom-file-upload {
+  display: inline-block;
+  cursor: pointer;
+  padding: 8px 20px; /* Adjust to match the Submit button */
+  margin-right: 5px; /* Spacing between the Choose Files and Submit buttons */
+  background-color: #007bff; /* Match the Submit button's background color */
+  color: white; /* Match the Submit button's text color */
+  border-radius: 4px; /* Match the Submit button's border radius */
+  /* Add other styling here to match the Submit button */
+}
+
+/* Hides the text of the default file input */
+.file-upload-input {
+  display: none;
+}
+
+.review-date {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: white;
+  margin-right: 0px;
+  margin-top: -100px;
+  font-size: larger;
+ }
+
+.sort-select {
+  font-size: 1em;
+  color: var(--tiger-blue);
+  background-color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.sort-button {
+  font-size: 1em;
+  color: var(--tiger-blue);
+  background-color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 100px;
 }
