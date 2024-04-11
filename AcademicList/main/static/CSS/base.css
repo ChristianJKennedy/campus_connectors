@@ -444,6 +444,14 @@ button.downvote-icon:hover {
   width: 100%;
   display: flex;
   justify-content: center;
+  position: relative;
+}
+
+.review-card-footer {
+  position: absolute;
+  right: 55px;
+  bottom: -5px;
+  text-align: right;
 }
 
 .info-review-card {
@@ -576,6 +584,8 @@ textarea {
   font-size: 35px;
 }
 
+
+
 .btn-small {
   width: 200px;
   height: 50px;
@@ -587,6 +597,22 @@ textarea {
   margin: 10px;
   display: flex;
 }
+
+.btn-small-red {
+  width: 200px;
+  height: 50px;
+  background-color: rgb(255, 20, 20); /* Changed to red */
+  color: #fff; /* Set text color to white */
+  border-radius: 15px;
+  justify-content: center;
+  align-items: center;
+  transition: all .3s;
+  margin: 10px;
+  display: flex;
+  border: none; /* Optional: removes the border */
+  cursor: pointer; /* Changes the cursor to a pointer to indicate it's clickable */
+}
+
 
 
 button.btn-small {
@@ -650,11 +676,31 @@ button.btn-small-deleteprofile:hover {
   font-size: 30px;
 }
 
+
 .btn-text-small-delete {
   color: #fff;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 30px;
+}
+
+.btn-edit, .btn-delete {
+  background-color: #fff; /* Match the 'Submit' button background */
+  border-radius: 15px; /* Match the 'Submit' button border radius */
+  border: none; /* No border for the buttons */
+  box-shadow: none; /* No shadow for consistency */
+  transition: all .3s; /* Smooth transition for hover effects */
+  padding: 10px 20px; /* Padding to match the 'Submit' button */
+  margin-left: 10px; /* Space between buttons */
+  cursor: pointer; /* Pointer cursor on hover */
+  text-transform: none; /* Remove uppercase transformation */
+  font-weight: normal; /* Normal font weight */
+  font-size: 18px; /* Adjusted font size */
+}
+
+.btn-edit:hover, .btn-delete:hover {
+  background-color: #f8f8f8; /* Light grey background on hover */
+  /* Scale effect can be added if needed */
 }
 
 .review-container {

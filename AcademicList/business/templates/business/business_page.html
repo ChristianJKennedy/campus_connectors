@@ -63,7 +63,6 @@
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
-                                <p>No images for this review.</p>
                             {% endfor %}
                         </div>
                     </div>
@@ -153,6 +152,10 @@
                                     <p class="new-review-container title">{{ form.title }}</p>
                                     <p class="review">Review</p>
                                     <p class="new-review-container content">{{ form.content }}</p>
+                                    {% for image in review.images.all %}
+                                    <img src="{{ image.image.url }}" width="500">
+                                    {% empty %}
+                                    {% endfor %}
                                     <input type="file" name="images" id="images" class="form-control" multiple>
                                     <button type="submit" class="btn-small"> <h1 class="btn-text-small"> Submit </h1> </button>
                                 </form>
