@@ -30,18 +30,17 @@
             </div>
         </div> 
     </div>
-
-    <form method="get" id="sort-reviews-form" class="review-sort-options">
-        <label for="sort">Sort Reviews:</label>
-        <select name="sort" id="sort">
-            <option value="upvotes">Sort by Upvotes</option>
-            <option value="downvotes">Sort by Downvotes</option>
-            <option value="latest">Sort by Latest Date</option>
-            <option value="earliest">Sort by Earliest Date</option>
-        </select>
-        <button type="submit">Sort</button>
-    </form>
-
+    <div class="sort-container">
+        <form method="get" id="sort-reviews-form" class="review-sort-options">
+            <select name="sort" id="sort" class="sort-select">
+                <option value="upvotes">Sort by Upvotes</option>
+                <option value="downvotes">Sort by Downvotes</option>
+                <option value="latest">Sort by Latest Date</option>
+                <option value="earliest">Sort by Earliest Date</option>
+            </select>
+            <input type="submit" value="Sort" class="sort-button">
+        </form>
+    </div>
     <h1 class="title-reviews">Reviews</h1>
     {% for review in reviews %}
     <div class="slice">
