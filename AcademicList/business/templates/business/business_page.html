@@ -30,18 +30,17 @@
             </div>
         </div> 
     </div>
-
-    <form method="get" id="sort-reviews-form" class="review-sort-options">
-        <label for="sort">Sort Reviews:</label>
-        <select name="sort" id="sort">
-            <option value="upvotes">Sort by Upvotes</option>
-            <option value="downvotes">Sort by Downvotes</option>
-            <option value="latest">Sort by Latest Date</option>
-            <option value="earliest">Sort by Earliest Date</option>
-        </select>
-        <button type="submit">Sort</button>
-    </form>
-
+    <div class="sort-container">
+        <form method="get" id="sort-reviews-form" class="review-sort-options">
+            <select name="sort" id="sort" class="sort-select">
+                <option value="upvotes">Sort by Upvotes</option>
+                <option value="downvotes">Sort by Downvotes</option>
+                <option value="latest">Sort by Latest Date</option>
+                <option value="earliest">Sort by Earliest Date</option>
+            </select>
+            <input type="submit" value="Sort" class="sort-button">
+        </form>
+    </div>
     <h1 class="title-reviews">Reviews</h1>
     {% for review in reviews %}
     <div class="slice">
@@ -57,17 +56,17 @@
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
+                        <div class="info-review-card-container">
+                            <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                        </div>
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-<<<<<<< HEAD
-=======
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
                                 <p>No images for this review.</p>
                             {% endfor %}
->>>>>>> dc4755a0469781baea299c4bfc157067c1a721fa
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -85,7 +84,6 @@
                                     {% csrf_token %}
                                     <button type="submit" class="downvote-icon"></button>
                                 </form>
-                                <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
                             <p>{{ review.comment }}</p>
                             </div>
                         </div>
