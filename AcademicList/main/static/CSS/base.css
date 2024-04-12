@@ -246,6 +246,8 @@ input.navtextfield {
   width: 1279px;
   max-width: 1279px;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .searchresult {
@@ -368,6 +370,8 @@ input.navtextfield {
   display: flex;
 }
 
+
+
 .upvote-icon {
   width: 40px;
   height: 40px;
@@ -403,6 +407,13 @@ button.upvote-icon:hover {
   font-size: 30px;
 }
 
+.reviewupvotes {
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: -10px;
+  font-size: 30px;
+}
+
 .downvote-icon {
   width: 40px;
   height: 40px;
@@ -412,6 +423,18 @@ button.upvote-icon:hover {
   background-size: cover;
   margin-left: 10px;
 }
+
+.review-downvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsdown.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-left: 10px;
+  margin-bottom: -20px;
+}
+
 
 button.downvote-icon {
   width: 40px;
@@ -438,6 +461,14 @@ button.downvote-icon:hover {
   margin-bottom: 15px;
   font-size: 30px;
 }
+
+.reviewdownvotes {
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: -10px;
+  font-size: 30px;
+}
+
 
 .heading-2 {
   color: #fff;
@@ -469,11 +500,25 @@ button.downvote-icon:hover {
 }
 
 .review-card-footer {
+  display: flex;
+  justify-content: flex-end; /* Adjust this as needed */
+  align-items: center;
   position: absolute;
   right: 55px;
   bottom: -5px;
   text-align: right;
 }
+
+.review-business-card-footer {
+  display: flex;
+  justify-content: flex-end; /* Adjust this as needed */
+  align-items: center;
+  position: absolute;
+  right: 55px;
+  bottom: 25px;
+  text-align: right;
+}
+
 
 .info-review-card {
   width: 90%;
@@ -573,6 +618,11 @@ textarea {
 
 .info.bio {
   font-size: 20px;
+}
+
+.btn-form-delete {
+  margin-top : 15px;
+  margin-left: -7px; /* Creates space between 'Edit' and 'Delete' buttons */
 }
 
 .btn-container {
@@ -1316,9 +1366,17 @@ footer {
   cursor: pointer;
 }
 
-.sort-container {
+.review-sort-container {
+  align-self: flex-end; 
+  padding-right: 20px; 
+  margin-top: 20px; 
+}
+
+.business-sort-container {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding-right: 100px;
+  justify-content: center; 
+  padding-right: 0; 
+  margin-top: 20px; 
+  margin-bottom: 20px; 
 }

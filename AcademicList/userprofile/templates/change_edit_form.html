@@ -23,11 +23,13 @@
                                     <p class="review">Review</p>
                                     <p class="new-review-container content">{{ form.content }}</p>
                                     <div class="review-images">
+                                    <div class="grid">
                                         {% for image in review.images.all %}
                                             <div class="review-image">
                                                 <img src="{{ image.image.url }}" width="500">
                                             </div>
                                         {% endfor %}
+                                    </div>
                                     </div>
                                 <!-- Temporarily ignoring image uploads for simplicity -->
                                 <button type="submit" class="btn-small"> <h1 class="btn-text-small">Save</h1> </button>

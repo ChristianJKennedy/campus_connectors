@@ -63,26 +63,30 @@
                                 {% endif %}
                                 <h1 class="reviewaccname">{{ review.user }}</h1>
                             </div>
+                            <div class="info-review-card-container">
+                              <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                            </div>
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
+                                <div class = "grid">
                                 {% for image in review.images.all %}
                                   <img src="{{ image.image.url }}" width="500">
                                 {% empty %}
                                 {% endfor %}
+                                </div>
                             </div>
                         </div>
                         <div class="votes-businesspage">
                           <div class="review" id="review-{{ review.id }}">
                               <div class="up-votes">
                                   <span class="upvote-icon"></span>
-                                  <h1 class="upvotes">{{ review.upvote }}</h1>
+                                  <h1 class="reviewupvotes">{{ review.upvote }}</h1>
                               </div>
                               <div class="down-votes">
-                                  <h1 class="downvotes">{{ review.downvote }}</h1>
-                                  <span class="downvote-icon"></span>
+                                  <h1 class="reviewdownvotes">{{ review.downvote }}</h1>
+                                  <span class="review-downvote-icon"></span>
                               </div>
-                              <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
                           </div>
                       </div>
                         {% for review in review.review_replies.all %}
