@@ -510,17 +510,8 @@ button.downvote-icon:hover {
   position: relative;
 }
 
-.review-card-footer {
-  display: flex;
-  justify-content: flex-end; /* Adjust this as needed */
-  align-items: center;
-  position: absolute;
-  right: 55px;
-  bottom: -5px;
-  text-align: right;
-}
 
-.test-review-card-footer {
+.review-card-footer {
   display: flex;
   justify-content: flex-end; 
   align-items: center; 
@@ -528,17 +519,9 @@ button.downvote-icon:hover {
   margin-top: -10px;
 }
 
-.review-business-card-footer {
-  display: flex;
-  justify-content: flex-end; /* Adjust this as needed */
-  align-items: center;
-  position: absolute;
-  right: 55px;
-  bottom: 20px;
-  text-align: right;
-}
 
-.test-review-business-card-footer {
+
+.review-business-card-footer {
   display: flex;
   justify-content: flex-end; 
   align-items: center; 
