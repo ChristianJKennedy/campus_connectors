@@ -382,6 +382,17 @@ input.navtextfield {
   margin-right: 10px;
 }
 
+.review-upvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsup.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-right: 10px;
+  margin-bottom: 30px;
+}
+
 button.upvote-icon {
   width: 40px;
   height: 40px;
@@ -410,7 +421,7 @@ button.upvote-icon:hover {
 .reviewupvotes {
   color: #fff;
   margin-top: 0;
-  margin-bottom: -10px;
+  margin-bottom: 20px;
   font-size: 30px;
 }
 
@@ -432,7 +443,7 @@ button.upvote-icon:hover {
   background-repeat: no-repeat;
   background-size: cover;
   margin-left: 10px;
-  margin-bottom: -20px;
+  margin-bottom: 10px;
 }
 
 
@@ -465,7 +476,7 @@ button.downvote-icon:hover {
 .reviewdownvotes {
   color: #fff;
   margin-top: 0;
-  margin-bottom: -10px;
+  margin-bottom: 20px;
   font-size: 30px;
 }
 
@@ -509,16 +520,31 @@ button.downvote-icon:hover {
   text-align: right;
 }
 
+.test-review-card-footer {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center; 
+  margin-left: auto; 
+  margin-top: -10px;
+}
+
 .review-business-card-footer {
   display: flex;
   justify-content: flex-end; /* Adjust this as needed */
   align-items: center;
   position: absolute;
   right: 55px;
-  bottom: 25px;
+  bottom: 20px;
   text-align: right;
 }
 
+.test-review-business-card-footer {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center; 
+  margin-left: auto; 
+  margin-top: -10px;
+}
 
 .info-review-card {
   width: 90%;
