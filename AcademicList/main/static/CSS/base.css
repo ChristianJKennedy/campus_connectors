@@ -872,7 +872,7 @@ button.registration-btn:hover {
 }
 
 input, form-check-input {
-    min-width: 100%;
+    min-width: 0%;
 }
 
 .agreement-container:hover {
