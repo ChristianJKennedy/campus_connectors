@@ -246,6 +246,8 @@ input.navtextfield {
   width: 1279px;
   max-width: 1279px;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .searchresult {
@@ -368,6 +370,8 @@ input.navtextfield {
   display: flex;
 }
 
+
+
 .upvote-icon {
   width: 40px;
   height: 40px;
@@ -376,6 +380,17 @@ input.navtextfield {
   background-repeat: no-repeat;
   background-size: cover;
   margin-right: 10px;
+}
+
+.review-upvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsup.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-right: 10px;
+  margin-bottom: 30px;
 }
 
 button.upvote-icon {
@@ -403,6 +418,13 @@ button.upvote-icon:hover {
   font-size: 30px;
 }
 
+.reviewupvotes {
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
 .downvote-icon {
   width: 40px;
   height: 40px;
@@ -412,6 +434,18 @@ button.upvote-icon:hover {
   background-size: cover;
   margin-left: 10px;
 }
+
+.review-downvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsdown.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
 
 button.downvote-icon {
   width: 40px;
@@ -439,6 +473,14 @@ button.downvote-icon:hover {
   font-size: 30px;
 }
 
+.reviewdownvotes {
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
+
 .heading-2 {
   color: #fff;
   margin-top: 0;
@@ -465,6 +507,26 @@ button.downvote-icon:hover {
   width: 100%;
   display: flex;
   justify-content: center;
+  position: relative;
+}
+
+
+.review-card-footer {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center; 
+  margin-left: auto; 
+  margin-top: -10px;
+}
+
+
+
+.review-business-card-footer {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center; 
+  margin-left: auto; 
+  margin-top: -10px;
 }
 
 .info-review-card {
@@ -567,6 +629,11 @@ textarea {
   font-size: 20px;
 }
 
+.btn-form-delete {
+  margin-top : 15px;
+  margin-left: -7px; /* Creates space between 'Edit' and 'Delete' buttons */
+}
+
 .btn-container {
   width: 800px;
   flex-direction: row;
@@ -597,6 +664,8 @@ textarea {
   font-size: 35px;
 }
 
+
+
 .btn-small {
   width: 200px;
   height: 50px;
@@ -608,6 +677,22 @@ textarea {
   margin: 10px;
   display: flex;
 }
+
+.btn-small-red {
+  width: 200px;
+  height: 50px;
+  background-color: rgb(255, 20, 20); /* Changed to red */
+  color: #fff; /* Set text color to white */
+  border-radius: 15px;
+  justify-content: center;
+  align-items: center;
+  transition: all .3s;
+  margin: 10px;
+  display: flex;
+  border: none; /* Optional: removes the border */
+  cursor: pointer; /* Changes the cursor to a pointer to indicate it's clickable */
+}
+
 
 
 button.btn-small {
@@ -671,11 +756,31 @@ button.btn-small-deleteprofile:hover {
   font-size: 30px;
 }
 
+
 .btn-text-small-delete {
   color: #fff;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 30px;
+}
+
+.btn-edit, .btn-delete {
+  background-color: #fff; /* Match the 'Submit' button background */
+  border-radius: 15px; /* Match the 'Submit' button border radius */
+  border: none; /* No border for the buttons */
+  box-shadow: none; /* No shadow for consistency */
+  transition: all .3s; /* Smooth transition for hover effects */
+  padding: 10px 20px; /* Padding to match the 'Submit' button */
+  margin-left: 10px; /* Space between buttons */
+  cursor: pointer; /* Pointer cursor on hover */
+  text-transform: none; /* Remove uppercase transformation */
+  font-weight: normal; /* Normal font weight */
+  font-size: 18px; /* Adjusted font size */
+}
+
+.btn-edit:hover, .btn-delete:hover {
+  background-color: #f8f8f8; /* Light grey background on hover */
+  /* Scale effect can be added if needed */
 }
 
 .review-container {
@@ -1100,6 +1205,129 @@ input, form-check-input {
   background-color: transparent; /* ensure the background is transparent or any color you prefer */
 }
 
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+header {
+  background: #003087;
+  color: #fff;
+  padding-top: 30px;
+  min-height: 70px;
+  border-bottom: #0779e4 3px solid;
+}
+
+header h1 {
+  text-align: center;
+  margin: 0;
+}
+
+.content {
+  padding: 20px;
+  background: #fff;
+}
+
+.content h2, .content h3 {
+  color: #0779e4;
+}
+
+.content p, .content ul li {
+  margin: 10px 0;
+}
+
+.content ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.content ul li {
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.content a {
+  color: #0779e4;
+  text-decoration: none;
+}
+
+footer {
+  background:  #003087;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.location-input-container {
+  position: relative;
+  margin: 20px;
+}
+
+.location-input {
+  width: 100%;
+  padding: 10px 20px 10px 40px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+.location-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+}
+
+.location-input-container:hover .location-input,
+.location-input-container .location-input:focus {
+  border-color: #333;
+  outline: none;
+}
+
+.list-item {
+  margin-right: 20px; /* Adjust as needed */
+}
+
+.navbar-elements {
+  display: flex;
+  justify-content: space-between;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 25px;
+  padding: 5px 10px;
+}
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  border-radius: 25px;
+  margin-right: 5px;
+}
+.search-box button {
+  border: none;
+  background: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+  color: #0099ff; /* Example color */
+}
 .custom-file-upload {
   display: inline-block;
   cursor: pointer;
@@ -1147,9 +1375,17 @@ input, form-check-input {
   cursor: pointer;
 }
 
-.sort-container {
+.review-sort-container {
+  align-self: flex-end; 
+  padding-right: 20px; 
+  margin-top: 20px; 
+}
+
+.business-sort-container {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding-right: 100px;
+  justify-content: center; 
+  padding-right: 0; 
+  margin-top: 20px; 
+  margin-bottom: 20px; 
 }

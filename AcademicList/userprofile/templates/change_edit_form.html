@@ -1,0 +1,43 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block content %}
+    <h1 class="title-reviews">Edit Review</h1>
+    <div class="slice">
+        <div class="slice-container">
+            <div class="info-review-card-container">
+                <div class="info-review-card">
+                    <div class="review-container">
+                        <div class="review-account">
+                            {% if user.userprofile.image != 'static/icons/Profile.svg' %}
+                                <div class="review-acc-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user }}" class="reviewaccimg"></div>
+                            {% else %}
+                                <div class="review-acc-img"><img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ user }}" class="reviewaccimg"></div>
+                            {% endif %}
+                            <h1 class="reviewaccname">{{ user }}</h1>
+                        </div>
+                        <div class="review-content">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                    <h1 class="review-title">Title</h1>
+                                    <p class="new-review-container title">{{ form.title }}</p>
+                                    <h1 class="review-title">Review</h1>
+                                    <p class="new-review-container content">{{ form.content }}</p>
+                                    <div class="review-images">
+                                    <div class="grid">
+                                        {% for image in review.images.all %}
+                                            <div class="review-image">
+                                                <img src="{{ image.image.url }}" width="500">
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    </div>
+                                <!-- Temporarily ignoring image uploads for simplicity -->
+                                <button type="submit" class="btn-small"> <h1 class="btn-text-small">Save</h1> </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

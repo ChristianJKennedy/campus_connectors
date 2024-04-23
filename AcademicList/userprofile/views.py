@@ -1,9 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from main.models import Categories, Business, UserProfile, NonEduBusinessOwner
+from main.models import Categories, Business, Review, ReviewImage, UserProfile, NonEduBusinessOwner
 from django.core.files.storage import FileSystemStorage
 from .forms import UserForm, UserProfileForm
+from business.forms import ReviewForm
 from django.contrib.auth import get_user_model, logout
 from django.contrib import messages
+from django.utils import timezone
+from django.http import HttpResponseRedirect
+from django.urls import reverse
 
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
@@ -211,6 +215,27 @@ def delete_profile(request):
     user.delete()
     # Redirect to the home page
     return redirect('http://127.0.0.1:8000/')
+
+def delete_review(request, review_id):
+    if request.method == 'POST':  # Ensures this can only be triggered by a POST request
+        review = get_object_or_404(Review, id=review_id, user=request.user)  # Ensure only the review owner can delete
+        review.delete()
+        return redirect('my_reviews')  # Redirects user to their reviews page after deletion
+    
+def edit_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id, user=request.user)  # Ensures only the review owner can edit
+    if request.method == "POST":
+        form = ReviewForm(request.POST, instance=review)
+        if form.is_valid():
+            form.save()
+            return redirect('my_reviews')  
+    else:
+        form = ReviewForm(instance=review)
+    return render(request, 'change_edit_form.html', {'form': form, 'review': review})
+    
+def confirm_delete_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    return render(request, 'confirm_delete_review.html', {'review': review})
 
 def logout_view(request):
     logout(request)

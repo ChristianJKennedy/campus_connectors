@@ -1,7 +1,7 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block content %}
-
+{% if user.reviews.all %}
     {% for review in user.reviews.all %}
     <div class="slice">
         <div class="slice-container">
@@ -16,29 +16,44 @@
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
+                        <div class="info-review-card-container">
+                            <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                        </div>
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
+                        <div class ="grid">
                             {% for image in review.images.all %}
                                 <img src="{{ image.image.url }}" width="500">
                             {% empty %}
-                                <p>No images for this review.</p>
                             {% endfor %}
+                        </div>
                         </div>
                     </div>
                     <div class="votes-businesspage">
                         <div class="review" id="review-{{ review.id }}">
                             <div class="up-votes">
-                                <span class="upvote-icon"></span>
-                                <h1 class="upvotes">{{ review.upvote }}</h1>
+                                <span class="review-upvote-icon"></span>
+                                <h1 class="reviewupvotes">{{ review.upvote }}</h1>
                             </div>
                             <div class="down-votes">
-                                <h1 class="downvotes">{{ review.downvote }}</h1>
-                                <span class="downvote-icon"></span>
+                                <h1 class="reviewdownvotes">{{ review.downvote }}</h1>
+                                <span class="review-downvote-icon"></span>
                             </div>
-                            <h5><small>{{ review.date_created|date:"F d, Y" }}</small></h5>
                         </div>
                     </div>
+                    <div class="review-card-footer">
+                        <a href="{% url 'edit_review' review.id %}" class="btn-small">
+                            <h1 class="btn-text-small">Edit</h1>
+                        </a>
+                        <form action="{% url 'confirm_delete_review' review.id %}" method="post" class = 'btn-form-delete'>
+                            {% csrf_token %}
+                            <button type="submit" class="btn-small btn-delete">
+                                <h1 class="btn-text-small">Delete</h1>
+                            </button>
+                        </form>
+                    </div>
+
                     {% for review in review.review_replies.all %}
                         <div class="review-container reply">
                             <div class="review-account">
@@ -60,4 +75,9 @@
         </div>
     </div>
     {% endfor %}
+{% else %}
+    <h1 class="title">No Reviews found.</h1>
+{% endif %}
 {% endblock content %}
+
+
