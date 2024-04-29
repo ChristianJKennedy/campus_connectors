@@ -30,6 +30,7 @@ urlpatterns = [
     path('contact-us/', include('ContactUs.urls')), #Link to ContactUs
     path('settings/', include('accountsettings.urls')), # New line
     path('', include('main.urls')), #Link to about us
+    path('report-review/', include('ReportReview.urls'))
 ]
 
 # (Ali & Amer)
