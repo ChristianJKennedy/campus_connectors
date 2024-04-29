@@ -32,11 +32,12 @@ urlpatterns = [
     path('', include('main.urls')), #Link to about us
 ]
 
-# (Ali & Amer)
+# (Ali & Amer & Omarcus & Jimmy)
 # # This will serve media files at the MEDIA_BUSINESS_URL path during development
 if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_USER_URL, document_root=settings.MEDIA_USER_ROOT)
     urlpatterns += static(settings.MEDIA_BUSINESS_URL, document_root=settings.MEDIA_BUSINESS_ROOT)
     urlpatterns += static(settings.MEDIA_CATEGORIES_URL, document_root=settings.MEDIA_CATEGORIES_ROOT)
-    # (Omarcus)
     urlpatterns += static(settings.MEDIA_REVIEWS_URL, document_root=settings.MEDIA_REVIEWS_ROOT)
+
 

@@ -255,12 +255,25 @@ input.navtextfield {
   height: 100%;
 }
 
-.grid {
+.grid-review {
   display: grid;
-  gap: 5px; /* Space between items */
+  grid-gap: 25px 5px; /* Space between items */
   margin-bottom: 20px; 
   grid-template-columns: repeat(4, minmax(200px, 1fr)); /* Adjust the 'min' value to make images smaller */
   grid-auto-rows: min-content; /* Row height based on content */
+}
+.grid {
+  display: grid;
+  grid-gap: 5px; /* Space between items */
+  margin-bottom: 20px; 
+  grid-template-columns: repeat(4, minmax(200px, 1fr)); /* Adjust the 'min' value to make images smaller */
+  grid-auto-rows: min-content; /* Row height based on content */
+}
+
+.grid-review img {
+  width: 100%; /* Makes the image responsive to the size of the column */
+  height: 100%; /* Maintain the aspect ratio */
+  object-fit: cover; /* Adjusts the image's size to cover the grid area */
 }
 
 .grid img {
@@ -393,6 +406,17 @@ input.navtextfield {
   margin-bottom: 30px;
 }
 
+.business-upvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsup.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-right: 10px;
+  margin-bottom: 25px;
+}
+
 button.upvote-icon {
   width: 40px;
   height: 40px;
@@ -444,6 +468,17 @@ button.upvote-icon:hover {
   background-size: cover;
   margin-left: 10px;
   margin-bottom: 10px;
+}
+
+.business-downvote-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../icons/Thumbsdown.svg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-left: 10px;
+  margin-bottom: 5px;
 }
 
 
@@ -678,6 +713,21 @@ textarea {
   display: flex;
 }
 
+.btn-small-review {
+  width: 200px;
+  height: 50px;
+  background-color: #fff;
+  border-radius: 15px;
+  justify-content: center;
+  align-items: center;
+  transition: all .3s;
+  margin: 10px;
+  margin-top: 40px;
+  display: flex;
+}
+
+
+
 .btn-small-red {
   width: 200px;
   height: 50px;
@@ -756,6 +806,9 @@ button.btn-small-deleteprofile:hover {
   font-size: 30px;
 }
 
+.delete-label {
+  color: white;
+}
 
 .btn-text-small-delete {
   color: #fff;

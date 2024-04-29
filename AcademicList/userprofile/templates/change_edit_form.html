@@ -18,20 +18,25 @@
                         <div class="review-content">
                             <form method="post" enctype="multipart/form-data">
                                 {% csrf_token %}
-                                    <h1 class="review-title">Title</h1>
-                                    <p class="new-review-container title">{{ form.title }}</p>
-                                    <h1 class="review-title">Review</h1>
-                                    <p class="new-review-container content">{{ form.content }}</p>
-                                    <div class="review-images">
-                                    <div class="grid">
+                                <h1 class="review-title">Title</h1>
+                                <p class="new-review-container title">{{ form.title }}</p>
+                                <h1 class="review-title">Review</h1>
+                                <p class="new-review-container content">{{ form.content }}</p>
+                                <div class="review-images">
+                                    <div class="grid-review">
                                         {% for image in review.images.all %}
                                             <div class="review-image">
                                                 <img src="{{ image.image.url }}" width="500">
+                                                <input type="checkbox" name="images_to_delete" value="{{ image.id }}" id="delete-image-{{ image.id }}" class="delete-image-checkbox">
+                                                <label for="delete-image-{{ image.id }}" class="delete-label">Delete</label>
                                             </div>
                                         {% endfor %}
                                     </div>
-                                    </div>
-                                <!-- Temporarily ignoring image uploads for simplicity -->
+                                    <input type="file" name="new_images" id="file-upload" class="file-upload-input" hidden multiple>
+                                    <label for="file-upload" class="btn-small-review">
+                                        <h1 class="btn-text-small">Choose Files</h1>
+                                    </label>
+                                </div>
                                 <button type="submit" class="btn-small"> <h1 class="btn-text-small">Save</h1> </button>
                             </form>
                         </div>
@@ -41,3 +46,5 @@
         </div>
     </div>
 {% endblock %}
+
+

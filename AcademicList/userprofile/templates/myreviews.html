@@ -1,8 +1,8 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block content %}
-{% if user.reviews.all %}
-    {% for review in user.reviews.all %}
+{% if reviews %}
+    {% for review in reviews %}
     <div class="slice">
         <div class="slice-container">
             <div class="info-review-card-container">
@@ -12,7 +12,7 @@
                             {% if review.user.userprofile.image %}
                                 <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% else %}
-                                <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                <div class="review-acc-img"><img src="{% static 'icons/Profile.svg' %}" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
@@ -22,12 +22,11 @@
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-                        <div class ="grid">
-                            {% for image in review.images.all %}
-                                <img src="{{ image.image.url }}" width="500">
-                            {% empty %}
-                            {% endfor %}
-                        </div>
+                            <div class ="grid">
+                                {% for image in review.images.all %}
+                                    <img src="{{ image.image.url }}" width="500">
+                                {% endfor %}
+                            </div>
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -53,23 +52,6 @@
                             </button>
                         </form>
                     </div>
-
-                    {% for review in review.review_replies.all %}
-                        <div class="review-container reply">
-                            <div class="review-account">
-                                {% if review.user.userprofile.image %}
-                                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% else %}
-                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% endif %}
-                                <h1 class="reviewaccname">{{ review.user }}</h1>
-                            </div>
-                            <div class="review-content">
-                                <h1 class="review-title">{{ review.title }}</h1>
-                                <p class="review">{{ review.content }}</p>
-                            </div>
-                        </div>                        
-                    {% endfor %}
                 </div>
             </div>
         </div>

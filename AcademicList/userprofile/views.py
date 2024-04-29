@@ -6,17 +6,21 @@ from business.forms import ReviewForm
 from django.contrib.auth import get_user_model, logout
 from django.contrib import messages
 from django.utils import timezone
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, HttpResponse
 from django.urls import reverse
 
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
     user = request.user
-    return render(request, 'userprofile.html', {'user': user})
+    reviews = Review.objects.filter(user=user).prefetch_related('images')
+    return render(request, 'userprofile.html', {'user': user, 'reviews': reviews})
+
 
 def my_reviews(request):
     user = request.user
-    return render(request, 'myreviews.html', {'user': user})
+    reviews = Review.objects.filter(user=user).prefetch_related('images')
+    return render(request, 'myreviews.html', {'user': user, 'reviews': reviews})
+
 
 # Created the dashboard view to render the dashboard.html
 def dashboard(request):
@@ -223,19 +227,37 @@ def delete_review(request, review_id):
         return redirect('my_reviews')  # Redirects user to their reviews page after deletion
     
 def edit_review(request, review_id):
-    review = get_object_or_404(Review, id=review_id, user=request.user)  # Ensures only the review owner can edit
+    review = get_object_or_404(Review, id=review_id, user=request.user)
     if request.method == "POST":
         form = ReviewForm(request.POST, instance=review)
         if form.is_valid():
             form.save()
-            return redirect('my_reviews')  
+
+            # Deleting selected images
+            images_to_delete = request.POST.getlist('images_to_delete')
+            for image_id in images_to_delete:
+                image = ReviewImage.objects.filter(id=image_id, review=review)
+                image.delete()
+
+            # Handling new images
+            new_images = request.FILES.getlist('new_images')
+            for image in new_images:
+                ReviewImage.objects.create(review=review, image=image)
+
+            return redirect('my_reviews')
     else:
         form = ReviewForm(instance=review)
-    return render(request, 'change_edit_form.html', {'form': form, 'review': review})
+
+    # Include existing images in context
+    images = ReviewImage.objects.filter(review=review)
+    return render(request, 'change_edit_form.html', {'form': form, 'review': review, 'images': images})
+
+
     
 def confirm_delete_review(request, review_id):
     review = get_object_or_404(Review, id=review_id)
     return render(request, 'confirm_delete_review.html', {'review': review})
+
 
 def logout_view(request):
     logout(request)
