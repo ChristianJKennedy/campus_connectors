@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     'widget_tweaks',
     'ContactUs', #ContactUs page Vishal
     'accountsettings', #settings page - Jimmy
+    'ReportReview', #ReportReview page -Vishal
 ]
 
 MIDDLEWARE = [

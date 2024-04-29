@@ -1,0 +1,48 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+<div class="slice">
+    <div class="slice-container">
+        <!-- Main heading for the report review page, centered -->
+        <h1 style="text-align: center;">Report a Review</h1>
+       
+        <!-- Start of the report form -->
+        <form class="report-form" action="{% url 'report_review' review_id=review_id %}" method="post">
+            {% csrf_token %}
+            <!-- Input fields for the form -->
+            <input type="text" id="name" name="name" placeholder="Your Name" required class="form-input">
+            <input type="email" id="email" name="email" placeholder="Your Email" required class="form-input" value="{{ request.user.email|default_if_none:'' }}">
+
+            <!-- Dropdown menu for selecting the report reason -->
+            <select id="issue" name="issue" required class="form-field">
+                <option value="">--Please choose a reason--</option>
+                <option value="inappropriate_images">Inappropriate Images</option>
+                <option value="negativity_hate_speech">Negativity/Hate Speech</option>
+                <option value="irrelevant_topic">Irrelevant Topic</option>
+            </select>
+            <!-- Editable div for user to describe their report -->
+            <div contenteditable="true" class="editable-div" placeholder="Describe the issue with the review"></div>
+            <!-- Hidden input field to store the description -->
+            <input type="hidden" name="description" id="description">
+            <!-- Hidden input field to store the review ID -->
+            <input type="hidden" name="review_id" id="review_id" value="{{ review_id }}">
+            <!-- Submission button for the form -->
+            <button type="submit" class="form-button">Submit Report</button>
+        </form>
+        
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('.report-form');
+            const editableDiv = document.querySelector('.editable-div');
+            const hiddenInputDesc = document.getElementById('description');
+            const hiddenInputReviewID = document.getElementById('review_id');
+
+            form.addEventListener('submit', function (e) {
+                hiddenInputDesc.value = editableDiv.textContent; // Assign the content of the div to the hidden input
+                // Since the review ID is already set as a value in the hidden input, no need to set it again here
+            });
+        });
+        </script>
+    </div>
+</div>
+{% endblock %}
