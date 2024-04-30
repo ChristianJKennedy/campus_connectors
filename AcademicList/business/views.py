@@ -1,60 +1,39 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from main.models import Business, Review, ReviewImage, UserProfile, Categories, BusinessVote
+from main.models import Business, Review, ReviewReply,ReviewImage, UserProfile, Categories, BusinessVote
 from .forms import ReviewForm, ReviewReplyForm
 from django.contrib import messages
 from django.db.models import Count, Q, F
 from main.models import ReviewVote
 
-# business page function includes the review form
 def business_page(request, business_id):
     # defining business (Ali)
     business = get_object_or_404(Business, id=business_id)
-    # calling all the business reviews
-    reviews = business.reviews.all()
-    # calling form ReviewForm form form.py
     form = ReviewForm()
-
-    sort = request.GET.get('sort', 'upvotes')  # Default sort by upvotes
-
-    # Prepare the base query with annotations for vote counts
+    sort = request.GET.get('sort', 'latest')  
+    # Prepare the base query with annotations for vote counts and prefetching images
     reviews_base_query = business.reviews.annotate(
         upvote_count=Count('review_votes', filter=Q(review_votes__vote_type='upvote')),
         downvote_count=Count('review_votes', filter=Q(review_votes__vote_type='downvote'))
-    )
+    ).prefetch_related('images', 'review_replies')  # Prefetching images for each review
 
     # Apply sorting based on the selection
     if sort == 'upvotes':
-        reviews = reviews_base_query.order_by('-upvote_count', '-date_created')
+        reviews = reviews_base_query.order_by('-upvote_count', '-last_updated')
     elif sort == 'downvotes':
-        reviews = reviews_base_query.order_by('-downvote_count', '-date_created')
+        reviews = reviews_base_query.order_by('-downvote_count', '-last_updated')
     elif sort == 'earliest':
-        reviews = reviews_base_query.order_by('date_created')  # Sort by earliest date
+        reviews = reviews_base_query.order_by('last_updated')
     elif sort == 'latest':
-        reviews = reviews_base_query.order_by('-date_created')  # Sort by latest date
-    else:  # Default sort by date (latest)
-        reviews = reviews_base_query.order_by('-date_created')
+        reviews = reviews_base_query.order_by('-last_updated')
+    else:
+        reviews = reviews_base_query.order_by('-last_updated')
 
-    #defining the users
     user = request.user
-    owner = business.owner
-    user_profile = None  # Initialize user_profile as None
-    
-    
     reply_forms = {}
     for review in reviews:
-        review.upvote_count = ReviewVote.objects.filter(review=review, vote_type='upvote').count()
-        review.downvote_count = ReviewVote.objects.filter(review=review, vote_type='downvote').count()
-
         if request.user.is_authenticated and business.owner == request.user:
             reply_forms[review.id] = ReviewReplyForm()
 
-    if user.is_authenticated:  # Check if the user is authenticated
-        user_profile = get_object_or_404(UserProfile, user=user)
-        if user_profile.is_flagged:
-            messages.error(request, 'You are flagged and cannot REVIEW a business')
-            return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'form': form, 'userprofile': user_profile, 'reply_forms': reply_forms})
-        
-    #Review feature
     if request.method == 'POST':
         form = ReviewForm(request.POST, request.FILES)
         if form.is_valid():
@@ -62,23 +41,36 @@ def business_page(request, business_id):
             review.user = request.user
             review.business = business
             review.save()
-
-            #handling multiple images
+            # Handling multiple images
             images = request.FILES.getlist('images')
             for image in images:
                 ReviewImage.objects.create(review=review, image=image)
-            return redirect('business_page', business_id=business.id)          
+            return redirect('business_page', business_id=business.id)
 
-    if request.user.is_authenticated:
-        userprofile = get_object_or_404(UserProfile, user=request.user)
-        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews, 'userprofile': userprofile, 'form': form})
-    else:
-        return render(request, 'business/business_page.html', {'business': business, 'reviews': reviews})
-    
+    if user.is_authenticated:
+        userprofile = get_object_or_404(UserProfile, user=user)
+        if userprofile.is_flagged:
+            messages.error(request, 'You are flagged and cannot REVIEW a business')
+            return render(request, 'business/business_page.html', {
+                'business': business,
+                'reviews': reviews,
+                'form': form,
+                'userprofile': userprofile,
+                'reply_forms': reply_forms
+            })
+
+    return render(request, 'business/business_page.html', {
+        'business': business,
+        'reviews': reviews,
+        'form': form,
+        'userprofile': userprofile if user.is_authenticated else None,
+        'reply_forms': reply_forms,
+        
+    })
 # category page function
 def category_page(request, category_id):
     category = get_object_or_404(Categories, id=category_id)
-    sort = request.GET.get('sort', 'default')
+    sort = request.GET.get('sort', 'upvotes')
 
     if sort == 'upvotes':
         businesses = Business.objects.filter(category=category).annotate(upvote_count=Count('businessvote', filter=Q(businessvote__vote_type='upvote'))).order_by('-upvote_count')
@@ -86,6 +78,10 @@ def category_page(request, category_id):
         businesses = Business.objects.filter(category=category).annotate(downvote_count=Count('businessvote', filter=Q(businessvote__vote_type='downvote'))).order_by('-downvote_count')
     else:
         businesses = Business.objects.filter(category=category)
+
+    # Debug print to verify order in the backend
+    for business in businesses:
+        print(f"{business.name} - Upvotes: {business.upvote_count if sort == 'upvotes' else 'N/A'}, Downvotes: {business.downvote_count if sort == 'downvotes' else 'N/A'}")
 
     context = {'category': category, 'businesses': businesses}
     return render(request, 'business/category.html', context)

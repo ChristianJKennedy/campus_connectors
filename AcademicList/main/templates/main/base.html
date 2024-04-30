@@ -35,7 +35,7 @@
           <div class="navaccount-backdrop dropdown">
             <button class="dropbtn">
               {% if user.userprofile.image %}
-                <img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
+                <img src="{{ request.user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
               {% else %}
                 <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
               {% endif %}

@@ -1,6 +1,31 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block content %}
+<div id="myModal" class="modal">
+
+    <span class="close">&times;</span>
+
+    <img class="modal-content" id="img01">
+  </div>
+
+  <script>
+
+    var modal = document.getElementById("myModal");
+    
+    var modalImg = document.getElementById("img01");
+    function openModal(imageSrc) {
+      modal.style.display = "block";
+      modalImg.src = imageSrc;
+    }
+    
+    var span = document.getElementsByClassName("close")[0];
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+                modal.style.display = "none";
+            }
+          }
+    </script>  
 <div class="review-sort-container">
     <form method="get" action="{% url 'my_reviews' %}" id="sort-reviews-form" class="review-sort-options">
         <label for="sort-select">Sort by:</label>
@@ -24,22 +49,21 @@
                             {% if review.user.userprofile.image %}
                                 <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% else %}
-                                <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                                <div class="review-acc-img"><img src="{% static 'icons/Profile.svg' %}" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
                         <div class="info-review-card-container">
-                            <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                            <h1 class="review-date">{{ review.last_updated|date:"F d, Y" }}</h1>
                         </div>
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
                             <p class="review">{{ review.content }}</p>
-                        <div class ="grid">
-                            {% for image in review.images.all %}
-                                <img src="{{ image.image.url }}" width="500">
-                            {% empty %}
-                            {% endfor %}
-                        </div>
+                            <div class ="grid">
+                                {% for image in review.images.all %}
+                                    <img src="{{ image.image.url }}" onclick="openModal(this.src)" width="500">
+                                {% endfor %}
+                            </div>
                         </div>
                     </div>
                     <div class="votes-businesspage">
@@ -65,23 +89,6 @@
                             </button>
                         </form>
                     </div>
-
-                    {% for review in review.review_replies.all %}
-                        <div class="review-container reply">
-                            <div class="review-account">
-                                {% if review.user.userprofile.image %}
-                                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% else %}
-                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% endif %}
-                                <h1 class="reviewaccname">{{ review.user }}</h1>
-                            </div>
-                            <div class="review-content">
-                                <h1 class="review-title">{{ review.title }}</h1>
-                                <p class="review">{{ review.content }}</p>
-                            </div>
-                        </div>                        
-                    {% endfor %}
                 </div>
             </div>
         </div>
