@@ -54,10 +54,15 @@
                             {% else %}
                                 <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% endif %}
-                            <h1 class="reviewaccname">{{ review.user }}</h1>
+                            <h1 class="reviewaccname">
+                                <a href="{% url 'user_profile' username=review.user.username %}" class="review-author-link">
+                                  {{ review.user }}
+                                </a>
+                              </h1>
+                              
                         </div>
                         <div class="info-review-card-container">
-                            <h1 class="review-date">{{ review.date_created|date:"F d, Y" }}</h1>
+                            <h1 class="review-date">{{ review.last_updated|date:"F d, Y" }}</h1>
                         </div>
                         <div class="review-content">
                             <h1 class="review-title">{{ review.title }}</h1>
@@ -95,22 +100,24 @@
                             <h1 class="btn-text-small">Report</h1>
                         </a>
                     </div>
-                    {% for review in review.review_replies.all %}
-                        <div class="review-container reply">
-                            <div class="review-account">
-                                {% if review.user.userprofile.image %}
-                                    <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% else %}
-                                    <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
-                                {% endif %}
-                                <h1 class="reviewaccname">{{ review.user }}</h1>
-                            </div>
-                            <div class="review-content">
-                                <h1 class="review-title">{{ review.title }}</h1>
-                                <p class="review">{{ review.content }}</p>
-                            </div>
-                        </div>                        
-                    {% endfor %}
+                    {% for reply in review.review_replies.all %}
+                    <div class="review-container reply">
+                      <div class="review-account">
+                        {% if reply.user.userprofile.image %}
+                          <div class="review-acc-img"><img src="{{ reply.user.userprofile.image.url }}" alt="{{ reply.user }}" class="reviewaccimg"></div>
+                        {% else %}
+                          <div class="review-acc-img"><img src="{% static 'icons/Profile.svg' %}" alt="{{ reply.user }}" class="reviewaccimg"></div>
+                        {% endif %}
+                        <div class="reply-details"> 
+                          <h1 class="reviewaccname">{{ reply.user }}</h1>
+                          <span class="reply-date">{{ reply.date_created|date:"F d, Y" }}</span>
+                        </div>
+                      </div>
+                      <div class="review-content">
+                        <p class="review">{{ reply.content }}</p>
+                      </div>
+                    </div>
+                  {% endfor %}
                     {% if user.is_authenticated and business.owner == user %}
                         <div class="review-container reply">
                             <div class="review-account">

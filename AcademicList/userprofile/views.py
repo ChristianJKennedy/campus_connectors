@@ -9,13 +9,25 @@ from django.utils import timezone
 from django.http import HttpResponseRedirect, HttpResponse
 from django.urls import reverse
 
+User = get_user_model()
 # Created the userprofile view to render the userprofile.html
 def userprofile(request):
-    user = request.user
+    user = request.user  # This is the current logged-in user
     reviews = Review.objects.filter(user=user).prefetch_related('images')
-    return render(request, 'userprofile.html', {'user': user, 'reviews': reviews})
+    return render(request, 'userprofile.html', {
+        'user': user,
+        'reviews': reviews,
+        'is_owner': True  # Since it's the current user's profile, is_owner is always True
+    })
 
-
+def user_profile(request, username):
+    user_profile = get_object_or_404(User, username=username)
+    reviews = Review.objects.filter(user=user_profile).prefetch_related('images')
+    return render(request, 'userprofile.html', {
+        'user': user_profile,
+        'reviews': reviews,
+        'is_owner': request.user == user_profile
+    })
 def my_reviews(request):
     user = request.user
     reviews = Review.objects.filter(user=user).prefetch_related('images')

@@ -19,5 +19,6 @@ urlpatterns = [
     path('delete_review/<int:review_id>/',views.delete_review, name='delete_review'),
     path('confirm_delete_review/<int:review_id>/', views.confirm_delete_review, name='confirm_delete_review'),
     path('edit_review/<int:review_id>/', views.edit_review, name='edit_review'),
+    path('profile/<str:username>/', views.user_profile, name='user_profile'),
 
 ]

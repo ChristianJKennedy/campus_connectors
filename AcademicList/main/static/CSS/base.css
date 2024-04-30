@@ -879,6 +879,35 @@ button.btn-small-deleteprofile:hover {
   display: flex;
 }
 
+.reply-details {
+  display: flex;
+  justify-content: space-between; /* This will push the .reply-date to the far right */
+  align-items: center;
+  width: 100%; /* Ensure the container takes full width to allow space-between to work */
+}
+
+.reply-date {
+  font-size: 19px;
+  color: #fff;
+  margin-right: 5px; /* or adjust as necessary to align it with the username */
+  display: inline-block; /* Makes the element in-line but block-like for margins to work */
+}
+
+.review-author-link {
+  font-size: 20px;
+  color: #fff; 
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 20px;
+  display: flex; 
+}
+
+.review-author-link:hover {
+  color: #cccccc; 
+}
+
 .review-content {
   width: 95%;
   max-width: 95%;
@@ -1406,6 +1435,15 @@ footer {
   margin-top: -100px;
   font-size: larger;
  }
+
+
+
+ .review-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* Adjust as needed for your layout */
+}
 
 .sort-select {
   font-size: 1em;
