@@ -16,7 +16,20 @@ def userprofile(request):
 
 def my_reviews(request):
     user = request.user
-    return render(request, 'myreviews.html', {'user': user})
+    sort_by = request.GET.get('sort_by', 'date_desc')  # Default sorting
+
+    if sort_by == 'upvote':
+        reviews = Review.objects.filter(user=user).order_by('-upvote')
+    elif sort_by == 'downvote':
+        reviews = Review.objects.filter(user=user).order_by('-downvote')
+    elif sort_by == 'date_asc':
+        reviews = Review.objects.filter(user=user).order_by('date_created')
+    elif sort_by == 'date_desc':
+        reviews = Review.objects.filter(user=user).order_by('-date_created')
+    else:
+        reviews = Review.objects.filter(user=user)
+
+    return render(request, 'myreviews.html', {'reviews': reviews})
 
 # Created the dashboard view to render the dashboard.html
 def dashboard(request):

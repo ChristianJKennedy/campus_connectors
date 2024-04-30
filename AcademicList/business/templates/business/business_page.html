@@ -31,10 +31,10 @@
             <div class="review-sort-container">
                 <form method="get" id="sort-reviews-form" class="review-sort-options">
                     <select name="sort" id="sort" class="sort-select">
-                        <option value="upvotes">Sort by Upvotes</option>
-                        <option value="downvotes">Sort by Downvotes</option>
                         <option value="latest">Sort by Latest Date</option>
                         <option value="earliest">Sort by Earliest Date</option>
+                        <option value="upvotes">Sort by Upvotes</option>
+                        <option value="downvotes">Sort by Downvotes</option>
                     </select>
                     <input type="submit" value="Sort" class="sort-button">
                 </form>
@@ -107,6 +107,9 @@
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
+                            </div>
+                            <div>
+                                <h1 style="color: white; font-size: small;">{{ review.date_created|date:"F d, Y" }}</h1>
                             </div>
                         </div>                        
                     {% endfor %}
