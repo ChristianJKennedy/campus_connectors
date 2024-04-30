@@ -135,9 +135,10 @@
                         </div>
                     </div>
                     <div class="review-business-card-footer">
-                        <button type="button" class="btn-small"> 
+                        <!-- Link the button to the report review page, passing the review ID -->
+                        <a href="{% url 'report_review' review.id %}" class="btn-small"> 
                             <h1 class="btn-text-small">Report</h1>
-                        </button>
+                        </a>
                     </div>
                     {% for review in review.review_replies.all %}
                         <div class="review-container reply">
@@ -152,9 +153,6 @@
                             <div class="review-content">
                                 <h1 class="review-title">{{ review.title }}</h1>
                                 <p class="review">{{ review.content }}</p>
-                                <div class="grid">
-                                <img src="{{ review.image.url }}" onclick="openModal(this.src)" alt="User Review Image" class="review-image" style="width: 250px; height: 150px; cursor: pointer;">
-                            </div>
                             </div>
                         </div>                        
                     {% endfor %}
