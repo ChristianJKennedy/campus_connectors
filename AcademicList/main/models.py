@@ -20,6 +20,8 @@ class UserProfile(models.Model):
     admin = models.BooleanField(default=False)
     business_owner = models.BooleanField(default=False)
     is_flagged = models.BooleanField(default=False)
+    first_name = models.CharField(max_length=255, default="")
+    last_name = models.CharField(max_length=255, default="")
     #Bio
     bio = models.TextField(max_length=255, default="")
     field_of_study = models.CharField(max_length=255, default="")
