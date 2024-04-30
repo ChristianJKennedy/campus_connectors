@@ -31,8 +31,21 @@ def user_profile(request, username):
 def my_reviews(request):
     user = request.user
     reviews = Review.objects.filter(user=user).prefetch_related('images')
-    return render(request, 'myreviews.html', {'user': user, 'reviews': reviews})
 
+    sort_by = request.GET.get('sort_by', 'date_desc')  # Default sorting
+
+    if sort_by == 'upvote':
+        reviews = Review.objects.filter(user=user).order_by('-upvote')
+    elif sort_by == 'downvote':
+        reviews = Review.objects.filter(user=user).order_by('-downvote')
+    elif sort_by == 'date_asc':
+        reviews = Review.objects.filter(user=user).order_by('last_updated')
+    elif sort_by == 'date_desc':
+        reviews = Review.objects.filter(user=user).order_by('-last_updated')
+    else:
+        reviews = Review.objects.filter(user=user)
+
+    return render(request, 'myreviews.html', {'user': user, 'reviews': reviews})
 
 # Created the dashboard view to render the dashboard.html
 def dashboard(request):

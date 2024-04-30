@@ -1,6 +1,51 @@
 {% extends "main/base.html" %}
 {% load static %}
 {% block content %}
+
+
+<div id="myModal" class="modal">
+
+    <span class="close">&times;</span>
+
+    <img class="modal-content" id="img01">
+  </div>
+
+  <script>
+
+    var modal = document.getElementById("myModal");
+    
+    var modalImg = document.getElementById("img01");
+    function openModal(imageSrc) {
+      modal.style.display = "block";
+      modalImg.src = imageSrc;
+    }
+    
+    var span = document.getElementsByClassName("close")[0];
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+                modal.style.display = "none";
+            }
+          }
+    </script>  
+
+    <script>
+        function updateFileNameDisplay() {
+            var fileInput = document.getElementById('file-upload');
+            var fileNameDisplay = document.getElementById('file-name-display');
+        
+            if(fileInput.files.length > 0) {
+                var fileNames = [];
+                for(var i = 0; i < fileInput.files.length; i++) {
+                    fileNames.push(fileInput.files[i].name);
+                }
+                fileNameDisplay.textContent = 'File(s) Chosen: ' + fileNames.join(', ');
+            } else {
+                fileNameDisplay.textContent = '';
+            }
+        }
+        </script>
+
     <div class="slice">
         <div class="slice-container">
             <div class="info-card">
@@ -31,10 +76,10 @@
             <div class="review-sort-container">
                 <form method="get" id="sort-reviews-form" class="review-sort-options">
                     <select name="sort" id="sort" class="sort-select">
-                        <option value="upvotes">Sort by Upvotes</option>
-                        <option value="downvotes">Sort by Downvotes</option>
                         <option value="latest">Sort by Latest Date</option>
                         <option value="earliest">Sort by Earliest Date</option>
+                        <option value="upvotes">Sort by Upvotes</option>
+                        <option value="downvotes">Sort by Downvotes</option>
                     </select>
                     <input type="submit" value="Sort" class="sort-button">
                 </form>
@@ -52,7 +97,7 @@
                             {% if review.user.userprofile.image %}
                                 <div class="review-acc-img"><img src="{{ review.user.userprofile.image.url }}" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% else %}
-                                <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
+                            <div class="review-acc-img"><img src="static/icons/Profile.svg" alt="{{ review.user }}" class="reviewaccimg"></div>
                             {% endif %}
                             <h1 class="reviewaccname">
                                 <a href="{% url 'user_profile' username=review.user.username %}" class="review-author-link">
@@ -69,7 +114,7 @@
                             <p class="review">{{ review.content }}</p>
                         <div class="grid">
                             {% for image in review.images.all %}
-                                <img src="{{ image.image.url }}" width="500">
+                                <img src="{{ image.image.url }}" onclick="openModal(this.src)" width="500">
                             {% empty %}
                             {% endfor %}
                         </div>
@@ -106,7 +151,7 @@
                         {% if reply.user.userprofile.image %}
                           <div class="review-acc-img"><img src="{{ reply.user.userprofile.image.url }}" alt="{{ reply.user }}" class="reviewaccimg"></div>
                         {% else %}
-                          <div class="review-acc-img"><img src="{% static 'icons/Profile.svg' %}" alt="{{ reply.user }}" class="reviewaccimg"></div>
+                          <div class="review-acc-img"><img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ reply.user }}" class="reviewaccimg"></div>
                         {% endif %}
                         <div class="reply-details"> 
                           <h1 class="reviewaccname">{{ reply.user }}</h1>
@@ -167,15 +212,19 @@
                                     <p class="new-review-container title">{{ form.title }}</p>
                                     <h1 class="review-title">Review</h1>
                                     <p class="new-review-container content">{{ form.content }}</p>
-                                    <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple>
+                                    
+                                    <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple onchange="updateFileNameDisplay()">
 
+                                    
                                     <label for="file-upload" class="btn btn-small">
-                                        <h1 class="btn-text-small">Choose Files</h1>
+                                        <h1 class="btn-text-small">Choose Files</h1> 
                                     </label>
-
                                     <button type="submit" class="btn btn-small">
                                         <h1 class="btn-text-small">Submit</h1>
                                     </button>
+
+                                    <span class="review-title" id="file-name-display"></span> 
+
                                 </form>
                             </div>
                         </div>
@@ -184,6 +233,6 @@
             </div>
         </div>
     {% endif %}
-
+</div>
 
 {% endblock %}

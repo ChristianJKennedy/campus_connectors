@@ -1,12 +1,13 @@
 {% extends "main/base.html" %}
 
 {% block content %}
+
 <div class="slice">
   <div class="slice-container">
     <div class="registration-container">
       <div class="registration-card">
         <h1 class="reigistration-title">Sign-up</h1>
-        <form method="post" class="registration-fields">
+        <form method="post"  enctype="multipart/form-data" class="registration-fields">
             {% csrf_token %}
             <div id="userFormSection">
                 {% for field in user_form %}
@@ -18,12 +19,19 @@
                             </div>
                         {% endif %}
                         <div class="field-input"> {{ field }} </div>
-                    </div>
+                    </div> 
                 {% endfor %}
+
+                <div class="field-lable error">
+                <p>Your password can’t be too similar to your other personal information.</p>
+                <p>Your password must contain at least 8 characters.</p>
+                <p>Your password can’t be a commonly used password.</p>
+                <p>Your password can’t be entirely numeric.</p>
+                </div>
+
                 <button type="button" class="registration-btn" onclick="toggleForms()"><h1 class="btn-text">Next</h1></button>
             </div>
             <div id="profileFormSection" style="display:none;">
-                <h1 class="reigistration-subtitle">Enter Your address</h1>
                 {% for field in profile_form %}
                     <div class="field-container">
                         <h1 class="field-lable"> {{ field.label_tag }} </h1>

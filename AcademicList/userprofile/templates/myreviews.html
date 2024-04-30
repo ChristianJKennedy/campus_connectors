@@ -1,6 +1,43 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block content %}
+<div id="myModal" class="modal">
+
+    <span class="close">&times;</span>
+
+    <img class="modal-content" id="img01">
+  </div>
+
+  <script>
+
+    var modal = document.getElementById("myModal");
+    
+    var modalImg = document.getElementById("img01");
+    function openModal(imageSrc) {
+      modal.style.display = "block";
+      modalImg.src = imageSrc;
+    }
+    
+    var span = document.getElementsByClassName("close")[0];
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+                modal.style.display = "none";
+            }
+          }
+    </script>  
+<div class="review-sort-container">
+    <form method="get" action="{% url 'my_reviews' %}" id="sort-reviews-form" class="review-sort-options">
+        <label for="sort-select">Sort by:</label>
+        <select name="sort_by" id="sort-select" class="sort-select">
+            <option value="date_desc" {% if request.GET.sort_by == 'date_desc' %}selected{% endif %}>Latest Date</option>
+            <option value="date_asc" {% if request.GET.sort_by == 'date_asc' %}selected{% endif %}>Earliest Date</option>
+            <option value="upvote" {% if request.GET.sort_by == 'upvote' %}selected{% endif %}>Upvotes</option>
+            <option value="downvote" {% if request.GET.sort_by == 'downvote' %}selected{% endif %}>Downvotes</option>
+        </select>
+        <input type="submit" value="Sort" class="sort-button">
+    </form>
+</div>
 {% if reviews %}
     {% for review in reviews %}
     <div class="slice">
@@ -24,7 +61,7 @@
                             <p class="review">{{ review.content }}</p>
                             <div class ="grid">
                                 {% for image in review.images.all %}
-                                    <img src="{{ image.image.url }}" width="500">
+                                    <img src="{{ image.image.url }}" onclick="openModal(this.src)" width="500">
                                 {% endfor %}
                             </div>
                         </div>

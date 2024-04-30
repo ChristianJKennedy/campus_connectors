@@ -10,6 +10,8 @@ import pyotp
 # This model extends from the defaut Django user model since Django already have user features
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
+    first_name = models.CharField(max_length=255, default="")
+    last_name = models.CharField(max_length=255, default="")
     image = models.ImageField(upload_to='user_images/', default='static/icons/Profile.svg')
     street_1 = models.CharField(max_length=255, default="")
     street_2 = models.CharField(max_length=255, blank=True, null=True)
