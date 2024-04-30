@@ -9,7 +9,7 @@ class UserRegisterForm(UserCreationForm):
 class UserProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
-        fields = ['street_1', 'street_2', 'city', 'state', 'zip_code']
+        fields = ['first_name', 'last_name', 'pronouns']
 
 class OTPForm(forms.Form):
     otp = forms.CharField(label='Enter verification code', max_length=6)
