@@ -22,19 +22,23 @@ Below are the libraries and packages that can be downloaded and installed to run
 
 ## Installing and Running the project Repository
 
-1. Clone the repository: `git clone https://github.com/YALKO-Hub/academics-list.git`
-3. Navigate to the project directory: `cd academics-list`
-4. By using an IDE of your choice, open the project file on your IDE and create a `.env` file in the project root folder, and inside the file, add `AcademicList = "password"` (the "password" value needs to be replaced with actual one, which should be obtained from the site owner.).
-5. Run the make migration command: `python manage.py makemigrations`
-6. Then, run the migrations command: `python manage.py migrate`
-7. Lastly, run the server: `python manage.py runserver`
+1. Clone the repository: `git clone git@github.com:uofm-capstone/fall2024_campus_connectors.git`
+3. Navigate to the project directory: `cd fall2024_campus_connectors/AcademicList`
+4. Enter the virtual environment: `source myworld/bin/activate`
+5. Run the server: `python manage.py runserver`
 
 ## Usage
 
 After running the server, navigate to `localhost:8000` in your web browser. This will take you to the website's homepage. To be able to fully utilize the web app simply sign up to create your account.  
 
 ## Contribution
+Fall 2024:
+- Samantha Carillo - (`https://github.com/scarrillo49`)
+- Alexander Fiodorov - (`https://github.com/alexfiodorov02`)
+- Christian Kennedy - (`https://github.com/ChristianJKennedy`)
+- Sarawut Manthongkham - (`https://github.com/Manthongkham`)
 
+Original team:
 - Amer Awad (`https://github.com/YalkoMalko`)
 - Ali Zamin (`https://github.com/ali101298`)
 - Suayeb Ahmed (`https://github.com/suayebahmed`)
