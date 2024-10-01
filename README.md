@@ -19,6 +19,8 @@ Below are the libraries and packages that can be downloaded and installed to run
   - `pip install django`
 - Install the pyotp library for handling Two-Factor Authentication (2FA).
   - `pip install pyotp`
+- Lastly, to ensure all the dependencies are downloaded.
+  - `pip install -r requirements.txt`
 
 ## Installing and Running the project Repository
 
