@@ -1312,7 +1312,6 @@ input, form-check-input {
 }
 
 body {
-  font-family: 'Bitter', serif;
   margin: 0;
   padding: 0;
   line-height: 1.6;
@@ -1321,7 +1320,6 @@ body {
 }
 
 header {
-  font-family: 'Bitter', serif;
   background: #003087;
   color: #fff;
   padding-top: 30px;
@@ -1330,7 +1328,6 @@ header {
 }
 
 header h1 {
-  font-family: 'Bitter', serif;
   text-align: center;
   margin: 0;
 }
@@ -1341,7 +1338,6 @@ header h1 {
 }
 
 .content h2, .content h3 {
-  font-family: 'Bitter', serif;
   color: #0779e4;
 }
 
