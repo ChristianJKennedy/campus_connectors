@@ -1,6 +1,13 @@
 :root {
   --off-white: #d8d8d8;
-  --tiger-blue: #003087;
+  /* from adv colors --tiger-blue: #002C8C; */
+  /* from adv colors--tiger-blue-2: #012c58; */
+  --tiger-blue: #00498f; /*From website */
+  --tiger-blue-2: #012c58; /*From website */
+  --univ-gray: #888487;
+  --secondary-blue: #0093DD;
+  --secondary-blue-2: #00A8E0;
+  /*old --tiger-blue: #003087;*/
 }
 
 .title{
@@ -1305,7 +1312,7 @@ input, form-check-input {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: 'Bitter', serif;
   margin: 0;
   padding: 0;
   line-height: 1.6;
@@ -1314,6 +1321,7 @@ body {
 }
 
 header {
+  font-family: 'Bitter', serif;
   background: #003087;
   color: #fff;
   padding-top: 30px;
@@ -1322,6 +1330,7 @@ header {
 }
 
 header h1 {
+  font-family: 'Bitter', serif;
   text-align: center;
   margin: 0;
 }
@@ -1332,6 +1341,7 @@ header h1 {
 }
 
 .content h2, .content h3 {
+  font-family: 'Bitter', serif;
   color: #0779e4;
 }
 
