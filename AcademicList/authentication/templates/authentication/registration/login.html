@@ -3,10 +3,12 @@
 {% block content %}
 
 <!-- Display alert if there are form errors -->
+{% if form.non_field_errors %}
 <div class="alert alert-warning alert-dismissible fade show" role="alert">
-  <strong>Login failed!</strong> The username or password you entered is incorrect. Please try again.
+  <strong>Login failed!</strong> The username or password you entered is incorrect. Please try again.{{ form.non_field_errors }}
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
+{% endif %}
 
 <div class="slice">
   <div class="slice-container">
