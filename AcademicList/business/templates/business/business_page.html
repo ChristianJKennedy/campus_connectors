@@ -144,6 +144,14 @@
                         <a href="{% url 'report_review' review.id %}" class="btn-small"> 
                             <h1 class="btn-text-small">Report</h1>
                         </a>
+                        {% if review.user == user %}
+                        <form action="{% url 'confirm_delete_review' review.id %}" method="post" class="btn-form-delete">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-small btn-delete">
+                                <h1 class="btn-text-small">Delete</h1>
+                            </button>
+                        </form>
+                        {% endif %}
                     </div>
                     {% for reply in review.review_replies.all %}
                     <div class="review-container reply">
