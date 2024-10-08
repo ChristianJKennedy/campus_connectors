@@ -54,7 +54,7 @@
                     <h1 class="info name">{{ business.name }}</h1>
                     <h1 class="info label">Hours: {{ business.hours }}</h1>
                     <h1 class="info label">Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</h1>                    
-                    <h1 class="info label">Owned by: {{ business.owner }}</h1>                    
+                    <h1 class="info label">Added by: {{ business.owner }}</h1>                    
                     <div class="votes-businesspage">
                         <div class="up-votes">
                         <form action="{% url 'upvote_business' business.id %}" method="post">
@@ -144,6 +144,14 @@
                         <a href="{% url 'report_review' review.id %}" class="btn-small"> 
                             <h1 class="btn-text-small">Report</h1>
                         </a>
+                        {% if review.user == user %}
+                        <form action="{% url 'confirm_delete_review' review.id %}" method="post" class="btn-form-delete">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-small btn-delete">
+                                <h1 class="btn-text-small">Delete</h1>
+                            </button>
+                        </form>
+                        {% endif %}
                     </div>
                     {% for reply in review.review_replies.all %}
                     <div class="review-container reply">
