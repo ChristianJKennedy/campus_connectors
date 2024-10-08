@@ -19,16 +19,15 @@ Below are the libraries and packages that can be downloaded and installed to run
   - `pip install django`
 - Install the pyotp library for handling Two-Factor Authentication (2FA).
   - `pip install pyotp`
-- Lastly, to ensure all the dependencies are downloaded.
-  - `pip install -r requirements.txt`
 
 ## Installing and Running the project Repository
 
 1. Clone the repository: `git clone git@github.com:uofm-capstone/fall2024_campus_connectors.git`
 2. Navigate to the project directory: `cd fall2024_campus_connectors/AcademicList`
 3. Setup virtual enviromnment: `python3 -m venv myworld`
-4. Enter the virtual environment: `source myworld/bin/activate`
-5. Run the server: `python manage.py runserver`
+4. Install dependencies: `pip install -r requirements.txt`
+5. Enter the virtual environment: `source myworld/bin/activate`
+6. Run the server: `python manage.py runserver`
 
 ## Usage
 
