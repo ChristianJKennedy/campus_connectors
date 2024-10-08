@@ -25,7 +25,8 @@ Below are the libraries and packages that can be downloaded and installed to run
 ## Installing and Running the project Repository
 
 1. Clone the repository: `git clone git@github.com:uofm-capstone/fall2024_campus_connectors.git`
-3. Navigate to the project directory: `cd fall2024_campus_connectors/AcademicList`
+2. Navigate to the project directory: `cd fall2024_campus_connectors/AcademicList`
+3. Setup virtual enviromnment: `python3 -m venv myworld`
 4. Enter the virtual environment: `source myworld/bin/activate`
 5. Run the server: `python manage.py runserver`
 
