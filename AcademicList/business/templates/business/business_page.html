@@ -54,7 +54,7 @@
                     <h1 class="info name">{{ business.name }}</h1>
                     <h1 class="info label">Hours: {{ business.hours }}</h1>
                     <h1 class="info label">Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</h1>                    
-                    <h1 class="info label">Owned by: {{ business.owner }}</h1>                    
+                    <h1 class="info label">Added by: {{ business.owner }}</h1>                    
                     <div class="votes-businesspage">
                         <div class="up-votes">
                         <form action="{% url 'upvote_business' business.id %}" method="post">
