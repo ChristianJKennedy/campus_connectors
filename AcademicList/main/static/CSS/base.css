@@ -928,15 +928,40 @@ button.btn-small-deleteprofile:hover {
   margin-left: 50px;
 }
 
+.review-business-info {
+  margin: 15px 0; 
+  padding: 5px 0;
+}
+
+.business-name {
+  font-size: 1.4rem; 
+  color: #ffffff; 
+  font-weight: bold; 
+  letter-spacing: 0.5px;
+  text-decoration: underline;
+  transition: all 0.2s ease-in-out;
+  padding: 5px;
+  border-radius: 5px; 
+ 
+}
+
+.business-name:hover {
+  color: #ffffff; 
+  text-decoration: underline; 
+  transform: scale(1.05); 
+}
+
 .review-title {
+  font-size: 2.0rem;
   color: #fff;
-  
+  font-weight: bold; 
+  margin-bottom: 10px;
+  letter-spacing: 0.7px; 
 }
 
 .review {
   width: 100%;
   color: #fff;
-  
   word-break: break-all;
   font-size: 20px;
   line-height: 30px;
