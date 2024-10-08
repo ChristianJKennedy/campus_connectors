@@ -1,2 +1,7 @@
 .env
 __pycache__/
+pyvenv.cfg
+myworld/
+.DS_Store
+
+

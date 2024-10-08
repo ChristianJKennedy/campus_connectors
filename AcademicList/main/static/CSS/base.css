@@ -1,6 +1,13 @@
 :root {
   --off-white: #d8d8d8;
-  --tiger-blue: #003087;
+  /* from adv colors --tiger-blue: #002C8C; */
+  /* from adv colors--tiger-blue-2: #012c58; */
+  --tiger-blue: #00498f; /*From website */
+  --tiger-blue-2: #012c58; /*From website */
+  --univ-gray: #888487;
+  --secondary-blue: #0093DD;
+  --secondary-blue-2: #00A8E0;
+  /*old --tiger-blue: #003087;*/
 }
 
 .title{
