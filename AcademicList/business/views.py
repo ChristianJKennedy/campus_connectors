@@ -47,26 +47,23 @@ def business_page(request, business_id):
                 ReviewImage.objects.create(review=review, image=image)
             return redirect('business_page', business_id=business.id)
 
+    # report button on reviews
     if user.is_authenticated:
         userprofile = get_object_or_404(UserProfile, user=user)
         if userprofile.is_flagged:
             messages.error(request, 'You are flagged and cannot REVIEW a business')
-            return render(request, 'business/business_page.html', {
-                'business': business,
-                'reviews': reviews,
-                'form': form,
-                'userprofile': userprofile,
-                'reply_forms': reply_forms
-            })
+    
+    for review in reviews:
+        review.is_author = review.user == request.user
 
     return render(request, 'business/business_page.html', {
         'business': business,
         'reviews': reviews,
         'form': form,
-        'userprofile': userprofile if user.is_authenticated else None,
-        'reply_forms': reply_forms,
-        
+        'userprofile': userprofile,
+        'reply_forms': reply_forms
     })
+
 # category page function
 def category_page(request, category_id):
     category = get_object_or_404(Categories, id=category_id)

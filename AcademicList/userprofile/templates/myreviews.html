@@ -53,6 +53,11 @@
                             {% endif %}
                             <h1 class="reviewaccname">{{ review.user }}</h1>
                         </div>
+                        <div class="review-business-info">
+                            <a href="{% url 'business_page' review.business.id %}" class="business-name-link">
+                                <h1 class="business-name">{{ review.business.name }}</h1>
+                            </a>
+                        </div>
                         <div class="info-review-card-container">
                             <h1 class="review-date">{{ review.last_updated|date:"F d, Y" }}</h1>
                         </div>
