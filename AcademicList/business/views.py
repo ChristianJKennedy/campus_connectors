@@ -61,7 +61,8 @@ def business_page(request, business_id):
         'reviews': reviews,
         'form': form,
         'userprofile': userprofile,
-        'reply_forms': reply_forms
+        'reply_forms': reply_forms, 
+        'sort': sort
     })
 
 # category page function

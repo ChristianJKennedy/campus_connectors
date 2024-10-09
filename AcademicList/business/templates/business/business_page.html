@@ -73,20 +73,21 @@
                     </div>
                 </div>
             </div>
-            <div class="review-sort-container">
-                <form method="get" id="sort-reviews-form" class="review-sort-options">
-                    <select name="sort" id="sort" class="sort-select">
-                        <option value="latest">Sort by Latest Date</option>
-                        <option value="earliest">Sort by Earliest Date</option>
-                        <option value="upvotes">Sort by Upvotes</option>
-                        <option value="downvotes">Sort by Downvotes</option>
-                    </select>
-                    <input type="submit" value="Sort" class="sort-button">
-                </form>
-            </div>
         </div> 
     </div>
     <h1 class="title-reviews">Reviews</h1>
+    <div class="review-sort-container">
+        <form method="get" id="sort-reviews-form" class="review-sort-options">
+            <select name="sort" id="sort" class="sort-select">
+                <option value="latest" {% if sort == 'latest' %}selected{% endif %}>Sort by Latest Date</option>
+                <option value="earliest" {% if sort == 'earliest' %}selected{% endif %}>Sort by Earliest Date</option>
+                <option value="upvotes" {% if sort == 'upvotes' %}selected{% endif %}>Sort by Upvotes</option>
+                <option value="downvotes" {% if sort == 'downvotes' %}selected{% endif %}>Sort by Downvotes</option>
+            </select>
+            <input type="submit" value="Sort" class="sort-button">
+        </form>
+    </div>
+    
     {% for review in reviews %}
     <div class="slice">
         <div class="slice-container">
