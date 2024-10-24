@@ -1,6 +1,15 @@
 :root {
-    --off-white: #d8d8d8;
+    /* --off-white: #d8d8d8; */
     --tiger-blue: #003087;
+
+    --off-white: #FFFAF0;
+    --white: #ffffff;
+    /* --tiger-blue: #E6F4E6; From website */
+    --tiger-blue-2: #009B77; /*From website */
+    --univ-gray: #888487;
+    --secondary-blue: #00498f;
+    --secondary-blue-2: #00A8E0;
+    --black: #000000;
 }
 
 .title {
@@ -16,7 +25,7 @@
 }
 
 .page {
-    min-height: 100vh;
+    min-height: 125vh;
     min-width: 100vw;
     background-color: var(--off-white);
     flex-direction: column;
@@ -198,7 +207,7 @@ input.navtextfield {
     min-width: 100vw;
     justify-content: center;
     margin-top: 30px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     display: flex;
 }
 
@@ -841,4 +850,36 @@ button.downvote-icon:hover {
     }
     .dropdown:hover::after {
       display: block;
+    }
+
+    /* Word cloud css styling ---  */
+    .categories-word-cloud {
+        margin-top: 40px; /* Space above the word cloud */
+        text-align: center; /* Center the title and words */
+    }
+    
+    .word-cloud {
+    display: flex; /* Use flexbox for layout */
+    flex-wrap: wrap; /* Allow words to wrap to the next line */
+    justify-content: center; /* Center the items */
+    max-width: 1000px; /* Optional: limit the width */
+    margin: 0 auto; /* Center the word cloud */
+    }
+    
+    .category-box {
+    text-decoration: none; /* Remove underline from links */
+    margin: 10px; /* Space between words */
+    padding: 20px; /* Padding for clickable area */
+    font-size: 20px; /* Fixed font size */
+    background-color: #fff; /* White background */
+    color: #000; /* Text color */
+    border: 1px solid #d3d3d3; /* Light gray border */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s, color 0.3s; /* Animation on hover and focus */
+    }
+    
+    .category-box:hover,
+    .category-box:focus {
+    background-color: #00498f; /* Dark green background on hover */
+    color: #fff; /* Change text color to white */
     }

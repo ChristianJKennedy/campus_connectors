@@ -120,11 +120,23 @@
         </div>
       </div>
     </div>
-    <div class="footer">
-      <div class="links">
-        <a href="#" class="link">Copyright © 2023 Academics List </a>
-        
+        <!-- Categories Section -->
+        <div class="categories-word-cloud">
+          <h2>Explore Categories</h2>
+          <div class="word-cloud">
+            {% for category in categories %}
+              <a href="{% url 'category_page' category.id %}" class="category-box">{{ category.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+    
+        <div class="footer">
+          <div class="links">
+            <a href="#" class="link">Copyright © 2023 Academics List </a>
+          </div>
+        </div>
       </div>
-    </div>
+    </body>
+
   </div>
 </body>
