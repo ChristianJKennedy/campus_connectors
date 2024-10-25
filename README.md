@@ -24,10 +24,16 @@ Below are the libraries and packages that can be downloaded and installed to run
 
 1. Clone the repository: `git clone git@github.com:uofm-capstone/fall2024_campus_connectors.git`
 2. Navigate to the project directory: `cd fall2024_campus_connectors/AcademicList`
-3. Setup virtual enviromnment: `python3 -m venv myworld`
-4. Install dependencies: `pip install -r requirements.txt`
+3. Install dependencies: `pip install -r requirements.txt`
+4. Setup virtual enviromnment: `python3 -m venv myworld`
 5. Enter the virtual environment: `source myworld/bin/activate`
-6. Run the server: `python manage.py runserver`
+6. Install additional dependencies if needed: `pip install python-decouple`
+                                              `pip install pyotp`
+                                              `pip install Pillow`
+                                              `pip install django-seed`
+                                              `pip install django-widget-tweaks`
+7. Run database migrations: `python manage.py migrate`
+8. Run the server: `python manage.py runserver`
 
 ## Usage
 
