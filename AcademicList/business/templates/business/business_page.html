@@ -227,10 +227,16 @@
                                     
                                     <input type="file" name="images" id="file-upload" class="file-upload-input" hidden multiple onchange="updateFileNameDisplay()">
 
-                                    
-                                    <label for="file-upload" class="btn btn-small">
-                                        <h1 class="btn-text-small">Choose Files</h1> 
+                                    <!-- Unable to apply styling through the external CSS file for this element, so inline CSS was used to display the button -->
+                                    <label for="file-upload" 
+                                        class="btn btn-review-image" 
+                                        style="background-color: transparent; color: #fff; padding: 20px; font-size: 16px; border: none; cursor: pointer; 
+                                                transition: transform 0.2s ease, text-decoration 0.2s ease;"
+                                        onmouseover="this.style.textDecoration='underline'; this.style.transform='scale(1.05)';"
+                                        onmouseout="this.style.textDecoration='none'; this.style.transform='scale(1)';">
+                                        Choose Files
                                     </label>
+                                    
                                     <button type="submit" class="btn btn-small">
                                         <h1 class="btn-text-small">Submit</h1>
                                     </button>
