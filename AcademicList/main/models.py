@@ -71,7 +71,7 @@ class Business(models.Model):
     upvote = models.IntegerField(default=0)
     downvote = models.IntegerField(default=0)
     street_1 = models.CharField(max_length=255)
-    Street_2 = models.CharField(max_length=255, blank=True, null=True)
+    street_2 = models.CharField(max_length=255, blank=True, null=True)
     map_link = models.CharField(max_length=500, default="")
     city = models.CharField(max_length=255)
     state = models.CharField(max_length=255)

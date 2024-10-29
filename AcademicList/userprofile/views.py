@@ -161,7 +161,6 @@ def remove_business(request):
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
-    # Get hours for each day
     hours_monday = request.POST.get('hours_monday')
     hours_tuesday = request.POST.get('hours_tuesday')
     hours_wednesday = request.POST.get('hours_wednesday')
@@ -171,17 +170,20 @@ def add_business(request):
     hours_sunday = request.POST.get('hours_sunday')
     image = request.FILES['image']
     street_1 = request.POST['street_1']
-    street_2 = request.POST['Street_2']
+    street_2 = request.POST.get('street_2', '')
     city = request.POST['city']
     state = request.POST['state']
     zip_code = request.POST['zip_code']
     category_id = request.POST['category']
     category = Categories.objects.get(id=category_id)
+    keywords = request.POST['keywords']
 
-    # Creating a business object with multiple hours for each day
+    # Process keywords to ensure they have a space after each comma
+    keywords_list = [keyword.strip() for keyword in keywords.split(',')]
+    processed_keywords = ', '.join(keywords_list)
+
     business = Business(
         name=name,
-        # Store the hours as a dictionary or JSON, or use separate fields in your model
         hours={
             "monday": hours_monday,
             "tuesday": hours_tuesday,
@@ -193,16 +195,16 @@ def add_business(request):
         },
         image=image,
         street_1=street_1,
-        Street_2=street_2,
+        street_2=street_2,
         city=city,
         state=state,
         zip_code=zip_code,
         category=category,
-        owner=request.user
+        owner=request.user,
+        keywords=processed_keywords  # Use the processed keywords
     )
     business.save()
 
-    # Update user profile to indicate they are a business owner
     if request.user.email.endswith('.edu'):
         user_profile = UserProfile.objects.get(user=request.user)
         user_profile.business_owner = True
