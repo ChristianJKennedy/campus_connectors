@@ -44,6 +44,10 @@
                         <div class="review-content">
                             <form method="post" enctype="multipart/form-data">
                                 {% csrf_token %}
+                                
+                                <!-- Enables redirect to the business page after editing a review --> !>
+                                <input type="hidden" name="business_id" value="{{ review.business.id }}">
+
                                 <h1 class="review-title">Title</h1>
                                 <p class="new-review-container title">{{ form.title }}</p>
                                 <h1 class="review-title">Review</h1>
