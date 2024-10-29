@@ -23,7 +23,7 @@ def search_results(request):
                       Q(city__icontains=term) | 
                       Q(zip_code__icontains=term) |
                       Q(street_1__icontains=term) |
-                      Q(Street_2__icontains=term) |
+                      Q(street_2__icontains=term) |
                       Q(keywords__icontains=term))
 
         # Filter businesses based on the combined query
