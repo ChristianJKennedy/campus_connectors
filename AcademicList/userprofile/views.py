@@ -161,7 +161,14 @@ def remove_business(request):
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
-    hours = request.POST['hours']
+    # Get hours for each day
+    hours_monday = request.POST.get('hours_monday')
+    hours_tuesday = request.POST.get('hours_tuesday')
+    hours_wednesday = request.POST.get('hours_wednesday')
+    hours_thursday = request.POST.get('hours_thursday')
+    hours_friday = request.POST.get('hours_friday')
+    hours_saturday = request.POST.get('hours_saturday')
+    hours_sunday = request.POST.get('hours_sunday')
     image = request.FILES['image']
     street_1 = request.POST['street_1']
     street_2 = request.POST['Street_2']
@@ -171,10 +178,19 @@ def add_business(request):
     category_id = request.POST['category']
     category = Categories.objects.get(id=category_id)
 
-    # creating a business object
+    # Creating a business object with multiple hours for each day
     business = Business(
         name=name,
-        hours=hours,
+        # Store the hours as a dictionary or JSON, or use separate fields in your model
+        hours={
+            "monday": hours_monday,
+            "tuesday": hours_tuesday,
+            "wednesday": hours_wednesday,
+            "thursday": hours_thursday,
+            "friday": hours_friday,
+            "saturday": hours_saturday,
+            "sunday": hours_sunday,
+        },
         image=image,
         street_1=street_1,
         Street_2=street_2,
@@ -186,10 +202,12 @@ def add_business(request):
     )
     business.save()
 
+    # Update user profile to indicate they are a business owner
     if request.user.email.endswith('.edu'):
         user_profile = UserProfile.objects.get(user=request.user)
         user_profile.business_owner = True
         user_profile.save()
+
     
 
 def edit_profile(request):
