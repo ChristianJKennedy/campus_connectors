@@ -1,22 +1,35 @@
 from django.shortcuts import render, HttpResponse
 from main.models import Business, Review, ReviewReply, Categories, User
-# from django.db.models import Q, F, Value, FloatField
 from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
 
 def search_page(request):
     user = request.user
     categories = Categories.objects.all()
-    recommended_categories = categories [:8]
-    
+    recommended_categories = categories[:8]
     return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
-
 
 def search_results(request):
     if request.method == "POST":
         searched = request.POST['searched']
-
-        businesses = Business.objects.filter(Q(name__icontains=searched) | Q(city__icontains=searched) | Q(zip_code__icontains=searched))
-
+        
+        # Split the search terms for keywords
+        search_terms = searched.split(',')
+        
+        # Filter businesses based on the search terms
+        businesses = Business.objects.filter(
+            Q(name__icontains=searched) | 
+            Q(city__icontains=searched) | 
+            Q(zip_code__icontains=searched) |
+            Q(street_1__icontains=searched) |
+            Q(Street_2__icontains=searched) |
+            Q(keywords__icontains=searched)
+        )
+        
+        for term in search_terms:
+            businesses = businesses.filter(
+                Q(keywords__icontains=term.strip())
+            )
+        
         # Calculate the upvote/downvote ratio, replacing zero values with 1
         businesses = businesses.annotate(
             ratio=ExpressionWrapper(
@@ -29,7 +42,7 @@ def search_results(request):
                 output_field=FloatField()
             )
         ).order_by("-ratio")
-
+        
         return render(request, 'search/search_results.html', {'searched': searched, 'businesses': businesses})
     else:
         return HttpResponse("Page Not Found")

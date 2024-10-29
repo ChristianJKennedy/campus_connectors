@@ -79,6 +79,7 @@ class Business(models.Model):
     verified = models.BooleanField(default=False)
     category = models.ForeignKey(Categories, on_delete=models.CASCADE)
     owner = models.ForeignKey(User, related_name='businesses', on_delete=models.CASCADE)
+    keywords = models.CharField(max_length=255, blank=True, null=True)
 
     def __str__(self):
         return self.name
