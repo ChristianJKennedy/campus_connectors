@@ -13,22 +13,21 @@ def search_results(request):
         searched = request.POST['searched']
         
         # Split the search terms for keywords
-        search_terms = searched.split(',')
-        
-        # Filter businesses based on the search terms
-        businesses = Business.objects.filter(
-            Q(name__icontains=searched) | 
-            Q(city__icontains=searched) | 
-            Q(zip_code__icontains=searched) |
-            Q(street_1__icontains=searched) |
-            Q(Street_2__icontains=searched) |
-            Q(keywords__icontains=searched)
-        )
-        
+        search_terms = searched.split()
+
+        # Start with an empty Q object
+        query = Q()
+
         for term in search_terms:
-            businesses = businesses.filter(
-                Q(keywords__icontains=term.strip())
-            )
+            query &= (Q(name__icontains=term) | 
+                      Q(city__icontains=term) | 
+                      Q(zip_code__icontains=term) |
+                      Q(street_1__icontains=term) |
+                      Q(Street_2__icontains=term) |
+                      Q(keywords__icontains=term))
+
+        # Filter businesses based on the combined query
+        businesses = Business.objects.filter(query)
         
         # Calculate the upvote/downvote ratio, replacing zero values with 1
         businesses = businesses.annotate(
