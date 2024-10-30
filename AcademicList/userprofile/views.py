@@ -307,12 +307,22 @@ def edit_review(request, review_id):
 def confirm_delete_review(request, review_id):
     review = get_object_or_404(Review, id=review_id)
 
-    # Confirms and deletes a review, then redirects to business page or 'My Reviews' page
+    # Renders the confirm delete review page
+    if request.method == 'GET':
+        source = request.GET.get('source', 'userprofile')  # Default to user profile if no source
+        business_id = request.GET.get('business_id')
+        return render(request, 'confirm_delete_review.html', {
+            'review': review, 
+            'source': source,
+            'business_id': business_id
+        })
+
+    # Deletes the review
     if request.method == 'POST':
         review.delete()
+        source = request.POST.get('source')
         
         # Redirecting user to business page or userprofile page
-        source = request.POST.get('source')
         if source == 'business':
             business_id = request.POST.get('business_id')
             return redirect('business_page', business_id=business_id)
@@ -320,7 +330,7 @@ def confirm_delete_review(request, review_id):
                 return redirect('my_reviews')
         return redirect('userprofile')
 
-    return render(request, 'confirm_delete_review.html', {'review': review})
+    return render('home')
 
 
 def logout_view(request):
