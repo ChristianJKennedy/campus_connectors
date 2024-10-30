@@ -281,15 +281,20 @@ def edit_review(request, review_id):
             # Deleting selected images
             images_to_delete = request.POST.getlist('images_to_delete')
             for image_id in images_to_delete:
-                image = ReviewImage.objects.filter(id=image_id, review=review)
-                image.delete()
+                ReviewImage.objects.filter(id=image_id, review=review).delete()
 
             # Handling new images
             new_images = request.FILES.getlist('new_images')
             for image in new_images:
                 ReviewImage.objects.create(review=review, image=image)
+            
+            # Redirecting user to business page or userprofile page
+            source = request.GET.get('source')
+            if source == 'business':
+                business_id = request.POST.get('business_id')
+                return redirect('business_page', business_id=business_id)
+            return redirect('userprofile')
 
-            return redirect('my_reviews')
     else:
         form = ReviewForm(instance=review)
 
@@ -301,6 +306,18 @@ def edit_review(request, review_id):
     
 def confirm_delete_review(request, review_id):
     review = get_object_or_404(Review, id=review_id)
+
+    # Confirms and deletes a review, then redirects to business page or 'My Reviews' page
+    if request.method == 'POST':
+        review.delete()
+        
+        # Redirecting user to business page or userprofile page
+        source = request.POST.get('source')
+        if source == 'business':
+            business_id = request.POST.get('business_id')
+            return redirect('business_page', business_id=business_id)
+        return redirect('userprofile')
+
     return render(request, 'confirm_delete_review.html', {'review': review})
 
 
