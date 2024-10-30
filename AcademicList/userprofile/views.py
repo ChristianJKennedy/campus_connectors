@@ -286,11 +286,12 @@ def edit_review(request, review_id):
             for image in new_images:
                 ReviewImage.objects.create(review=review, image=image)
             
-            # Redirecting user to business page
-            business_id = request.POST.get('business_id')
-            if business_id:
+            # Redirecting user to business page or userprofile page
+            source = request.GET.get('source')
+            if source == 'business':
+                business_id = request.POST.get('business_id')
                 return redirect('business_page', business_id=business_id)
-            return redirect('my_reviews')
+            return redirect('userprofile')
 
     else:
         form = ReviewForm(instance=review)
@@ -308,10 +309,12 @@ def confirm_delete_review(request, review_id):
     if request.method == 'POST':
         review.delete()
         
-        business_id = request.POST.get('business_id')
-        if business_id:
+        # Redirecting user to business page or userprofile page
+        source = request.POST.get('source')
+        if source == 'business':
+            business_id = request.POST.get('business_id')
             return redirect('business_page', business_id=business_id)
-        return redirect('my_reviews')
+        return redirect('userprofile')
 
     return render(request, 'confirm_delete_review.html', {'review': review})
 

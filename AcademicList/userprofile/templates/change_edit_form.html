@@ -9,7 +9,7 @@
     <img class="modal-content" id="img01">
   </div>
 
-  <script>
+<script>
 
     var modal = document.getElementById("myModal");
     
@@ -18,15 +18,37 @@
       modal.style.display = "block";
       modalImg.src = imageSrc;
     }
-    
-    var span = document.getElementsByClassName("close")[0];
-    
+        
     window.onclick = function(event) {
         if (event.target == modal) {
                 modal.style.display = "none";
-            }
-          }
-    </script>  
+        }
+    }
+
+    // Update and preview file names on selection
+    function updateFileNameDisplay() {
+        var fileInput = document.getElementById('file-upload');
+        var fileNameDisplay = document.getElementById('file-name-display');
+        var previewContainer = document.getElementById('image-preview');
+        
+        if (fileInput.files.length > 0) {
+            fileNameDisplay.textContent = 'File(s) Selected: ' + Array.from(fileInput.files).map(file => file.name).join(', ');
+            
+            // Clear previous previews
+            previewContainer.innerHTML = '';
+            Array.from(fileInput.files).forEach(file => {
+                const imgPreview = document.createElement('img');
+                imgPreview.src = URL.createObjectURL(file);
+                imgPreview.classList.add('preview-image');
+                previewContainer.appendChild(imgPreview);
+            });
+        } else {
+            fileNameDisplay.textContent = '';
+            previewContainer.innerHTML = ''; // Clear previews if no files selected
+        }
+    }
+</script>
+
     <h1 class="title-reviews">Edit Review</h1>
     <div class="slice">
         <div class="slice-container">
@@ -45,7 +67,7 @@
                             <form method="post" enctype="multipart/form-data">
                                 {% csrf_token %}
                                 
-                                <!-- Enables redirect to the business page after editing a review --> !>
+                                <!-- Enables redirect to the business page after editing a review -->
                                 <input type="hidden" name="business_id" value="{{ review.business.id }}">
 
                                 <h1 class="review-title">Title</h1>
@@ -56,18 +78,26 @@
                                     <div class="grid-review">
                                         {% for image in review.images.all %}
                                             <div class="review-image">
-                                                <img src="{{ image.image.url }}" onclick="openModal(this.src)" width="500">
+                                                <img src="{{ image.image.url }}" onclick="openModal(this.src)" width="500" class="preview-image">
                                                 <input type="checkbox" name="images_to_delete" value="{{ image.id }}" id="delete-image-{{ image.id }}" class="delete-image-checkbox">
                                                 <label for="delete-image-{{ image.id }}" class="delete-label">Delete</label>
                                             </div>
                                         {% endfor %}
                                     </div>
-                                    <input type="file" name="new_images" id="file-upload" class="file-upload-input" hidden multiple>
+
+                                    <!-- Preview images to be uploaded -->
+                                    <div id="image-preview" class="grid-review"></div>
+
+                                    <!-- File Upload and selected file names display-->
+                                    <input type="file" name="new_images" id="file-upload" class="file-upload-input" hidden multiple onchange="updateFileNameDisplay()">
                                     <label for="file-upload" class="btn-small-review">
                                         <h1 class="btn-text-small">Choose Files</h1>
                                     </label>
+                                    <span class="review-title" id="file-name-display"></span>
                                 </div>
-                                <button type="submit" class="btn-small"> <h1 class="btn-text-small">Save</h1> </button>
+                                <button type="submit" class="btn-small">
+                                    <h1 class="btn-text-small">Save</h1>
+                                </button>
                             </form>
                         </div>
                     </div>
