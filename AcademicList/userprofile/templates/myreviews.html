@@ -84,11 +84,12 @@
                         </div>
                     </div>
                     <div class="review-card-footer">
-                        <a href="{% url 'edit_review' review.id %}" class="btn-small">
+                        <a href="{% url 'edit_review' review.id %}?source=my_reviews" class="btn-small">
                             <h1 class="btn-text-small">Edit</h1>
                         </a>
                         <form action="{% url 'confirm_delete_review' review.id %}" method="post" class = 'btn-form-delete'>
                             {% csrf_token %}
+                            <input type="hidden" name="source" value="my_reviews">
                             <button type="submit" class="btn-small btn-delete">
                                 <h1 class="btn-text-small">Delete</h1>
                             </button>

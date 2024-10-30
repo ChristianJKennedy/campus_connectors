@@ -291,6 +291,8 @@ def edit_review(request, review_id):
             if source == 'business':
                 business_id = request.POST.get('business_id')
                 return redirect('business_page', business_id=business_id)
+            elif source == 'my_reviews':
+                return redirect('my_reviews')
             return redirect('userprofile')
 
     else:
@@ -314,6 +316,8 @@ def confirm_delete_review(request, review_id):
         if source == 'business':
             business_id = request.POST.get('business_id')
             return redirect('business_page', business_id=business_id)
+        elif source == 'my_reviews':
+                return redirect('my_reviews')
         return redirect('userprofile')
 
     return render(request, 'confirm_delete_review.html', {'review': review})
