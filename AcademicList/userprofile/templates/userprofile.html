@@ -121,13 +121,13 @@
                             <a href="{% url 'edit_review' review.id %}?source=profile" class="btn-small">
                               <h1 class="btn-text-small">Edit</h1>
                             </a>
-                            <form action="{% url 'confirm_delete_review' review.id %}" method="post" class="btn-form-delete" style="display: inline;">
+                            <form action="{% url 'confirm_delete_review' review.id %}" method="get" class="btn-form-delete">
                               {% csrf_token %}
                               <input type="hidden" name="source" value="profile">
                               <button type="submit" class="btn-small btn-delete">
                                   <h1 class="btn-text-small">Delete</h1>
                               </button>
-                          </form>
+                            </form>       
                         {% endif %}
                       </div>
 
