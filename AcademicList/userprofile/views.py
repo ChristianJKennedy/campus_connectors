@@ -330,7 +330,7 @@ def confirm_delete_review(request, review_id):
                 return redirect('my_reviews')
         return redirect('userprofile')
 
-    return render('home')
+    return render(request, 'confirm_delete_review.html', {'review': review})
 
 
 def logout_view(request):
