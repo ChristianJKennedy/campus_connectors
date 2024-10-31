@@ -1,15 +1,19 @@
 :root {
-    /* --off-white: #d8d8d8; */
-    --tiger-blue: #003087;
-
+    --tiger-blue: #243642;
     --off-white: #FFFAF0;
     --white: #ffffff;
-    /* --tiger-blue: #E6F4E6; From website */
-    --tiger-blue-2: #7BAF7B; /*From website */
+    --tiger-blue-2: #387478; 
     --univ-gray: #888487;
     --secondary-blue: #00498f;
     --secondary-blue-2: #00A8E0;
     --black: #000000;
+
+    /* color patel colors */
+    --midnight: #243642;
+    --teal: #387478;
+    --sage: #629584;
+    --light-green: #E2F1E7;
+
 }
 
 .section {
@@ -18,7 +22,7 @@
   }
   
   .section1 {
-    background-color: #E6F7E6; 
+    background-color: var(--light-green); 
     height: 75vh;
   }
   
