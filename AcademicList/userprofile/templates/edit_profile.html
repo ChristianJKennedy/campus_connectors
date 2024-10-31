@@ -14,11 +14,7 @@ form includes a CSRF token and a button to submit the form.
 <div class="slice">
     <div class="slice-container">
       <div class="edit-container">
-        {% if user.userprofile.image %}
-          <img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="edit-img">
-        {% else %}
-          <img src="{% static 'icons/Profile.svg' %}" alt="{{ user.username }}" loading="lazy" class="edit-img">
-        {% endif %}
+        <img id="profile-preview" src="{% if user.userprofile.image %}{{ user.userprofile.image.url }}{% else %}{% static 'icons/Profile.svg' %}{% endif %}" alt="{{ user.username }}" loading="lazy" class="edit-img">
 
         <form method="POST" enctype="multipart/form-data" class=""> 
           {% csrf_token %}
@@ -113,4 +109,14 @@ form includes a CSRF token and a button to submit the form.
       </div>
     </div>
   </div>
+
+  <!-- instant image preview -->
+    <script>
+      document.getElementById('{{ profile_form.image.id_for_label }}').onchange = function(event) {
+        const [file] = event.target.files;
+        if (file) {
+          document.getElementById('profile-preview').src = URL.createObjectURL(file);
+        }
+      };
+  </script>
 {% endblock %} 
