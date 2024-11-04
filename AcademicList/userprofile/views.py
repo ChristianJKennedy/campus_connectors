@@ -161,28 +161,47 @@ def remove_business(request):
 # add_business function to add a business
 def add_business(request):
     name = request.POST['business_name']
-    hours = request.POST['hours']
+    hours_monday = request.POST.get('hours_monday')
+    hours_tuesday = request.POST.get('hours_tuesday')
+    hours_wednesday = request.POST.get('hours_wednesday')
+    hours_thursday = request.POST.get('hours_thursday')
+    hours_friday = request.POST.get('hours_friday')
+    hours_saturday = request.POST.get('hours_saturday')
+    hours_sunday = request.POST.get('hours_sunday')
     image = request.FILES['image']
     street_1 = request.POST['street_1']
-    street_2 = request.POST['Street_2']
+    street_2 = request.POST.get('street_2', '')
     city = request.POST['city']
     state = request.POST['state']
     zip_code = request.POST['zip_code']
     category_id = request.POST['category']
     category = Categories.objects.get(id=category_id)
+    keywords = request.POST['keywords']
 
-    # creating a business object
+    # Process keywords to ensure they have a space after each comma
+    keywords_list = [keyword.strip() for keyword in keywords.split(',')]
+    processed_keywords = ', '.join(keywords_list)
+
     business = Business(
         name=name,
-        hours=hours,
+        hours={
+            "monday": hours_monday,
+            "tuesday": hours_tuesday,
+            "wednesday": hours_wednesday,
+            "thursday": hours_thursday,
+            "friday": hours_friday,
+            "saturday": hours_saturday,
+            "sunday": hours_sunday,
+        },
         image=image,
         street_1=street_1,
-        Street_2=street_2,
+        street_2=street_2,
         city=city,
         state=state,
         zip_code=zip_code,
         category=category,
-        owner=request.user
+        owner=request.user,
+        keywords=processed_keywords  # Use the processed keywords
     )
     business.save()
 
@@ -190,6 +209,7 @@ def add_business(request):
         user_profile = UserProfile.objects.get(user=request.user)
         user_profile.business_owner = True
         user_profile.save()
+
     
 
 def edit_profile(request):
@@ -261,15 +281,22 @@ def edit_review(request, review_id):
             # Deleting selected images
             images_to_delete = request.POST.getlist('images_to_delete')
             for image_id in images_to_delete:
-                image = ReviewImage.objects.filter(id=image_id, review=review)
-                image.delete()
+                ReviewImage.objects.filter(id=image_id, review=review).delete()
 
             # Handling new images
             new_images = request.FILES.getlist('new_images')
             for image in new_images:
                 ReviewImage.objects.create(review=review, image=image)
+            
+            # Redirecting user to business page or userprofile page
+            source = request.GET.get('source')
+            if source == 'business':
+                business_id = request.POST.get('business_id')
+                return redirect('business_page', business_id=business_id)
+            elif source == 'my_reviews':
+                return redirect('my_reviews')
+            return redirect('userprofile')
 
-            return redirect('my_reviews')
     else:
         form = ReviewForm(instance=review)
 
@@ -281,6 +308,30 @@ def edit_review(request, review_id):
     
 def confirm_delete_review(request, review_id):
     review = get_object_or_404(Review, id=review_id)
+
+    # Renders the confirm delete review page
+    if request.method == 'GET':
+        source = request.GET.get('source', 'userprofile')  # Default to user profile if no source
+        business_id = request.GET.get('business_id')
+        return render(request, 'confirm_delete_review.html', {
+            'review': review, 
+            'source': source,
+            'business_id': business_id
+        })
+
+    # Deletes the review
+    if request.method == 'POST':
+        review.delete()
+        source = request.POST.get('source')
+        
+        # Redirecting user to business page or userprofile page
+        if source == 'business':
+            business_id = request.POST.get('business_id')
+            return redirect('business_page', business_id=business_id)
+        elif source == 'my_reviews':
+                return redirect('my_reviews')
+        return redirect('userprofile')
+
     return render(request, 'confirm_delete_review.html', {'review': review})
 
 

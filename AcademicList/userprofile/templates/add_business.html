@@ -2,10 +2,13 @@
 {% load static %}
 {% block content %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Business</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">  <!-- Link to your CSS file -->
 </head>
 
 <body>
@@ -27,9 +30,34 @@
                     <input type="text" name="business_name" id="business_name" class="form-control" required>
                 </div>
 
+                <h3>Business Hours:</h3>
                 <div class="form-field">
-                    <label for="hours">Business Hours:</label>
-                    <input type="text" name="hours" id="hours" class="form-control" required>
+                    <label for="hours_monday">Monday:</label>
+                    <input type="text" name="hours_monday" id="hours_monday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_tuesday">Tuesday:</label>
+                    <input type="text" name="hours_tuesday" id="hours_tuesday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_wednesday">Wednesday:</label>
+                    <input type="text" name="hours_wednesday" id="hours_wednesday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_thursday">Thursday:</label>
+                    <input type="text" name="hours_thursday" id="hours_thursday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_friday">Friday:</label>
+                    <input type="text" name="hours_friday" id="hours_friday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_saturday">Saturday:</label>
+                    <input type="text" name="hours_saturday" id="hours_saturday" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="hours_sunday">Sunday:</label>
+                    <input type="text" name="hours_sunday" id="hours_sunday" class="form-control" required>
                 </div>
 
                 <div class="form-field">
@@ -71,6 +99,11 @@
                     </select>
                 </div>
 
+                <div class="form-field">
+                    <label for="keywords">Keywords (separated by commas):<label>
+                    <input type="text" name="keywords" id="keywords" class="form-control">
+                </div>
+                
                 <button type="submit" name="add_business" class="form-submit">Add Business</button>
             </form>
             {% endif %}
@@ -80,7 +113,6 @@
             <ul class="">
                 {% for business in businesses %}
                 <li class="business-list">
-                    <!-- {{ business.name }} -->
                     <a href="{% url 'business_page' business.id %}">{{ business.name }}</a>
 
                     <form method="post" class="" action="{% url 'remove_business' %}">

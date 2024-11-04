@@ -114,6 +114,23 @@
                               </div>
                           </div>
                       </div>
+
+                      <!-- Edit and delete buttons -->
+                      <div class="review-card-footer">
+                        {% if user == review.user %}
+                            <a href="{% url 'edit_review' review.id %}?source=profile" class="btn-small">
+                              <h1 class="btn-text-small">Edit</h1>
+                            </a>
+                            <form action="{% url 'confirm_delete_review' review.id %}" method="get" class="btn-form-delete">
+                              {% csrf_token %}
+                              <input type="hidden" name="source" value="profile">
+                              <button type="submit" class="btn-small btn-delete">
+                                  <h1 class="btn-text-small">Delete</h1>
+                              </button>
+                            </form>       
+                        {% endif %}
+                      </div>
+
                       {% for reply in review.review_replies.all %}
                       <div class="review-container reply">
                         <div class="review-account">
