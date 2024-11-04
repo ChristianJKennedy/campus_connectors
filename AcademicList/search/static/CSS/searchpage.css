@@ -23,7 +23,7 @@
   
   .section1 {
     background-color: var(--light-green); 
-    height: 75vh;
+    height: 80vh;
   }
   
   .section2 {
@@ -727,7 +727,7 @@ button.downvote-icon:hover {
 
 
 .category-card {
-    height: 50%;
+    height: 90%;
     /* width: 200px; */
     width: 100%;
     background-color: #fff;
@@ -767,7 +767,7 @@ button.downvote-icon:hover {
     text-align: center;
     margin-top: 0;
     margin-bottom: 0;
-    font-size: 30px;
+    font-size: 20px;
 }
 
 /* Dropdown Button to match the original "My Account" button styles */
@@ -909,6 +909,7 @@ button.downvote-icon:hover {
     border: 1px solid #d3d3d3; 
     border-radius: 5px; 
     transition: background-color 0.3s, color 0.3s; 
+
     }
     
     .category-box:hover,

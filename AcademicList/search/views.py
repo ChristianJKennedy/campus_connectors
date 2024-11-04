@@ -8,6 +8,8 @@ def search_page(request):
     recommended_categories = categories[:8]
     return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
 
+
+
 def search_results(request):
     if request.method == "POST":
         searched = request.POST['searched']
@@ -45,8 +47,4 @@ def search_results(request):
         return render(request, 'search/search_results.html', {'searched': searched, 'businesses': businesses})
     else:
         return HttpResponse("Page Not Found")
-<<<<<<< HEAD
 
-
-=======
->>>>>>> 62c76080ec7a9d7e6f7b4a6596986183e190bb81
