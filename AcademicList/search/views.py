@@ -7,6 +7,7 @@ def search_page(request):
     user = request.user
     categories = Categories.objects.all()
     recommended_categories = categories [:8]
+
     
     return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
 
@@ -33,3 +34,5 @@ def search_results(request):
         return render(request, 'search/search_results.html', {'searched': searched, 'businesses': businesses})
     else:
         return HttpResponse("Page Not Found")
+
+
