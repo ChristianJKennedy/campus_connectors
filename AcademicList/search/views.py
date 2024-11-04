@@ -1,6 +1,8 @@
 from django.shortcuts import render, HttpResponse
 from main.models import Business, Review, ReviewReply, Categories, User
 from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
+from django.http import JsonResponse
+import json
 
 def search_page(request):
     user = request.user
@@ -9,6 +11,22 @@ def search_page(request):
     return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
 
 
+def feedback_form(request):
+    # Logic to handle feedback form submission
+    return render(request, 'feedback_form.html')
+
+
+def feedback_submit(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        rating = data.get('rating')
+        dislike = data.get('dislike')
+        suggestions = data.get('suggestions')
+        
+        # Here you would typically save the feedback to the database or perform other logic
+        
+        return JsonResponse({'status': 'success'})
+    return JsonResponse({'status': 'failed'}, status=400)
 
 def search_results(request):
     if request.method == "POST":

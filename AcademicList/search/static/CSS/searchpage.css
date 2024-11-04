@@ -929,19 +929,19 @@ button.downvote-icon:hover {
 
 /* Header styling */
 #feedback-form-modal .modal-header {
-    background-color: #7BAF7B; /* Footer color you selected for complement */
+    background-color: var(--sage); /* Footer color you selected for complement */
     color: white;
     padding: 1rem 1.5rem;
     border-bottom: none;
 }
 
 #feedback-form-modal .modal-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
 #feedback-form-modal .btn-close {
-    color: white;
+    color: var(--black);
 }
 
 /* Modal body styling */
@@ -1015,6 +1015,24 @@ button.downvote-icon:hover {
 
 #feedback-form-modal .btn-primary:hover {
     background-color: #6e9d6e;
+}
+
+#feedback-button {
+    position: fixed; /* Makes the button fixed in the viewport */
+    right: 20px;     /* Distance from the right edge */
+    bottom: 20px;    /* Distance from the bottom edge */
+    background-color: var(--light-green); /* Green background */
+    color: white;    /* White text */
+    padding: 15px;   /* Some padding */
+    border-radius: 5px; 
+    text-align: center; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+    z-index: 1000;   
+    transition: background-color 0.3s; 
+}
+
+#feedback-button:hover {
+    background-color: var(--light-green); /* Darker green on hover */
 }
 
 #map-container {
