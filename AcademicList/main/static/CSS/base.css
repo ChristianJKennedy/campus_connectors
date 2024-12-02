@@ -461,7 +461,7 @@ button.upvote-icon:hover {
 }
 
 .reviewupvotes {
-  color: #fff;
+  color: #629584;
   margin-top: 0;
   margin-bottom: 20px;
   font-size: 30px;
@@ -527,7 +527,7 @@ button.downvote-icon:hover {
 }
 
 .reviewdownvotes {
-  color: #fff;
+  color: #629584;
   margin-top: 0;
   margin-bottom: 20px;
   font-size: 30px;
@@ -584,7 +584,7 @@ button.downvote-icon:hover {
 
 .info-review-card {
   width: 90%;
-  background-color: var(--tiger-blue);
+  background-color: white;
   border-radius: 25px;
   flex-direction: row;
   align-items: center;
@@ -722,7 +722,7 @@ textarea {
 .btn-small {
   width: 200px;
   height: 50px;
-  background-color: #fff;
+  background-color: white;
   border-radius: 15px;
   justify-content: center;
   align-items: center;
@@ -734,7 +734,7 @@ textarea {
 .btn-small-review {
   width: 200px;
   height: 50px;
-  background-color: #fff;
+  background-color: white;
   border-radius: 15px;
   justify-content: center;
   align-items: center;
@@ -818,25 +818,26 @@ button.btn-small-deleteprofile:hover {
 }
 
 .btn-text-small {
-  color: var(--tiger-blue);
+  color: #243642;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 30px;
 }
 
 .delete-label {
-  color: white;
+  color: #629584;
 }
 
 .btn-text-small-delete {
-  color: #fff;
+  color: black;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 30px;
+  font-weight: bold;
 }
 
 .btn-edit, .btn-delete {
-  background-color: #fff; 
+  background-color: #629584; 
   border-radius: 15px; 
   border: none; 
   box-shadow: none; 
@@ -850,7 +851,7 @@ button.btn-small-deleteprofile:hover {
 }
 
 .btn-edit:hover, .btn-delete:hover {
-  background-color: #f8f8f8; 
+  background-color: #629584; 
 }
 
 .review-container {
@@ -887,7 +888,7 @@ button.btn-small-deleteprofile:hover {
 
 .reviewaccname {
   font-size: 20px;
-  color: #fff;
+  color: #387478;
   justify-content: center;
   align-items: center;
   margin-top: 0;
@@ -912,7 +913,7 @@ button.btn-small-deleteprofile:hover {
 
 .review-author-link {
   font-size: 20px;
-  color: #fff; 
+  color: #387478; 
   justify-content: center;
   align-items: center;
   margin-top: 0;
@@ -922,7 +923,7 @@ button.btn-small-deleteprofile:hover {
 }
 
 .review-author-link:hover {
-  color: #cccccc; 
+  color: #387478; 
 }
 
 .review-content {
@@ -942,7 +943,7 @@ button.btn-small-deleteprofile:hover {
 
 .business-name {
   font-size: 1.4rem; 
-  color: #ffffff; 
+  color: #387478; 
   font-weight: bold; 
   letter-spacing: 0.5px;
   text-decoration: underline;
@@ -953,22 +954,23 @@ button.btn-small-deleteprofile:hover {
 }
 
 .business-name:hover {
-  color: #ffffff; 
+  color: #387478; 
   text-decoration: underline; 
   transform: scale(1.05); 
 }
 
 .review-title {
   font-size: 2.0rem;
-  color: #fff;
+  color: #387478;
   font-weight: bold; 
   margin-bottom: 10px;
-  letter-spacing: 0.7px; 
+  letter-spacing: 0.7px;
+  margin-top: 15px; 
 }
 
 .review {
   width: 100%;
-  color: #fff;
+  color: #387478;
   word-break: break-all;
   font-size: 20px;
   line-height: 30px;
@@ -1291,7 +1293,6 @@ input, form-check-input {
   width: 50%; 
   padding: 10px;
   margin-bottom: 20px;
-  border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
   display: block;
@@ -1319,10 +1320,12 @@ input, form-check-input {
   border-radius: 4px;
   cursor: pointer;
   display: block;
+  background-color: #629584;
 }
 
 .form-button:hover {
-  background-color: #ddd; 
+  transform: scale(1.05); 
+
 }
 
 .link {
@@ -1482,7 +1485,7 @@ input:focus {
   position: absolute;
   top: 0;
   right: 0;
-  color: white;
+  color: #387478;
   margin-right: 0px;
   margin-top: -100px;
   font-size: larger;
@@ -1506,7 +1509,7 @@ input:focus {
 
 .sort-select {
   font-size: 1em;
-  color: var(--tiger-blue);
+  color: #387478;
   background-color: #ffffff;
   border: none;
   padding: 10px;
@@ -1517,7 +1520,7 @@ input:focus {
 
 .sort-button {
   font-size: 1em;
-  color: var(--tiger-blue);
+  color: #387478;
   background-color: #ffffff;
   border: none;
   padding: 10px;
