@@ -13,67 +13,154 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
+
+<body class="body">
+  <div class="navbar">
+    <div class="navbar-elements">
+      
+      <!-- Logo -->
+      <a href="/" class="navlogo">
+        <div class="navlogo-backdrop">
+          <h1 class="logo">"Academics List"</h1>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <div class="home-links">
+        <div class="links">
+          <ul role="list" class="list">
+            <li class="list-item">
+              <a href="{% url 'contact' %}" class="link">Contact us</a>
+            </li>
+            <li class="list-item">
+              <a href="{% url 'about_us' %}" class="link">About us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Account -->
+      {% if user.is_authenticated %}
+        <div class="navaccount">
+          <div class="navaccount-backdrop dropdown">
+            <button class="dropbtn">
+              {% if user.userprofile.image %}
+                <img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
+              {% else %}
+                <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+              {% endif %}
+              My Account
+            </button>
+            <div class="dropdown-content">
+              <a href="/userprofile">View Profile</a> 
+              <a href="{% url 'edit_profile' %}">Edit Profile</a>
+              <a href="{% url 'account_settings' %}">Account Settings</a>
+              <a href="/myreviews">My Reviews</a>
+              <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Sign Out</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="navaccount">
+          <div class="navaccount-backdrop">
+            <a href="/login" class="navaccount-text">
+              <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+              <h1 class="my-account login">Log in</h1>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Main Content Section (For page-specific content) -->
+  <div class="section section2">
+    {% block content %}
+      <!-- Content block for extending pages -->
+    {% endblock %}
+  </div>
+
+  <!-- Footer Section -->
+  <div class="footer">
+    <div class="links">
+      <ul role="list" class="list">
+        <li class="list-item">
+          <a href="{% url 'contact' %}" class="link">Contact us</a>
+        </li>
+        <li class="list-item">
+          <a href="{% url 'about_us' %}" class="link">About us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+{% comment %}
 <body class="body">
   <!-- Navbar -->
-  <div class="section section1">
-    <div class="navbar">
-        <div class="navbar-elements">
-            <!-- Logo -->
-            <a href="/" class="navlogo">
-                <div class="navlogo-backdrop">
-                    <h1 class="logo">"Academics List"</h1>
-                </div>
-            </a>
+  <div class="navbar">
+      <div class="navbar-elements">
+          <!-- Logo -->
+          <a href="/" class="navlogo">
+              <div class="navlogo-backdrop">
+                  <h1 class="logo">"Academics List"</h1>
+              </div>
+          </a>
 
-            <!-- Links -->
-            <div class="home-links">
-                <div class="links">
-                    <ul role="list" class="list">
-                        <li class="list-item">
-                            <a href="{% url 'contact' %}" class="link">Contact us</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="{% url 'about_us' %}" class="link">About us</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+          <!-- Links -->
+          <div class="home-links">
+              <div class="links">
+                  <ul role="list" class="list">
+                      <li class="list-item">
+                          <a href="{% url 'contact' %}" class="link">Contact us</a>
+                      </li>
+                      <li class="list-item">
+                          <a href="{% url 'about_us' %}" class="link">About us</a>
+                      </li>
+                  </ul>
+              </div>
+          </div>
 
-            <!-- Account -->
-            {% if user.is_authenticated %}
-            <div class="navaccount">
-                <div class="navaccount-backdrop dropdown">
-                    <button class="dropbtn">
-                        {% if user.userprofile.image %}
-                        <img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
-                        {% else %}
-                        <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
-                        {% endif %}
-                        My Account
-                    </button>
-                    <div class="dropdown-content">
-                        <a href="/userprofile">View Profile</a> 
-                        <a href="{% url 'edit_profile' %}">Edit Profile</a>
-                        <a href="{% url 'account_settings' %}">Account Settings</a>
-                        <a href="/myreviews">My Reviews</a>
-                        <form action="{% url 'logout' %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit">Sign Out</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            {% else %}
-            <div class="navaccount">
-                <div class="navaccount-backdrop">
-                    <a href="/login" class="navaccount-text">
-                        <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
-                        <h1 class="my-account login">Log in</h1>
-                    </a>
-                </div>
-            </div>
-            {% endif %}
-        </div>
+          <!-- Account -->
+          {% if user.is_authenticated %}
+          <div class="navaccount">
+              <div class="navaccount-backdrop dropdown">
+                  <button class="dropbtn">
+                      {% if user.userprofile.image %}
+                      <img src="{{ user.userprofile.image.url }}" loading="lazy" alt="" class="navaccountimg">
+                      {% else %}
+                      <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+                      {% endif %}
+                      My Account
+                  </button>
+                  <div class="dropdown-content">
+                      <a href="/userprofile">View Profile</a> 
+                      <a href="{% url 'edit_profile' %}">Edit Profile</a>
+                      <a href="{% url 'account_settings' %}">Account Settings</a>
+                      <a href="/myreviews">My Reviews</a>
+                      <form action="{% url 'logout' %}" method="post">
+                          {% csrf_token %}
+                          <button type="submit">Sign Out</button>
+                      </form>
+                  </div>
+              </div>
+          </div>
+          {% else %}
+          <div class="navaccount">
+              <div class="navaccount-backdrop">
+                  <a href="/login" class="navaccount-text">
+                      <img src="{% static 'icons/Profile.svg' %}" loading="lazy" alt="" class="navaccountimg login">
+                      <h1 class="my-account login">Log in</h1>
+                  </a>
+              </div>
+          </div>
+          {% endif %}
       </div>
   </div>
 
@@ -103,6 +190,7 @@
 </body>
 
 </html>
+{% endcomment %}
  
 {% comment %}
 <!-- Background -->
@@ -113,7 +201,7 @@
           <div class="navbar-elements">
               <!-- Logo -->
               <a href="/" class="navlogo">
-                  <div class="navlogo-bacdrop">
+                  <div class="navlogo-backdrop">
                       <h1 class="logo">"Academics List"</h1>
                   </div>
               </a>
@@ -172,7 +260,7 @@
       </div>
 
 
-  <div class="section section1">
+  <div class="section section2">
       <!-- Content -->
       {% block content %}
 
@@ -181,21 +269,15 @@
       {% endblock %}
   </div>
     <!-- Footer -->
-    <div class="footer">
-      <div class="links">
-        <ul role="list" class="list">
-          <!--Contact us link-->
-          <li class="list-item">
-            <a href="{% url 'contact' %}" class="link">Contact us</a>
-          </li>
-        
-          <li class="list-item">
-            <a href="{% url 'about_us' %}" class="link">About us</a>
-          </li>
-        </ul>
-      </div>
+    <class="section section3">
+          <div class="footer">
+            <div class="links">
+              <a href="#" class="link">Copyright © 2023 Academics List </a>
+            </div>
+          </div>
+        </div>
+      </body>
     </div>
-  </div>
   <!-- Bootstrap JS (for functionality like dismissible alerts) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
