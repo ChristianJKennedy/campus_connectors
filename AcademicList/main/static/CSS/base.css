@@ -21,27 +21,6 @@ html, body {
   margin: 0;
 }
 
-.section {
-  flex: 1;  /*make footer stay at the bottom */
-  width: 100%;        /* Make each section span the full width */
-  height: 80vh;     
-}
-
-.section1 {
-  background-color: var(--light-green); 
-  height: flex;
-}
-
-.section2 {
-  background-color: var(--light-green); 
-  /* background-color: var(--off-white); Light beige */
-  height: flex;
-} 
-
-.section3 {
-  background-color: var(--white); 
-  height: 75vh;
-}
 
 .title {
   display: flex;
