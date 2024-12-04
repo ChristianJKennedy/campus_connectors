@@ -6,8 +6,8 @@
   <div class="slice-container">
     <div class="registration-container">
       <div class="registration-card">
-        <h1 class="reigistration-title">Sign-Up</h1>
-        <form method="post"  enctype="multipart/form-data" class="registration-fields">
+        <h1 class="reigistration-title">Sign Up</h1>
+        <form method="post" enctype="multipart/form-data" class="registration-fields">
             {% csrf_token %}
             <div id="userFormSection">
                 {% for field in user_form %}
@@ -22,14 +22,11 @@
                     </div> 
                 {% endfor %}
 
-                <div class="field-lable error">
-                <p>Your password must contain at least 8 characters.</p>
-                <p>Your password can’t be entirely numeric.</p>
-                <p>Your password can’t be too similar to your other personal information.</p>
-                <p>Your password can’t be a commonly used password.</p>
-                </div>
+                <div class="field-lable error" id="validationErrors" style="display: none;"></div>
 
-                <button type="button" class="registration-btn" onclick="toggleForms()"><h1 class="btn-text">Next</h1></button>
+                <button type="button" class="registration-btn" onclick="validateAndToggleForms()">
+                    <h1 class="btn-text">Next</h1>
+                </button>
             </div>
             <div id="profileFormSection" style="display:none;">
                 {% for field in profile_form %}
@@ -44,11 +41,15 @@
                     </div>
                 {% endfor %}
             </div>
-            <button class="registration-btn" type="submit" style="display:none;" id="submitBtn"> <h1 class="btn-text">Sign-up</h1> </button>
-            <button type="button" class="registration-btn" onclick="toggleForms()" style="display:none;" id="backBtn"><h1 class="btn-text">Back</h1> </button>
+            <button class="registration-btn" type="submit" style="display:none;" id="submitBtn"> 
+                <h1 class="btn-text">Sign Up</h1> 
+            </button>
+            <button type="button" class="registration-btn" onclick="toggleForms()" style="display:none;" id="backBtn">
+                <h1 class="btn-text">Back</h1> 
+            </button>
         </form>
         <div class="registration-footer">
-          <div class="registration-footer-text">Already have an account? <a class="registration-footer-text" href="{% url 'login' %}">Log in</a></div>
+          <div class="registration-footer-text">Already have an account? <a class="registration-footer-text" href="{% url 'login' %}">Log In</a></div>
           <div class="registration-footer-text"><a class="registration-footer-text" href="{% url 'password_reset' %}">Forgot Password</a></div>
         </div>
       </div>
@@ -57,54 +58,69 @@
 </div>
 
 <script>
-    function toggleForms() {
-        var userForm = document.getElementById('userFormSection');
-        var profileForm = document.getElementById('profileFormSection');
-        var submitBtn = document.getElementById('submitBtn');
-        var backBtn = document.getElementById('backBtn');
-        var errors = [];
-    
-        var emailField = document.querySelector('#userFormSection input[name="email"]');
-        var usernameField = document.querySelector('#userFormSection input[name="username"]');
-        var passwordField = document.querySelector('#userFormSection input[name="password1"]');
-        var passwordConfirmField = document.querySelector('#userFormSection input[name="password2"]');
-    
+    function validateAndToggleForms() {
+        const userForm = document.getElementById('userFormSection');
+        const profileForm = document.getElementById('profileFormSection');
+        const submitBtn = document.getElementById('submitBtn');
+        const backBtn = document.getElementById('backBtn');
+        const errorContainer = document.getElementById("validationErrors");
+
+        const emailField = document.querySelector('#userFormSection input[name="email"]');
+        const usernameField = document.querySelector('#userFormSection input[name="username"]');
+        const passwordField = document.querySelector('#userFormSection input[name="password1"]');
+        const passwordConfirmField = document.querySelector('#userFormSection input[name="password2"]');
+
+        let errors = [];
+
+        // Validation logic
         if (!emailField.value.endsWith('.edu')) {
-            errors.push('Email must end with .edu.');
+            errors.push("Email must end with .edu.");
         }
-    
+
         if (emailField.value.trim() === '') {
-            errors.push('Email is required.');
+            errors.push("Email is required.");
         }
         if (usernameField.value.trim() === '') {
-            errors.push('Username is required.');
+            errors.push("Username is required.");
         }
         if (passwordField.value.length < 8) {
-            errors.push('Password is too short. It must be at least 8 characters long.');
+            errors.push("Password must be at least 8 characters long.");
         }
         if (/^\d+$/.test(passwordField.value)) {
-            errors.push('Password cannot be entirely numeric.');
+            errors.push("Password cannot be entirely numeric.");
         }
         if (passwordField.value !== passwordConfirmField.value) {
-            errors.push('Passwords do not match.');
+            errors.push("Passwords do not match.");
         }
         if (passwordField.value === usernameField.value) {
-            errors.push('Password cannot contain username.');
+            errors.push("Password cannot contain username.");
         }
         if (passwordField.value.includes('password')) {
-            errors.push('Password cannot contain "password".');
+            errors.push("Password cannot contain 'password'.");
         }
-    
-        var errorContainer = document.querySelector('#userFormSection .field-lable.error');
+
+        // Display errors or proceed
         if (errors.length > 0) {
-            errorContainer.innerHTML = errors.join('<br>');
-            errorContainer.style.display = 'block';
-            return; // Prevent switching forms if there are errors
+            errorContainer.innerHTML = errors.join("<br>");
+            errorContainer.style.display = "block";
         } else {
-            errorContainer.innerHTML = '';
-            errorContainer.style.display = 'none';
+            errorContainer.innerHTML = "";
+            errorContainer.style.display = "none";
+
+            // Switch to the profile form section
+            userForm.style.display = 'none';
+            profileForm.style.display = 'block';
+            submitBtn.style.display = 'block';
+            backBtn.style.display = 'block';
         }
-    
+    }
+
+    function toggleForms() {
+        const userForm = document.getElementById('userFormSection');
+        const profileForm = document.getElementById('profileFormSection');
+        const submitBtn = document.getElementById('submitBtn');
+        const backBtn = document.getElementById('backBtn');
+
         if (userForm.style.display === 'none') {
             userForm.style.display = 'block';
             profileForm.style.display = 'none';
@@ -118,6 +134,5 @@
         }
     }
 </script>
-    
 
 {% endblock %}

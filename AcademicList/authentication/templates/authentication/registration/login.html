@@ -14,19 +14,19 @@
   <div class="slice-container">
     <div class="registration-container">
       <div class="registration-card">
-        <h1 class="reigistration-title">Log-in</h1>
+        <h1 class="reigistration-title">Log In</h1>
         <form method="post" class="registration-fields">
             {% csrf_token %}
             <div class="field-container">
-                <h1 class="field-lable">username</h1>
+                <h1 class="field-lable">Username</h1>
                 <div class="field-input"> {{ form.username }} </div>
             </div>
             <div class="field-container">
-                <h1 class="field-lable">password</h1>
+                <h1 class="field-lable">Password</h1>
                 <div class="field-input">{{ form.password }}</div>
             </div>
             <button class="registration-btn" type="submit">
-                <h1 class="btn-text">Log-in</h1>
+                <h1 class="btn-text">Log In</h1>
             </button>
         </form>
         <div class="registration-footer">
