@@ -1090,3 +1090,39 @@ object-fit: cover; /* Ensures the image covers the area */
 }
 
 
+
+
+/* Share Button Section Styling */
+.share-button-section {
+    text-align: center;
+    margin-top: 30px;
+  }
+  
+  .btn-share {
+    padding: 10px 20px;
+    background-color: var(--sage);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  
+  .social-media-buttons {
+    margin-top: 20px;
+  }
+  
+  .social-share-btn {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  
+  .social-share-btn:hover {
+    opacity: 0.8;
+  }

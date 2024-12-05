@@ -168,10 +168,12 @@
         <div id="map-container">
           <img src="../static/icons/temp_map.png" alt="Temp Map" id="temp_map">
         </div>
+
+        <!-- Share Button Section -->
+        <div class="share-button-section">
+          <button id="share-button" class="btn-share">Get Others Connected!</button>
+        </div>
       </div>
-
-
-
         
     <class="section section3">
           <div class="footer">
@@ -224,5 +226,19 @@
           console.error('Error:', error);
           alert('There was an error submitting your feedback.');
       });
+  });
+  document.getElementById('share-button').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Academics List',
+        url: window.location.href
+      }).then(() => {
+        console.log('Thanks for sharing!');
+      }).catch((error) => {
+        console.log('Error sharing:', error);
+      });
+    } else {
+      alert('Web Share API is not supported in your browser. You can still share via the buttons below.');
+    }
   });
 </script>
