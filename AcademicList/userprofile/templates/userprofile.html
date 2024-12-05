@@ -31,47 +31,89 @@
     </script>  
 
 <div class="slice">
-  <div class="slice-container">
-      <div class="info-card">
-          {% if user.userprofile.image != 'static/icons/Profile.svg' %}
-              <div class="card-img"><img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
-          {% else %}
-              <div class="card-img"><img src="static/icons/DarkProfile.svg" alt="{{ user.username }}" loading="lazy" class="cardimg"></div>
-          {% endif %}
-          <div class="infocard">
-              <h1 class="info name">{{ user.username }}</h1>
-              <h1 class="info label">Pronoun:</h1>
-              <h1 class="info pronoun">{{ user.userprofile.pronouns }}</h1>
-              <h1 class="info label">Tags:</h1>
-              <h1 class="info bio">{{ user.userprofile.tags }}</h1>
-              <h1 class="info label">Bio:</h1>
-              <h1 class="info bio">{{ user.userprofile.bio }}</h1>
-              <div class="btn-container"> 
-                  <a href="{{ user.userprofile.google_scholar_link }}"> <img src="{% static 'icons/google.png' %}" loading="lazy" alt="" class="social-logo"></a>
-                  <a href="{{ user.userprofile.linkedin_link }}"> <img src="{% static 'icons/linkedin.png' %}" loading="lazy" alt="" class="social-logo"></a>
-                  <a href="{{ user.userprofile.university_webpage }}"> <img src="{% static 'icons/link.png' %}" loading="lazy" alt="" class="social-logo"></a>
-              </div>
-              {% if is_owner %}
-              <div class="btn-container">
-                  <a href="/dashboard">
-                      <div class="btn-small">
-                          <h1 class="btn-text-small">Dashboard</h1>
-                      </div>
-                  </a>
-                  <a href="{% url 'edit_profile' %}">
-                      <div class="btn-small">
-                          <h1 class="btn-text-small">edit profile</h1>
-                      </div>
-                  </a>
-                  <form action="{% url 'logout' %}" method="post" style="display: inline;">
-                      {% csrf_token %}
-                      <button type="submit" class="btn btn-small btn-text-small" style="font-weight: bold; text-decoration: underline;">Log out</button>
-                  </form>
-              </div>
-              {% endif %}
-          </div>
-      </div>
-  </div>
+    <div class="slice-container">
+        <div class="info-card">
+
+            <!-- Profile Banner Section -->
+            <div class="profile-banner">
+                <div class="card-img">
+                    {% if user.userprofile.image and user.userprofile.image.url %}
+                        <img src="{{ user.userprofile.image.url }}" alt="{{ user.username }}" loading="lazy" class="cardimg">
+                    {% else %}
+                        <img src="{% static 'icons/DarkProfile.svg' %}" alt="{{ user.username }}" loading="lazy" class="cardimg">
+                    {% endif %}
+                </div>
+                <div class="profile-details">
+                    <h1 class="info name">{{ user.first_name }} {{ user.last_name }} <span class="pronouns">({{ user.userprofile.pronouns }})</span></h1>
+                    <p class="info username">@{{ user.username }}</p>
+                </div>
+                <div class="social-links">
+                    {% if user.userprofile.google_scholar_link %}
+                        <a href="{{ user.userprofile.google_scholar_link }}">
+                            <img src="{% static 'icons/google.png' %}" class="social-logo" alt="Google Scholar">
+                        </a>
+                    {% endif %}
+                    {% if user.userprofile.linkedin_link %}
+                        <a href="{{ user.userprofile.linkedin_link }}">
+                            <img src="{% static 'icons/linkedin.png' %}" class="social-logo" alt="LinkedIn">
+                        </a>
+                    {% endif %}
+                    {% if user.userprofile.university_webpage %}
+                        <a href="{{ user.userprofile.university_webpage }}">
+                            <img src="{% static 'icons/link.png' %}" class="social-logo" alt="University Webpage">
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Buttons under profile picture -->
+                {% if is_owner %}
+                <div class="profile-buttons">
+                    <a href="{% url 'edit_profile' %}" class="btn-edit-profile">Edit Profile</a>
+                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout-profile">Log Out</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Info Details Section -->
+            <div class="info-details">
+                <div class="info-column">
+                    <div class="info-section">
+                        <h3 class="info-header">Location</h3>
+                        <p class="info-content">
+                            {{ user.userprofile.city|default:"City not provided" }}, 
+                            {{ user.userprofile.state|default:"State not provided" }}
+                        </p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="info-header">Fields of Study</h3>
+                        <p class="info-content">{{ user.userprofile.field_of_study|default:"No fields of study provided" }}</p>
+                    </div>
+                    <div class="info-section">
+                        <h3 class="info-header">Tags</h3>
+                        <p class="info-content">{{ user.userprofile.tags|default:"No tags available" }}</p>
+                    </div>
+                </div>
+                <div class="info-column right-column">
+                    <div class="bio-section">
+                        <h3 class="info-header">Bio</h3>
+                        <p class="info-content">{{ user.userprofile.bio|default:"No bio provided" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if is_owner %}
+        <div class="btn-container">
+            <a href="/dashboard">
+                <div class="btn-small">
+                    <h1 class="btn-text-small">Dashboard</h1>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
       {% for review in user.reviews.all %}
