@@ -939,9 +939,15 @@ button.downvote-icon:hover {
     font-size: 1.5rem;
     font-weight: 600;
 }
-
-#feedback-form-modal .btn-close {
-    color: var(--black);
+#feedback-form-modal .modal-header .btn-close {
+    position: absolute; /* Use absolute positioning */
+    top: 10px; /* Adjust for some padding from the top */
+    right: 10px; /* Adjust for some padding from the right */
+    background: transparent; /* Remove any default background */
+    border: none; /* Remove any borders */
+    font-size: 1.5rem; /* Adjust the size of the X */
+    color: #333; /* Set the color of the X */
+    line-height: 1; /* Ensure proper alignment of the X */
 }
 
 /* Modal body styling */
@@ -952,20 +958,38 @@ button.downvote-icon:hover {
 #feedback-form-modal .form-group label {
     font-weight: 500;
     color: #333;
+    /* padding: 10px;
+    margin-top: 20px; */
 }
+
 
 #feedback-form-modal .form-control {
     border-radius: 5px;
     border: 1px solid #ccc;
     padding: 0.5rem;
     margin-top: 0.5rem;
+    margin-bottom: 1rem;
+
+}
+
+.rating-input-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-top: 10px;
 }
 
 /* Rating input styling */
 .rating-input-wrapper label {
-    cursor: pointer;
     display: flex;
     align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.rating-input-wrapper input[type="radio"] {
+    display: none; /* Hide the radio buttons */
 }
 
 .rating-input-wrapper span {
@@ -982,14 +1006,18 @@ button.downvote-icon:hover {
 /* Hover effect for rating buttons */
 .rating-input-wrapper label:hover span,
 .rating-input-wrapper input[type="radio"]:checked + span {
-    background-color: #7BAF7B; /* Footer color */
+    background-color: var(--teal); /* Footer color */
     color: white;
 }
 
-/* Rating labels */
-.rating-labels label {
+
+.rating-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
     font-size: 0.9rem;
     color: #666;
+    margin-bottom: 1rem;
 }
 
 /* Footer buttons */
@@ -1005,8 +1033,13 @@ button.downvote-icon:hover {
     padding: 0.5rem 1rem;
 }
 
+#feedback-form-modal .btn-secondary:hover {
+    color: white;
+
+}
+
 #feedback-form-modal .btn-primary {
-    background-color: #7BAF7B; /* Complementary green */
+    background-color: var(--sage); /* Complementary green */
     border: none;
     border-radius: 5px;
     padding: 0.5rem 1rem;
@@ -1014,7 +1047,9 @@ button.downvote-icon:hover {
 }
 
 #feedback-form-modal .btn-primary:hover {
-    background-color: #6e9d6e;
+    background-color: var(--teal);
+    color: white;
+
 }
 
 #feedback-button {

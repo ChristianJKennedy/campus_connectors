@@ -155,7 +155,7 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='academicslist901@gmail.com')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='mnhh spls gqpk pvkl')
-# DEFAULT_FROM_EMAIL = 'webmaster@example.com'
+DEFAULT_FROM_EMAIL = 'academicslist901@gmail.com'
 
 # For development (prints to console)
 # EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
