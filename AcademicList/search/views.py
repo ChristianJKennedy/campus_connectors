@@ -2,6 +2,8 @@ from django.shortcuts import render, HttpResponse
 from main.models import Business, Review, ReviewReply, Categories, User
 from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
 from django.http import JsonResponse
+from django.core.mail import send_mail
+from django.conf import settings
 import json
 
 def search_page(request):
@@ -66,3 +68,27 @@ def search_results(request):
     else:
         return HttpResponse("Page Not Found")
 
+def feedback_submit(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        
+        rating = data.get('rating')
+        suggestions = data.get('suggestions')
+        
+        # Prepare the email content
+        subject = 'New Feedback Submission'
+        message = f"Rating: {rating}\nSuggestions: {suggestions}"
+        from_email = settings.DEFAULT_FROM_EMAIL  # or use a specific email address
+        
+        # Send email 
+        send_mail(
+            subject,
+            message,
+            from_email,
+            ['academicslist901@gmail.com'],  # replace with your email address
+            fail_silently=False,
+        )
+        
+        return JsonResponse({'status': 'success'})
+    else:
+        return JsonResponse({'status': 'error'}, status=400)
