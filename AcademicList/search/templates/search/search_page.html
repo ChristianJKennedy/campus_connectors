@@ -121,7 +121,6 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Feedback Form</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form id="feedback-form">
@@ -140,10 +139,6 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="input-one">Is there anything that you dislike?</label>
-                            <input type="text" class="form-control" id="input-one" placeholder="">
-                        </div>
-                        <div class="form-group">
                             <label for="input-two">Do you have any suggestions to improve the site?</label>
                             <textarea class="form-control" id="input-two" rows="3"></textarea>
                         </div>
@@ -158,20 +153,6 @@
     </div>
   </div>
 
-    <!-- Feedback Button -->
-  <!-- <div id="feedback-button">
-    <a href="#feedback-form">Feedback</a>
-  </div> -->
-  <!-- Feedback Form -->
-  <!-- <div id="feedback-form" style="margin-top: 100vh;"> 
-    <h2>Feedback</h2>
-    <form action="/submit-feedback/" method="post">
-        {% csrf_token %}
-        <textarea name="feedback" rows="5" cols="30" placeholder="Your feedback..."></textarea><br>
-        <button type="submit">Submit</button>
-    </form>
-  </div> -->
-  
 
 
       <!-- Categories Section -->
@@ -187,10 +168,12 @@
         <div id="map-container">
           <img src="../static/icons/temp_map.png" alt="Temp Map" id="temp_map">
         </div>
+
+        <!-- Share Button Section -->
+        <div class="share-button-section">
+          <button id="share-button" class="btn-share">Get Others Connected!</button>
+        </div>
       </div>
-
-
-
         
     <class="section section3">
           <div class="footer">
@@ -211,39 +194,51 @@
 <script>
   document.getElementById('submit-feedback').addEventListener('click', function() {
       const rating = document.querySelector('input[name="rating"]:checked')?.value;
-      const dislike = document.getElementById('input-one').value;
       const suggestions = document.getElementById('input-two').value;
 
       const feedbackData = {
           rating: rating,
-          dislike: dislike,
           suggestions: suggestions,
       };
 
       // Send feedback data to Django backend
-      fetch('{% url "feedback_submit" %}', { // Ensure this URL matches your Django view
-          method: 'POST',
-          headers: {
-              'Content-Type': 'application/json',
-              'X-CSRFToken': '{{ csrf_token }}' // Include CSRF token for security
-          },
-          body: JSON.stringify(feedbackData),
+      fetch('/feedback-submit/', { // Update the URL to match the Django path
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}', // Include CSRF token for security
+        },
+        body: JSON.stringify(feedbackData),
       })
       .then(response => {
-          if (response.ok) {
-              alert('Feedback submitted successfully!');
-              // Reset form
-              document.getElementById('feedback-form').reset();
-              // Close the modal
-              const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
-              modal.hide();
-          } else {
-              alert('Error submitting feedback. Please try again later.');
-          }
+        if (response.ok) {
+            alert('Feedback submitted successfully!');
+            // Reset form
+            document.getElementById('feedback-form').reset();
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+            modal.hide();
+        } else {
+            alert('Error submitting feedback. Please try again later.');
+        }
       })
       .catch(error => {
           console.error('Error:', error);
           alert('There was an error submitting your feedback.');
       });
+  });
+  document.getElementById('share-button').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Academics List',
+        url: window.location.href
+      }).then(() => {
+        console.log('Thanks for sharing!');
+      }).catch((error) => {
+        console.log('Error sharing:', error);
+      });
+    } else {
+      alert('Web Share API is not supported in your browser. You can still share via the buttons below.');
+    }
   });
 </script>
