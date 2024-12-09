@@ -16,3 +16,11 @@ class UserProfileForm(forms.ModelForm):
         widgets = {
             'image': forms.FileInput(attrs={'class': 'hidden-field'})
          }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        optional_fields = [
+            'street_1', 'street_2', 'zip_code', 'tags', 'bio', 'linkedin_link', 'google_scholar_link', 'university_webpage'
+        ]
+        for field in optional_fields:
+            self.fields[field].required = False
