@@ -79,11 +79,27 @@
 
             <!-- Info Details Section -->
             <div class="info-details">
-                <div class="info-column">
+                <!-- Left Column: Bio -->
+                <div class="info-column left-column">
+                    <div class="bio-section">
+                        <h3 class="info-header">Bio</h3>
+                        <p class="info-content">{{ user.userprofile.bio|default:"No bio provided" }}</p>
+                        {% if tags %}
+                    <div class="tags">
+                        {% for tag in tags %}
+                            <span class="tag-badge">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    </div>
+                </div>
+
+                <!-- Right Column: Location and Fields of Study -->
+                <div class="info-column right-column">
                     <div class="info-section">
                         <h3 class="info-header">Location</h3>
                         <p class="info-content">
-                            {{ user.userprofile.city|default:"City not provided" }}, 
+                            {{ user.userprofile.city|default:"City not provided" }},
                             {{ user.userprofile.state|default:"State not provided" }}
                         </p>
                     </div>
@@ -91,19 +107,10 @@
                         <h3 class="info-header">Fields of Study</h3>
                         <p class="info-content">{{ user.userprofile.field_of_study|default:"No fields of study provided" }}</p>
                     </div>
-                    <div class="info-section">
-                        <h3 class="info-header">Tags</h3>
-                        <p class="info-content">{{ user.userprofile.tags|default:"No tags available" }}</p>
-                    </div>
-                </div>
-                <div class="info-column right-column">
-                    <div class="bio-section">
-                        <h3 class="info-header">Bio</h3>
-                        <p class="info-content">{{ user.userprofile.bio|default:"No bio provided" }}</p>
-                    </div>
                 </div>
             </div>
         </div>
+        
         {% if is_owner %}
         <div class="btn-container">
             <a href="/dashboard">

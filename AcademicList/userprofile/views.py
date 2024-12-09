@@ -14,9 +14,11 @@ User = get_user_model()
 def userprofile(request):
     user = request.user  # This is the current logged-in user
     reviews = Review.objects.filter(user=user).prefetch_related('images')
+    tags = user.userprofile.tags.split(',') if user.userprofile.tags else []
     return render(request, 'userprofile.html', {
         'user': user,
         'reviews': reviews,
+        'tags': tags,
         'is_owner': True  # Since it's the current user's profile, is_owner is always True
     })
 
