@@ -1707,11 +1707,11 @@ input, form-check-input {
 } */
 
 header {
-  background: #003087;
+  background: var(--sage);
   color: #fff;
   padding-top: 30px;
   min-height: 70px;
-  border-bottom: #0779e4 3px solid;
+  border-bottom: var(--midnight) 3px solid;
 }
 
 /* header h1 {
@@ -1725,7 +1725,7 @@ header {
 }
 
 .content h2, .content h3 {
-  color: #0779e4;
+  color: var(--midnight);
 }
 
 .content p, .content ul li {
