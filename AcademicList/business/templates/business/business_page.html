@@ -36,10 +36,11 @@
 </script>
 <div class="slice">
     <div class="slice-container">
+
         <div class="info-card">
             <div class="card-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" class="cardimg"></div>
             <div class="infocard">
-                <h1 class="info name">{{ business.name }}</h1>
+                <h1 style="color:black" class="info name">{{ business.name }}</h1>
                 <h2 class="info keywords">{{ business.keywords }}</h2>
                 <h1 class="info label">Hours: {{ business.hours }}</h1>
                 <h1 class="info label">Address: {{ business.street_1 }}{% if business.Street_2 %}, {{ business.Street_2 }}{% endif %}, {{ business.city }}, {{ business.state }} {{ business.zip_code }}</h1>
@@ -61,9 +62,21 @@
                     </div>
                 </div>
             </div>
+            <iframe
+            width="600"
+            height="450"
+            style="border:0"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="{{ embed_url }}">
+            </iframe>
+            <br>
         </div>
+    
     </div>
 </div>
+
 <h1 class="title-reviews">Reviews</h1>
 <div class="review-sort-container">
     <form method="get" id="sort-reviews-form" class="review-sort-options">

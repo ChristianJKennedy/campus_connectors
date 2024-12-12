@@ -1,22 +1,30 @@
-from django.shortcuts import render, HttpResponse
-from main.models import Business, Review, ReviewReply, Categories, User
-from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value
+from django.shortcuts import render, HttpResponse, get_object_or_404
+from main.models import Business, Review, ReviewReply, Categories, User, BusinessVote
+from django.db.models import Q, F, FloatField, ExpressionWrapper, Case, When, Value, Count
 from django.http import JsonResponse
 from django.core.mail import send_mail
 from django.conf import settings
 import json
 
+def get_top_upvoted_businesses():
+    return Business.objects.annotate(upvote_count=Count('businessvote', filter=Q(businessvote__vote_type='upvote'))).order_by('-upvote_count')[:4]
+
 def search_page(request):
     user = request.user
     categories = Categories.objects.all()
     recommended_categories = categories[:8]
-    return render(request, 'search/search_page.html', {'user': user, 'categories': categories, 'recommended_categories': recommended_categories})
-
+    top_upvoted_businesses = get_top_upvoted_businesses()
+    
+    return render(request, 'search/search_page.html', {
+        'user': user, 
+        'categories': categories, 
+        'recommended_categories': recommended_categories,
+        'top_upvoted_businesses': top_upvoted_businesses
+    })
 
 def feedback_form(request):
     # Logic to handle feedback form submission
     return render(request, 'feedback_form.html')
-
 
 def feedback_submit(request):
     if request.method == 'POST':
