@@ -5,9 +5,17 @@ from django.contrib import messages
 from django.db.models import Count, Q
 from main.models import ReviewVote
 
+# Add this function to your views.py file
+def get_embed_url(business):
+    base_url = "https://www.google.com/maps/embed/v1/place?key=KEY_GOES_HERE&q="
+    return base_url + business.name
+
 def business_page(request, business_id):
     # Get the business object
     business = get_object_or_404(Business, id=business_id)
+
+    # Generate the embed URL
+    embed_url = get_embed_url(business)
 
     # Initialize the review form if the user is authenticated
     form = ReviewForm() if request.user.is_authenticated else None
@@ -64,7 +72,8 @@ def business_page(request, business_id):
         'reviews': reviews,
         'form': form,
         'userprofile': userprofile,
-        'sort': sort
+        'sort': sort,
+        'embed_url': embed_url  # Add the embed URL to the context
     })
 
 # Category page function
