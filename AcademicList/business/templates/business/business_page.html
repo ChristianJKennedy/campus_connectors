@@ -36,6 +36,7 @@
 </script>
 <div class="slice">
     <div class="slice-container">
+
         <div class="info-card">
             <div class="card-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" class="cardimg"></div>
             <div class="infocard">
@@ -61,9 +62,21 @@
                     </div>
                 </div>
             </div>
+            <iframe
+            width="600"
+            height="450"
+            style="border:0"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="{{ embed_url }}">
+            </iframe>
+            <br>
         </div>
+    
     </div>
 </div>
+
 <h1 class="title-reviews">Reviews</h1>
 <div class="review-sort-container">
     <form method="get" id="sort-reviews-form" class="review-sort-options">
