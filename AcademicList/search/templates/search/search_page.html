@@ -5,6 +5,8 @@
   <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
   <link rel="stylesheet" href="{% static 'CSS/searchpage.css' %}">
   <link rel="stylesheet" href="{% static 'CSS/normalize.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/businessForm.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/categoryPage.css' %}">
   <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"> -->
 </head>
 
@@ -100,14 +102,43 @@
                       <h1 class="c-title">{{ category.name }}</h1>
                     </div>
                   </a>
-                {% endfor %}                                                                                                      
+                {% endfor %}
               </div>
             </div>
+
+            <center><h2>Top Picks</h2></center>
+    <div class="categories-grid">
+      {% for business in top_upvoted_businesses %}
+        <div style="color:black" class="business-card">
+          <a style="color:black" href="{% url 'business_page' business.id %}">
+            <div style="color:black" class="business-img"><img src="{{ business.image.url }}" alt="{{ business.name }}" loading="lazy" class="c-card"></div>
+            <div style="color:black" class="business-details">
+              <h1 style="color:black" class="business-name">{{ business.name }}</h1>
+              <div style="color:black" class="business-address">
+              </div>
+              <div style="color:black" class="votes">
+                <div style="color:black" class="up-votes">
+                  <div style="color:black" class="upvote-icon"></div>
+                  <h1 style="color:black" class="upvotes">{{ business.upvote }}</h1>
+                </div>
+                <h1 style="color:black" class="heading-2">|</h1>
+                <div style="color:black"class="down-votes">
+                  <h1 style="color:black"class="downvotes">{{ business.downvote }}</h1>
+                  <div style="color:black" class="downvotes-icon"></div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
           </div>
         </div>
       </div>
     </div>
   </div> 
+
 
   <!-- Feedback Button -->
   <div id="feedback-button">
@@ -153,10 +184,8 @@
     </div>
   </div>
 
-
-
       <!-- Categories Section -->
-      <div class="section section3">
+      <!-- <div class="section section3">
         <div class="categories-word-cloud">
           <h2>Explore Categories</h2>
           <div class="word-cloud">
@@ -165,16 +194,14 @@
             {% endfor %}
           </div>
         </div>
-        <div id="map-container">
-          <img src="../static/icons/temp_map.png" alt="Temp Map" id="temp_map">
-        </div>
+      -->
 
         <!-- Share Button Section -->
         <div class="share-button-section">
           <button id="share-button" class="btn-share">Get Others Connected!</button>
+          <br><br><br><br><br><br>
         </div>
       </div>
-        
     <class="section section3">
           <div class="footer">
             <div class="links">
